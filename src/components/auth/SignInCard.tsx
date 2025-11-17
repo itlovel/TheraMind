@@ -1,0 +1,160 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { supabase } from "@/lib/supabaseClient";
+
+export function SignInCard() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loadingEmail, setLoadingEmail] = useState(false);
+  const [loadingGoogle, setLoadingGoogle] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleEmailSignIn(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setMessage(null);
+    setLoadingEmail(true);
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    setLoadingEmail(false);
+
+    if (error) {
+      setError(error.message);
+    } else if (data.session) {
+      setMessage("Signed in successfully.");
+      // TODO: redirect ke dashboard / home kalau mau
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setError(null);
+    setMessage(null);
+    setLoadingGoogle(true);
+
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${origin}/`, // ubah ke /dashboard kalau nanti sudah ada
+      },
+    });
+
+    setLoadingGoogle(false);
+
+    if (error) {
+      setError(error.message);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-[430px] rounded-[32px] bg-[#F9C9DA] px-8 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+      {/* Header */}
+      <div className="mb-8 flex items-start justify-between">
+        <h1 className="text-[32px] font-semibold leading-none text-foreground">
+          Sign In
+        </h1>
+
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          className="flex items-center gap-2 text-[13px] font-medium text-thera-muted"
+          disabled={loadingGoogle}
+        >
+          <span>Sign with</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
+            <Image
+              src="/images/google-logo.png"
+              alt="Google"
+              width={16}
+              height={16}
+            />
+          </span>
+        </button>
+      </div>
+
+      {/* Form */}
+      <form onSubmit={handleEmailSignIn} className="space-y-5">
+        <div className="space-y-2">
+          <label
+            htmlFor="signin-email"
+            className="block text-sm font-medium text-foreground"
+          >
+            Username or email address
+          </label>
+          <input
+            id="signin-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-sm">
+            <label
+              htmlFor="signin-password"
+              className="font-medium text-foreground"
+            >
+              Password
+            </label>
+            <button
+              type="button"
+              className="text-[12px] font-semibold text-thera-muted hover:underline"
+              // TODO: nanti bisa dihubungkan ke reset password Supabase
+            >
+              Forgot password?
+            </button>
+          </div>
+          <input
+            id="signin-password"
+            type="password"
+            required
+            minLength={6}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loadingEmail}
+          className="mt-3 flex w-full items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
+        >
+          {loadingEmail ? "Signing in..." : "Sign In"}
+        </button>
+      </form>
+
+      {/* Feedback */}
+      <div className="mt-4 min-h-[24px] text-xs">
+        {error && <p className="text-red-600">{error}</p>}
+        {message && <p className="text-green-700">{message}</p>}
+      </div>
+
+      {/* Footer link */}
+      <p className="mt-6 text-center text-[13px] text-thera-muted">
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/auth/signup"
+          className="font-semibold text-foreground hover:underline"
+        >
+          Sign Up
+        </Link>
+      </p>
+    </div>
+  );
+}
