@@ -110,13 +110,11 @@ export function SignInCard() {
             >
               Password
             </label>
-            <button
-              type="button"
-              className="text-[12px] font-semibold text-thera-muted hover:underline"
-              // TODO: nanti bisa dihubungkan ke reset password Supabase
-            >
-              Forgot password?
-            </button>
+            <Link
+            href="/auth/forgot-password"
+            className="text-[12px] font-semibold text-thera-muted hover:underline">
+                Forgot password?
+            </Link>
           </div>
           <input
             id="signin-password"
