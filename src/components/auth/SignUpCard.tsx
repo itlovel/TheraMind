@@ -3,20 +3,20 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
 export function SignUpCard() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loadingEmail, setLoadingEmail] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleEmailSignUp(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setMessage(null);
     setLoadingEmail(true);
 
     const { error } = await supabase.auth.signUp({
@@ -29,16 +29,16 @@ export function SignUpCard() {
     if (error) {
       setError(error.message);
     } else {
-      setMessage("Check your email to confirm your account.");
-      setEmail("");
-      setPassword("");
+      // ke halaman Email Sent untuk konfirmasi sign up
+      router.push(
+        `/auth/email-sent?type=signup&email=${encodeURIComponent(email)}`
+      );
     }
   }
 
   async function handleGoogleSignUp() {
     try {
       setError(null);
-      setMessage(null);
       setLoadingGoogle(true);
 
       const origin =
@@ -47,7 +47,7 @@ export function SignUpCard() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${origin}/`, // setelah sign up, kembali ke home (atau ganti ke /dashboard)
+          redirectTo: `${origin}/`,
         },
       });
 
@@ -55,6 +55,9 @@ export function SignUpCard() {
 
       if (error) {
         setError(error.message);
+      } else {
+        // untuk Google kita juga arahkan ke Email Sent (Supabase bisa kirim email konfirmasi jika perlu)
+        router.push("/auth/email-sent?type=signup");
       }
     } catch (err: any) {
       setLoadingGoogle(false);
@@ -136,19 +139,19 @@ export function SignUpCard() {
         </button>
       </form>
 
-      {/* Feedback */}
+      {/* Feedback error */}
       <div className="mt-4 min-h-[24px] text-xs">
         {error && <p className="text-red-600">{error}</p>}
-        {message && <p className="text-green-700">{message}</p>}
       </div>
 
       {/* Footer link */}
       <p className="mt-6 text-center text-[13px] text-thera-muted">
         Already have an account?{" "}
         <Link
-        href="/auth/signin"
-        className="font-semibold text-foreground hover:underline">
-            Sign In
+          href="/auth/signin"
+          className="font-semibold text-foreground hover:underline"
+        >
+          Sign In
         </Link>
       </p>
     </div>

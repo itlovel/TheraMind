@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
 export function ForgotPasswordCard() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -26,7 +28,6 @@ export function ForgotPasswordCard() {
       typeof window !== "undefined" ? window.location.origin : "";
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      // Nanti kamu bisa buat halaman /auth/update-password untuk set password baru
       redirectTo: `${origin}/auth/update-password`,
     });
 
@@ -35,8 +36,10 @@ export function ForgotPasswordCard() {
     if (error) {
       setError(error.message);
     } else {
-      setMessage("Check your email for password reset instructions.");
-      setEmail("");
+      // arahkan ke Email Sent khusus reset password
+      router.push(
+        `/auth/email-sent?type=reset&email=${encodeURIComponent(email)}`
+      );
     }
   }
 
@@ -82,7 +85,7 @@ export function ForgotPasswordCard() {
         </button>
       </form>
 
-      {/* Feedback */}
+      {/* Feedback (kalau mau, tapi setelah redirect jarang kelihatan) */}
       <div className="mt-4 min-h-[24px] text-xs">
         {error && <p className="text-red-600">{error}</p>}
         {message && <p className="text-green-700">{message}</p>}
