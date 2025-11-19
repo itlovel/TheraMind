@@ -7,7 +7,8 @@ export default function UpdatePasswordPage() {
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-10 lg:px-20">
         <Navbar />
 
-        <section className="mx-auto mt-24 flex max-w-4xl justify-center">
+        {/* Jarak vertikal sama seperti signup / email-sent */}
+        <section className="mx-auto mt-20 flex max-w-5xl justify-center md:mt-24 lg:mt-28">
           <UpdatePasswordCard />
         </section>
       </div>

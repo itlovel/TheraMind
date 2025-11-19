@@ -66,51 +66,56 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
   }
 
   return (
-    <div className="w-full max-w-[600px] rounded-[32px] bg-[#F9C9DA] px-10 py-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
-      {/* Header title + icon */}
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
-          <span className="text-lg" aria-hidden>
-            ✉️
-          </span>
+    <div className="w-full max-w-[540px] rounded-[40px] bg-[#F2AEBB]/50 px-10 pb-12 pt-12 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+      {/* inner wrapper: konten di tengah + ada jarak kiri kanan */}
+      <div className="mx-auto flex max-w-[380px] flex-col items-center text-center">
+        {/* HEADER: icon + title, sejajar & di tengah */}
+        <div className="mb-6 flex items-center justify-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
+            <span className="text-lg" aria-hidden>
+              ✉️
+            </span>
+          </div>
+          <h1 className="text-[32px] font-semibold leading-none text-foreground">
+            Email Sent
+          </h1>
         </div>
-        <h1 className="text-[32px] font-semibold leading-none text-foreground">
-          Email Sent
-        </h1>
-      </div>
 
-      {/* Deskripsi */}
-      <p className="max-w-xl text-sm text-thera-muted">{description}</p>
-
-      {/* Feedback */}
-      <div className="mt-4 min-h-[24px] text-xs">
-        {error && <p className="text-red-600">{error}</p>}
-        {feedback && <p className="text-green-700">{feedback}</p>}
-      </div>
-
-      {/* Links bawah (Resend & Change Email) */}
-      <div className="mt-8 space-y-3 text-center text-sm text-foreground">
-        <p>
-          Did not receive the email?{" "}
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={loading}
-            className="font-semibold underline underline-offset-2 disabled:opacity-60"
-          >
-            {loading ? "Resending..." : "Resend Email"}
-          </button>
+        {/* Deskripsi */}
+        <p className="w-full text-left text-[13px] leading-relaxed text-thera-muted">
+            {description}
         </p>
 
-        <p>
-          Wrong email?{" "}
-          <Link
-            href={changeEmailHref}
-            className="font-semibold underline underline-offset-2"
-          >
-            Change Email Address
-          </Link>
-        </p>
+        {/* Feedback error / sukses */}
+        <div className="mt-4 min-h-[24px] w-full text-left text-xs">
+          {error && <p className="text-red-600">{error}</p>}
+          {feedback && <p className="text-green-700">{feedback}</p>}
+        </div>
+
+        {/* Links bawah */}
+        <div className="mt-8 w-full space-y-3 text-center text-[13px] text-foreground">
+          <p>
+            Did not receive the email?{" "}
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={loading}
+              className="font-semibold underline underline-offset-2 disabled:opacity-60"
+            >
+              {loading ? "Resending..." : "Resend Email"}
+            </button>
+          </p>
+
+          <p>
+            Wrong email?{" "}
+            <Link
+              href={changeEmailHref}
+              className="font-semibold underline underline-offset-2"
+            >
+              Change Email Address
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -5,12 +5,12 @@ import { ForgotPasswordCard } from "@/components/auth/ForgotPasswordCard";
 export default function ForgotPasswordPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* Wave peach kanan bawah (boleh pakai file wave yang sama dengan halaman lain) */}
-      <div className="pointer-events-none absolute bottom-0 right-0 w-[55vw] min-w-[320px]">
+      {/* Wave kanan bawah – sesuaikan path kalau nama filenya beda */}
+      <div className="pointer-events-none absolute -bottom-0 right-0 w-[32vw] max-w-[420px] min-w-[220px]">
         <Image
-          src="/images/signup-wave.png" // atau landing-wave.png kalau sama
-          alt=""
-          width={900}
+          src="/images/signup-wave.png"
+          alt="forgot password wave"
+          width={600}
           height={260}
           className="h-auto w-full"
           priority
@@ -21,23 +21,22 @@ export default function ForgotPasswordPage() {
         <Navbar />
 
         <section className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-12 md:mt-16 md:flex-row md:items-start md:justify-between">
-          {/* Kartu Forgot Password (kiri) */}
-          <div className="flex justify-center md:flex-1">
+          {/* Card Forgot Password – diturunkan sama seperti SignUp */}
+          <div className="flex justify-center md:flex-1 md:mt-10 lg:mt-12">
             <ForgotPasswordCard />
           </div>
 
-          {/* Judul + ilustrasi (kanan) */}
-          <div className="flex flex-1 flex-col items-center md:items-start">
-            <div className="mb-6 text-center md:text-left">
-              <h2 className="text-[32px] font-semibold text-foreground">
+          {/* Oh, No! + ilustrasi di kanan */}
+          <div className="flex flex-1 flex-col items-center md:mt-6 md:items-center">
+            <div className="mb-8 text-center">
+              <h2 className="text-[32px] md:text-[36px] font-semibold text-foreground">
                 Oh, No!
               </h2>
-              {/* Kalau di Figma ada subteks, bisa ditambah di sini */}
             </div>
 
             <div className="w-full max-w-[420px]">
               <Image
-                src="/images/forgot-illustration.png"
+                src="/images/forgot-illustration.png" // ganti kalau namanya beda
                 alt="Forgot password illustration"
                 width={504}
                 height={760}

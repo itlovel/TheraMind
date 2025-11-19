@@ -26,7 +26,8 @@ export default async function EmailSentPage({
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-10 lg:px-20">
         <Navbar />
 
-        <section className="mx-auto mt-24 flex max-w-4xl justify-center">
+        {/* DI SINI KITA TURUNKAN CARD-NYA */}
+        <section className="mx-auto mt-20 flex max-w-4xl justify-center md:mt-24 lg:mt-28">
           <EmailSentCard type={type} email={email} />
         </section>
       </div>
