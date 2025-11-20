@@ -51,11 +51,10 @@ export function ForgotPasswordCard() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-[32px] font-semibold leading-none text-foreground text-center">
-            Forgot Password
+            Lupa Password?
           </h1>
           <p className="mt-3 text-[13px] leading-relaxed text-thera-muted text-justify">
-            Enter the email address you used to create the account, and we will
-            email you instructions to reset your password.
+            Masukkan alamat email yang kamu gunakan saat membuat akun, dan kami akan mengirimkan instruksi untuk mengatur ulang kata sandi kamu.
           </p>
         </div>
 
@@ -66,7 +65,7 @@ export function ForgotPasswordCard() {
               htmlFor="email"
               className="block text-sm font-medium text-foreground text-left"
             >
-              Email Address
+              Email
             </label>
             <input
               id="email"
@@ -75,7 +74,7 @@ export function ForgotPasswordCard() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="block w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-5 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
-              placeholder="you@example.com"
+              placeholder="email@example.com"
             />
           </div>
 
@@ -86,7 +85,7 @@ export function ForgotPasswordCard() {
               disabled={loading}
               className="flex w-full items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
             >
-              {loading ? "Sending..." : "Send Email"}
+              {loading ? "Sending..." : "Kirim Email"}
             </button>
           </div>
         </form>
@@ -98,12 +97,12 @@ export function ForgotPasswordCard() {
 
         {/* Link ke Sign In */}
         <p className="mt-6 text-center text-[13px] text-thera-muted">
-          Remember Password?{" "}
+          Ingat Password?{" "}
           <Link
             href="/auth/signin"
             className="font-semibold text-foreground hover:underline"
           >
-            Sign In
+            Masuk
           </Link>
         </p>
       </div>

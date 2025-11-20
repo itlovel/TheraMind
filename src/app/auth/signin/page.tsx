@@ -30,10 +30,10 @@ export default function SignInPage() {
           <div className="flex flex-1 flex-col items-center md:mt-6 md:items-center">
             <div className="mb-8 text-center">
               <h2 className="text-[32px] md:text-[36px] font-semibold text-foreground">
-                Welcome Back!
+                Selamat Datang Kembali!
               </h2>
               <p className="mt-2 text-sm md:text-base text-thera-muted">
-                Please sign in to your account
+                Silahkan masuk ke akun mu
               </p>
             </div>
 

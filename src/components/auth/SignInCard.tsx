@@ -63,7 +63,7 @@ export function SignInCard() {
         {/* Header */}
         <div className="mb-8 flex items-center justify-between gap-4">
           <h1 className="text-[32px] font-semibold leading-none text-foreground">
-            Sign In
+            Masuk
           </h1>
 
           <button
@@ -72,7 +72,7 @@ export function SignInCard() {
             className="flex items-center gap-2 text-[13px] font-medium text-thera-muted disabled:opacity-70"
             disabled={loadingGoogle}
           >
-            <span>Sign with</span>
+            <span>Masuk dengan</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
               <Image
                 src="/images/google-logo.png"
@@ -92,7 +92,7 @@ export function SignInCard() {
               htmlFor="email"
               className="block text-sm font-medium text-foreground"
             >
-              Username or email address
+              Username atau email
             </label>
             <input
               id="email"
@@ -101,7 +101,7 @@ export function SignInCard() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="block w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-5 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
-              placeholder="you@example.com"
+              placeholder="email@example.com"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function SignInCard() {
                 href="/auth/forgot-password"
                 className="text-[11px] font-semibold text-foreground hover:underline"
               >
-                Forgot password?
+                Lupa password?
               </Link>
             </div>
 
@@ -141,7 +141,7 @@ export function SignInCard() {
               disabled={loadingEmail}
               className="flex w-[240px] md:w-[260px] items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
             >
-              {loadingEmail ? "Signing in..." : "Sign In"}
+              {loadingEmail ? "Signing in..." : "Masuk"}
             </button>
           </div>
         </form>
@@ -153,12 +153,12 @@ export function SignInCard() {
 
         {/* Footer link */}
         <p className="mt-6 text-center text-[13px] text-thera-muted">
-          Don&apos;t have an account?{" "}
+          Belum memiliki akun?{" "}
           <Link
             href="/auth/signup"
             className="font-semibold text-foreground hover:underline"
           >
-            Sign Up
+            Daftar
           </Link>
         </p>
       </div>

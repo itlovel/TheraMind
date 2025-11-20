@@ -72,7 +72,7 @@ export function SignUpCard() {
         {/* Header */}
         <div className="mb-8 flex items-center justify-between gap-4">
           <h1 className="text-[32px] font-semibold leading-none text-foreground">
-            Sign Up
+            Daftar
           </h1>
 
           <button
@@ -81,7 +81,7 @@ export function SignUpCard() {
             className="flex items-center gap-2 text-[13px] font-medium text-thera-muted disabled:opacity-70"
             disabled={loadingGoogle}
           >
-            <span>Register with</span>
+            <span>Daftar dengan</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
               <Image
                 src="/images/google-logo.png"
@@ -101,7 +101,7 @@ export function SignUpCard() {
               htmlFor="email"
               className="block text-sm font-medium text-foreground"
             >
-              Email address
+              Email
             </label>
             <input
               id="email"
@@ -110,7 +110,7 @@ export function SignUpCard() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="block w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-5 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
-              placeholder="you@example.com"
+              placeholder="email@example.com"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function SignUpCard() {
               disabled={loadingEmail}
               className="flex w-[240px] md:w-[260px] items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
             >
-              {loadingEmail ? "Creating..." : "Create an Account"}
+              {loadingEmail ? "Creating..." : "Daftar"}
             </button>
           </div>
         </form>
@@ -153,12 +153,12 @@ export function SignUpCard() {
 
         {/* Footer link */}
         <p className="mt-6 text-center text-[13px] text-thera-muted">
-          Already have an account?{" "}
+          Sudah memiliki akun?{" "}
           <Link
             href="/auth/signin"
             className="font-semibold text-foreground hover:underline"
           >
-            Sign In
+            Masuk
           </Link>
         </p>
       </div>

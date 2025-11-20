@@ -20,8 +20,8 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
   const displayEmail = email || "your email address";
 
   const description = isReset
-    ? `We have sent you an email at ${displayEmail}. Check your inbox and follow the instruction to reset your account password.`
-    : `We have sent you an email at ${displayEmail}. Check your inbox and follow the instruction to confirm your TheraMind account.`;
+    ? `Kami telah mengirimkan email ke ${displayEmail}. Periksa kotak masuk kamu dan ikuti instruksi untuk mengatur ulang kata sandi akun kamu.`
+    : `Kami telah mengirimkan email ke ${displayEmail}. Periksa kotak masuk kamu dan ikuti instruksi untuk memverifikasi akun TheraMind.`;
 
   const changeEmailHref = isReset ? "/auth/forgot-password" : "/auth/signup";
 
@@ -77,7 +77,7 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
             </span>
           </div>
           <h1 className="text-[32px] font-semibold leading-none text-foreground">
-            Email Sent
+            Email Terkirim
           </h1>
         </div>
 
@@ -95,24 +95,24 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
         {/* Links bawah */}
         <div className="mt-8 w-full space-y-3 text-center text-[13px] text-foreground">
           <p>
-            Did not receive the email?{" "}
+            Tidak mendapatkan email?{" "}
             <button
               type="button"
               onClick={handleResend}
               disabled={loading}
               className="font-semibold underline underline-offset-2 disabled:opacity-60"
             >
-              {loading ? "Resending..." : "Resend Email"}
+              {loading ? "Resending..." : "Kirim Ulang"}
             </button>
           </p>
 
           <p>
-            Wrong email?{" "}
+            Salah email?{" "}
             <Link
               href={changeEmailHref}
               className="font-semibold underline underline-offset-2"
             >
-              Change Email Address
+              Ubah Alamat Email
             </Link>
           </p>
         </div>

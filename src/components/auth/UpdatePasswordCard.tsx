@@ -45,11 +45,10 @@ export function UpdatePasswordCard() {
       {/* Header */}
       <div className="text-center">
         <h1 className="text-[28px] font-semibold text-foreground md:text-[32px]">
-          Create New Password
+          Buat Password Baru
         </h1>
         <p className="mt-2 text-xs text-thera-muted md:text-[13px]">
-          Your new password must be different from any of your previous
-          passwords
+          YKata sandi baru wajib berbeda dari kata sandi yang pernah digunakan sebelumnya
         </p>
       </div>
 
@@ -64,7 +63,7 @@ export function UpdatePasswordCard() {
             htmlFor="new-password"
             className="block text-xs font-medium text-foreground"
           >
-            New Password
+            Password Baru
           </label>
           <input
             id="new-password"
@@ -82,7 +81,7 @@ export function UpdatePasswordCard() {
             htmlFor="confirm-password"
             className="block text-xs font-medium text-foreground"
           >
-            Confirm Password
+            Kofirmasi Password
           </label>
           <input
             id="confirm-password"

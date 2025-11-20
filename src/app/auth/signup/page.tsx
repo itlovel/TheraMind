@@ -29,10 +29,10 @@ export default function SignUpPage() {
           <div className="flex flex-1 flex-col items-center md:mt-6 md:items-center">
             <div className="mb-8 text-center">
               <h2 className="text-[32px] md:text-[36px] font-semibold text-foreground">
-                Let&apos;s Get Started
+                Ayo Buat Akun
               </h2>
               <p className="mt-2 text-sm md:text-base text-thera-muted">
-                Just a few quick things to get started
+                Beberapa hal singkat sebelum kamu mulai
               </p>
             </div>
 

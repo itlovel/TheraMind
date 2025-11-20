@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
           <div className="flex flex-1 flex-col items-center md:mt-6 md:items-center">
             <div className="mb-8 text-center">
               <h2 className="text-[32px] md:text-[36px] font-semibold text-foreground">
-                Oh, No!
+                Oh, Tidak!
               </h2>
             </div>
 
