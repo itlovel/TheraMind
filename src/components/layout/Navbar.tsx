@@ -3,65 +3,89 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
+
+type NavItem = {
+  label: string;
+  href: string;
+};
 
 export function Navbar() {
   const pathname = usePathname();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    // Cek user saat pertama kali render
+    supabase.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      setIsLoggedIn(!!data.user);
+    });
+
+    // Update kalau status login berubah
+    const { data: subscription } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setIsLoggedIn(!!session?.user);
+      }
+    );
+
+    return () => {
+      mounted = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, []);
+
+  const itemsLoggedOut: NavItem[] = [
+    { label: "Beranda", href: "/" },
+    { label: "Game", href: "/game" },
+    { label: "Artikel", href: "/artikel" },
+    { label: "Masuk", href: "/auth/signin" },
+  ];
+
+  const itemsLoggedIn: NavItem[] = [
+    { label: "Beranda", href: "/" },
+    { label: "Mood", href: "/mood" },
+    { label: "Game", href: "/game" },
+    { label: "Artikel", href: "/artikel" },
+    { label: "Chat AI", href: "/chat-ai" },
+  ];
+
+  const navItems = isLoggedIn ? itemsLoggedIn : itemsLoggedOut;
 
   return (
     <header className="flex justify-center pt-4 md:pt-6">
-      {/* panjang navbar sama: max-w-6xl */}
       <nav className="flex w-full max-w-6xl items-center rounded-[9999px] bg-thera-nav px-4 py-3 shadow-nav md:px-8 lg:px-10">
-        {/* BRAND: logo + nama, logo mepet ke ujung kiri */}
-        <div className="flex items-center gap-3 -ml-4 md:-ml-6">
-          {/* lingkaran peach setinggi navbar */}
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-thera-peach">
+        {/* Brand dengan logo menempel di ujung kiri */}
+        <div className="flex items-center">
+          {/* lingkaran logo setinggi navbar dan mepet kiri */}
+          <div className="-ml-4 flex h-16 w-16 items-center justify-center rounded-full bg-thera-peach border-2 border-thera-nav">
             <Image
-              // GANTI nama file ini sama dengan logo kamu di /public/images
-              src="/images/logo-theramind.png"
+              src="/images/logo-theramind.png" // pastikan file ini ada
               alt="Logo Theramind"
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full object-contain"
+              className="h-10 w-10 object-contain"
             />
           </div>
-
-          <span className="text-[18px] md:text-[20px] lg:text-[22px] font-normal text-black">
+          <span className="ml-3 text-[20px] font-medium text-black">
             Theramind
           </span>
         </div>
 
-        {/* MENU TENGAH */}
-        <div className="flex flex-1 justify-center">
-          <div className="flex items-center gap-4 md:gap-6">
-            <NavButton
-              href="/"
-              label="Beranda"
-              pathname={pathname}
-              isAnchor={false}
-            />
-            <NavButton
-              href="/#game"
-              label="Game"
-              pathname={pathname}
-              isAnchor
-            />
-            <NavButton
-              href="/#artikel"
-              label="Artikel"
-              pathname={pathname}
-              isAnchor
-            />
+        {/* Menu kanan */}
+        <div className="ml-6 flex flex-1 justify-end">
+          <div className="flex items-center gap-3 md:gap-5">
+            {navItems.map((item) => (
+              <NavButton
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                pathname={pathname}
+              />
+            ))}
           </div>
-        </div>
-
-        {/* MASUK di kanan */}
-        <div className="ml-4">
-          <NavButton
-            href="/auth/signin"
-            label="Masuk"
-            pathname={pathname}
-            isAnchor={false}
-          />
         </div>
       </nav>
     </header>
@@ -72,31 +96,24 @@ type NavButtonProps = {
   href: string;
   label: string;
   pathname: string;
-  primary?: boolean; // Masuk
-  isAnchor?: boolean; // link ke section (#game, #artikel)
 };
 
-function NavButton({
-  href,
-  label,
-  pathname,
-  primary,
-  isAnchor,
-}: NavButtonProps) {
-  // active state utk route (Beranda, Masuk)
-  const isActiveRoute =
-    !isAnchor &&
-    (href === "/"
+function NavButton({ href, label, pathname }: NavButtonProps) {
+  const isActive =
+    href === "/"
       ? pathname === "/"
-      : pathname.startsWith(href.replace(/#.*$/, "")));
+      : pathname === href || pathname.startsWith(`${href}/`);
 
-  const baseBg = primary ? "bg-thera-peach" : "bg-white";
-  const bgClass = isActiveRoute ? "bg-thera-peach" : baseBg;
+  const isPrimary = label === "Masuk" || label === "Chat AI" || label === "Mood";
+
+  const bgClass = isActive || isPrimary && isActive
+    ? "bg-thera-peach"
+    : "bg-white";
 
   return (
     <Link
       href={href}
-      className={`rounded-[9999px] border border-black px-7 py-2 text-center text-[16px] leading-none text-black transition-colors ${bgClass} hover:bg-thera-peach`}
+      className={`rounded-[9999px] border border-black px-6 py-2 text-center text-[14px] font-medium text-black transition-colors ${bgClass} hover:bg-thera-peach`}
     >
       {label}
     </Link>

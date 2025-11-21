@@ -4,8 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabaseClient";
+import { useRouter } from "next/navigation";
 
 export function SignInCard() {
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loadingEmail, setLoadingEmail] = useState(false);
@@ -28,9 +31,9 @@ export function SignInCard() {
 
     if (error) {
       setError(error.message);
-    } else if (data.session) {
-      setMessage("Signed in successfully.");
-      // TODO: redirect ke dashboard / home kalau mau
+    } else {
+      // setelah berhasil login → ke halaman mood
+      router.push("/mood");
     }
   }
 
@@ -45,7 +48,7 @@ export function SignInCard() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${origin}/`, // ubah ke /dashboard kalau nanti sudah ada
+        redirectTo: `${origin}/mood`,
       },
     });
 
@@ -105,7 +108,7 @@ export function SignInCard() {
             />
           </div>
 
-          {/* Password + forgot link di kanan, seperti Figma */}
+          {/* Password + forgot link di kanan */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label
@@ -134,7 +137,7 @@ export function SignInCard() {
             />
           </div>
 
-          {/* Button – lebar & posisi sama seperti di SignUpCard */}
+          {/* Button */}
           <div className="pt-4 flex justify-center">
             <button
               type="submit"
@@ -149,6 +152,7 @@ export function SignInCard() {
         {/* Feedback error */}
         <div className="mt-4 min-h-[24px] text-xs">
           {error && <p className="text-red-600">{error}</p>}
+          {message && <p className="text-green-700">{message}</p>}
         </div>
 
         {/* Footer link */}
