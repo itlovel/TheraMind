@@ -18,13 +18,11 @@ export function Navbar() {
   useEffect(() => {
     let mounted = true;
 
-    // Cek user saat pertama kali render
     supabase.auth.getUser().then(({ data }) => {
       if (!mounted) return;
       setIsLoggedIn(!!data.user);
     });
 
-    // Update kalau status login berubah
     const { data: subscription } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         setIsLoggedIn(!!session?.user);
@@ -37,46 +35,48 @@ export function Navbar() {
     };
   }, []);
 
+  // ====== SUSUNAN MENU ======
   const itemsLoggedOut: NavItem[] = [
-    { label: "Beranda", href: "/" },
+    { label: "Beranda", href: "/beranda" },
     { label: "Game", href: "/game" },
     { label: "Artikel", href: "/artikel" },
     { label: "Masuk", href: "/auth/signin" },
   ];
 
   const itemsLoggedIn: NavItem[] = [
-    { label: "Beranda", href: "/" },
+    { label: "Chat AI", href: "/chat-ai" },   // ⬅️ paling kiri setelah logo
+    { label: "Beranda", href: "/beranda" },
     { label: "Mood", href: "/mood" },
     { label: "Game", href: "/game" },
     { label: "Artikel", href: "/artikel" },
-    { label: "Chat AI", href: "/chat-ai" },
   ];
 
   const navItems = isLoggedIn ? itemsLoggedIn : itemsLoggedOut;
 
   return (
     <header className="flex justify-center pt-4 md:pt-6">
-      <nav className="flex w-full max-w-6xl items-center rounded-[9999px] bg-thera-nav px-4 py-3 shadow-nav md:px-8 lg:px-10">
-        {/* Brand dengan logo menempel di ujung kiri */}
+      <nav className="relative flex h-[78px] w-full max-w-10xl items-center rounded-[9999px] bg-thera-nav pr-6 pl-6 shadow-nav md:pr-8 md:pl-8 lg:pr-10 lg:pl-10">
+        {/* Bulatan logo – menutupi ujung kiri pill */}
+        <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 flex h-full aspect-square items-center justify-center rounded-full bg-[#F5D3C4]">
+          <Image
+            src="/images/logo-theramind.png"
+            alt="Logo Theramind"
+            width={52}
+            height={52}
+            className="h-[52px] w-[52px] object-contain"
+          />
+        </div>
+
+        {/* Brand text – digeser supaya tidak menabrak bulatan */}
         <div className="flex items-center">
-          {/* lingkaran logo setinggi navbar dan mepet kiri */}
-          <div className="-ml-4 flex h-16 w-16 items-center justify-center rounded-full bg-thera-peach border-2 border-thera-nav">
-            <Image
-              src="/images/logo-theramind.png" // pastikan file ini ada
-              alt="Logo Theramind"
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain"
-            />
-          </div>
-          <span className="ml-3 text-[20px] font-medium text-black">
+          <span className="ml-[72px] text-[18px] font-normal text-black md:text-[24px]">
             Theramind
           </span>
         </div>
 
-        {/* Menu kanan */}
-        <div className="ml-6 flex flex-1 justify-end">
-          <div className="flex items-center gap-3 md:gap-5">
+        {/* Menu (semua item berjejer dari kiri ke kanan) */}
+        <div className="ml-6 flex flex-1 items-center justify-end">
+          <div className="flex items-center gap-5 md:gap-7 lg:gap-9">
             {navItems.map((item) => (
               <NavButton
                 key={item.href}
@@ -104,16 +104,12 @@ function NavButton({ href, label, pathname }: NavButtonProps) {
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
-  const isPrimary = label === "Masuk" || label === "Chat AI" || label === "Mood";
-
-  const bgClass = isActive || isPrimary && isActive
-    ? "bg-thera-peach"
-    : "bg-white";
-
   return (
     <Link
       href={href}
-      className={`rounded-[9999px] border border-black px-6 py-2 text-center text-[14px] font-medium text-black transition-colors ${bgClass} hover:bg-thera-peach`}
+      className={`rounded-[9999px] border border-black px-5 py-1 text-center text-[18px] font-normal text-black md:text-[24px] ${
+        isActive ? "bg-thera-peach" : "bg-white"
+      } hover:bg-thera-peach transition-colors`}
     >
       {label}
     </Link>

@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -8,32 +13,56 @@ type Entry = {
   id: string;
   title: string | null;
   content: string | null;
+  note: string | null;
+  entry_date: string;
 };
+
+const ICON_SIZE = 24;
+
+// warna yang muncul di palette
+const COLOR_OPTIONS = [
+  "#000000",
+  "#FF9ABB",
+  "#FFA37B",
+  "#F1627E",
+  "#787EE3",
+  "#333333",
+];
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
 
 export function JournalDetailScreen() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const entryIdParam = searchParams.get("entryId");
-  const from = searchParams.get("from");
 
   const [userId, setUserId] = useState<string | null>(null);
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null);
+
   const [title, setTitle] = useState("");
   const [textColor, setTextColor] = useState("#000000");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [showColorPalette, setShowColorPalette] = useState(false);
+
+  const [isEditorEmpty, setIsEditorEmpty] = useState(true);
 
   const editorRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  function todayISO() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
+  // ================== LOAD ENTRY ==================
   useEffect(() => {
     (async () => {
       const {
         data: { user },
+        error,
       } = await supabase.auth.getUser();
+
+      if (error) {
+        console.error(error);
+      }
 
       if (!user) {
         router.push("/auth/signin");
@@ -45,10 +74,9 @@ export function JournalDetailScreen() {
       let entry: Entry | null = null;
 
       if (entryIdParam) {
-        // ambil entry berdasarkan id
         const { data, error } = await supabase
           .from("mood_entries")
-          .select("id, title, content")
+          .select("id, title, content, note, entry_date")
           .eq("id", entryIdParam)
           .eq("user_id", user.id)
           .maybeSingle();
@@ -59,13 +87,11 @@ export function JournalDetailScreen() {
       }
 
       if (!entry) {
-        // fallback: cari entry hari ini, kalau belum ada → buat
-        const today = todayISO();
         const { data: existing, error: exErr } = await supabase
           .from("mood_entries")
-          .select("id, title, content")
+          .select("id, title, content, note, entry_date")
           .eq("user_id", user.id)
-          .eq("entry_date", today)
+          .eq("entry_date", todayISO())
           .maybeSingle();
 
         if (!exErr && existing) {
@@ -75,9 +101,9 @@ export function JournalDetailScreen() {
             .from("mood_entries")
             .insert({
               user_id: user.id,
-              entry_date: today,
+              entry_date: todayISO(),
             })
-            .select("id, title, content")
+            .select("id, title, content, note, entry_date")
             .single();
 
           if (!insErr && inserted) {
@@ -90,23 +116,70 @@ export function JournalDetailScreen() {
         setCurrentEntryId(entry.id);
         setTitle(entry.title || "");
         if (editorRef.current) {
-          editorRef.current.innerHTML = entry.content || "";
+          editorRef.current.innerHTML = entry.content || entry.note || "";
+          const txt = editorRef.current.innerText.trim();
+          setIsEditorEmpty(txt.length === 0);
         }
+      } else {
+        setIsEditorEmpty(true);
       }
 
       setLoading(false);
     })();
   }, [entryIdParam, router]);
 
+  // ================== TOOLBAR ACTIONS ==================
   function exec(command: string, value?: string) {
     if (typeof document === "undefined") return;
     document.execCommand(command, false, value);
   }
 
+  async function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
+    if (!userId || !currentEntryId || !editorRef.current) return;
+
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setSaving(true);
+
+      const filePath = `${userId}/${currentEntryId}/${Date.now()}-${file.name}`;
+
+      const { data, error } = await supabase.storage
+        .from("journal-images")
+        .upload(filePath, file);
+
+      if (error) throw error;
+
+      const { data: publicData } = supabase.storage
+        .from("journal-images")
+        .getPublicUrl(data.path);
+
+      const url = publicData.publicUrl;
+
+      editorRef.current.focus();
+      document.execCommand("insertImage", false, url);
+    } catch (err: any) {
+      alert(`Gagal upload gambar: ${err.message || "unknown error"}`);
+    } finally {
+      setSaving(false);
+      e.target.value = "";
+    }
+  }
+
+  function applyColor(color: string) {
+    setTextColor(color);
+    exec("foreColor", color);
+    setShowColorPalette(false);
+  }
+
+  // ================== SAVE / CANCEL ==================
   async function handleSave() {
     if (!userId || !currentEntryId || !editorRef.current) return;
 
     const htmlContent = editorRef.current.innerHTML;
+    const plainText = editorRef.current.innerText || "";
+
     setSaving(true);
     try {
       const { error } = await supabase
@@ -114,13 +187,14 @@ export function JournalDetailScreen() {
         .update({
           title: title || null,
           content: htmlContent || null,
-          updated_at: new Date().toISOString(),
+          note: plainText.slice(0, 160) || null,
         })
         .eq("id", currentEntryId)
         .eq("user_id", userId);
 
       if (error) throw error;
-      alert("Catatan tersimpan.");
+
+      router.push("/mood");
     } catch (err: any) {
       alert(`Gagal menyimpan: ${err.message || "unknown error"}`);
     } finally {
@@ -140,138 +214,198 @@ export function JournalDetailScreen() {
     );
   }
 
+  // ================== UI ==================
   return (
     <section className="mt-10 md:mt-14">
-      {/* Judul input (pill besar peach) */}
-      <div className="rounded-[20px] bg-[#FFEFE4] px-6 py-4">
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Judul"
-          className="w-full border-none bg-transparent text-[18px] outline-none placeholder:text-thera-muted"
-        />
-      </div>
-
-      {/* Toolbar kecil */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-foreground">
-        <button
-          type="button"
-          onClick={() => exec("bold")}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          B
-        </button>
-        <button
-          type="button"
-          onClick={() => exec("italic")}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          I
-        </button>
-        <button
-          type="button"
-          onClick={() => exec("underline")}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          U
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const url = prompt("Masukkan URL:");
-            if (url) exec("createLink", url);
-          }}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          Link
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const emoji = prompt("Masukkan emoji:");
-            if (emoji && editorRef.current) {
-              editorRef.current.focus();
-              exec("insertText", emoji);
-            }
-          }}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          😊
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            // upload foto (stub, nanti bisa dihubungkan ke Supabase Storage)
-            const input = document.createElement("input");
-            input.type = "file";
-            input.accept = "image/*";
-            input.onchange = () => {
-              alert(
-                "Untuk sekarang, foto sudah dipilih. Langkah berikutnya bisa kamu sambungkan ke Supabase Storage."
-              );
-            };
-            input.click();
-          }}
-          className="rounded-full bg-white px-3 py-1 shadow-sm"
-        >
-          📷
-        </button>
-
-        {/* Pilih warna teks */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-thera-muted">Warna</span>
+      {/* max-w-10xl supaya sejajar dengan navbar */}
+      <div className="mx-auto max-w-10xl">
+        {/* JUDUL */}
+        <div className="rounded-[20px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-5">
           <input
-            type="color"
-            value={textColor}
-            onChange={(e) => {
-              setTextColor(e.target.value);
-              exec("foreColor", e.target.value);
-            }}
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Judul"
+            className="w-full border-none bg-transparent text-[32px] font-normal text-[#000000] outline-none placeholder:text-[32px] placeholder:text-[#8B8B8B]"
           />
         </div>
-      </div>
 
-      {/* Area catatan besar (pink) */}
-      <div className="mt-4 rounded-[24px] bg-[#FADCE8] p-6">
-        <div
-          ref={editorRef}
-          contentEditable={true}
-          className="min-h-[220px] outline-none text-sm"
-        />
-      </div>
+        {/* TOOLBAR */}
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-foreground">
+          {/* Bold */}
+          <button
+            type="button"
+            onClick={() => exec("bold")}
+            className="flex h-8 w-8 items-center justify-center text-[20px] font-bold text-[#8B8B8B]"
+          >
+            B
+          </button>
 
-      {/* Tombol Simpan & Batal di kanan bawah konten */}
-      <div className="mt-6 flex justify-end gap-4">
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={saving}
-          className="rounded-[9999px] bg-[#A7AAE1] px-6 py-2 text-sm font-medium text-foreground shadow-sm hover:bg-[#9a9fdc] disabled:opacity-60"
-        >
-          {saving ? "Menyimpan..." : "Simpan"}
-        </button>
-        <button
-          type="button"
-          onClick={handleCancel}
-          className="rounded-[9999px] bg-[#696FC7] px-6 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#5a61c0]"
-        >
-          Batal
-        </button>
-      </div>
+          {/* Italic */}
+          <button
+            type="button"
+            onClick={() => exec("italic")}
+            className="flex h-8 w-8 items-center justify-center text-[20px] italic text-[#8B8B8B]"
+          >
+            I
+          </button>
 
-      {/* Wave bawah kiri */}
-      <div className="pointer-events-none absolute bottom-0 left-0 w-[60vw] min-w-[320px]">
-        <svg
-          viewBox="0 0 800 200"
-          className="h-auto w-full"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,160 C200,210 400,110 800,180 L800,260 L0,260 Z"
-            fill="#F5D3C4"
+          {/* Underline */}
+          <button
+            type="button"
+            onClick={() => exec("underline")}
+            className="flex h-8 w-8 items-center justify-center text-[20px] text-[#8B8B8B]"
+          >
+            <span className="underline">U</span>
+          </button>
+
+          {/* Link */}
+          <button
+            type="button"
+            onClick={() => {
+              const url = prompt("Masukkan URL:");
+              if (url) exec("createLink", url);
+            }}
+            className="flex h-8 w-8 items-center justify-center"
+          >
+            <img
+              src="/images/icons/editor-link.png"
+              alt="Link"
+              width={ICON_SIZE}
+              height={ICON_SIZE}
+            />
+          </button>
+
+          {/* Emoji */}
+          <button
+            type="button"
+            onClick={() => {
+              const emoji = prompt("Masukkan emoji (misal 😊):");
+              if (emoji && editorRef.current) {
+                editorRef.current.focus();
+                exec("insertText", emoji);
+              }
+            }}
+            className="flex h-8 w-8 items-center justify-center"
+          >
+            <img
+              src="/images/icons/editor-emoji.png"
+              alt="Emoji"
+              width={ICON_SIZE}
+              height={ICON_SIZE}
+            />
+          </button>
+
+          {/* Bullet list */}
+          <button
+            type="button"
+            onClick={() => exec("insertUnorderedList")}
+            className="flex h-8 w-8 items-center justify-center"
+          >
+            <img
+              src="/images/icons/editor-list.png"
+              alt="List"
+              width={ICON_SIZE}
+              height={ICON_SIZE}
+            />
+          </button>
+
+          {/* Image upload */}
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="flex h-8 w-8 items-center justify-center"
+          >
+            <img
+              src="/images/icons/editor-image.png"
+              alt="Tambah gambar"
+              width={ICON_SIZE}
+              height={ICON_SIZE}
+            />
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleImageChange}
           />
-        </svg>
+
+          {/* Color */}
+          <div className="relative flex items-center">
+            <button
+              type="button"
+              onClick={() => setShowColorPalette((v) => !v)}
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <img
+                src="/images/icons/editor-color.png"
+                alt="Ubah warna teks"
+                width={ICON_SIZE}
+                height={ICON_SIZE}
+              />
+            </button>
+
+            {showColorPalette && (
+              <div className="absolute left-1/2 top-9 z-20 flex -translate-x-1/2 gap-1 rounded-2xl bg-white px-2 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+                {COLOR_OPTIONS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => applyColor(c)}
+                    className="h-5 w-5 rounded-full border border-[#E0E0E0]"
+                    style={{ backgroundColor: c }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* EDITOR */}
+        <div className="mt-6 rounded-[24px] bg-[#FADCE8] p-6">
+          <div className="relative">
+            {/* Hint isi jurnal */}
+            {isEditorEmpty && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-0 px-1 text-[24px] leading-relaxed text-[#8B8B8B]">
+                Tulis isi jurnalmu di sini...
+              </div>
+            )}
+
+            <div
+              ref={editorRef}
+              contentEditable
+              className="min-h-[260px] text-[20px] text-black outline-none"
+              onInput={() => {
+                if (editorRef.current) {
+                  const txt = editorRef.current.innerText.trim();
+                  setIsEditorEmpty(txt.length === 0);
+                }
+              }}
+              style={{ color: textColor }}
+            />
+          </div>
+        </div>
+
+        {/* TOMBOL SIMPAN / BATAL */}
+        <div className="mt-8 flex justify-end gap-6">
+         <button
+           type="button"
+           onClick={handleSave}
+           disabled={saving}
+           className="min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60"
+         >
+           {saving ? "Menyimpan..." : "Simpan"}
+         </button>
+         <button
+           type="button"
+           onClick={handleCancel}
+           className="min-w-[140px] rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+         >
+           Batal
+         </button>
+       </div>
+
       </div>
     </section>
   );

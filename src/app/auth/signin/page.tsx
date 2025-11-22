@@ -4,9 +4,9 @@ import { SignInCard } from "@/components/auth/SignInCard";
 
 export default function SignInPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* Wave kanan bawah (ganti path kalau namanya beda) */}
-      <div className="pointer-events-none absolute -bottom-0 right-0 w-[32vw] max-w-[420px] min-w-[220px]">
+    <main className="relative min-h-screen overflow-hidden bg-white">
+      {/* Wave kanan bawah */}
+      <div className="pointer-events-none absolute bottom-0 right-0 w-[32vw] max-w-[420px] min-w-[220px]">
         <Image
           src="/images/signup-wave.png"
           alt="sign in wave"
@@ -17,38 +17,41 @@ export default function SignInPage() {
         />
       </div>
 
-      <div className="relative z-10 px-4 pb-24 pt-6 md:px-10 lg:px-20">
-        <Navbar />
+      {/* Wrapper utama: navbar + konten sejajar (max-w-10xl) */}
+      <div className="relative z-10 px-4 pb-24 pt-6 md:px-8 lg:px-20">
+        <div className="mx-auto max-w-10xl">
+          <Navbar />
 
-        <section className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-12 md:mt-16 md:flex-row md:items-start md:justify-between">
-          {/* Card Sign In (kiri) – sama offset vertikal seperti SignUp */}
-          <div className="flex justify-center md:flex-1 md:mt-10 lg:mt-12">
-            <SignInCard />
-          </div>
-
-          {/* Judul + ilustrasi (kanan) */}
-          <div className="flex flex-1 flex-col items-center md:mt-6 md:items-center">
-            <div className="mb-8 text-center">
-              <h2 className="text-[32px] md:text-[36px] font-semibold text-foreground">
-                Selamat Datang Kembali!
-              </h2>
-              <p className="mt-2 text-sm md:text-base text-thera-muted">
-                Silahkan masuk ke akun mu
-              </p>
+          <section className="mt-10 flex flex-col items-center gap-12 md:mt-16 md:flex-row md:items-start md:justify-between">
+            {/* Card Sign In – sejajar awal navbar */}
+            <div className="flex justify-start md:flex-1 md:mt-6 lg:mt-8">
+              <SignInCard />
             </div>
 
-            <div className="w-full max-w-[420px]">
-              <Image
-                src="/images/signin-illustration.png" // ganti kalau namanya beda
-                alt="Secure sign in illustration"
-                width={504}
-                height={760}
-                className="h-auto w-full"
-                priority
-              />
+            {/* Teks selamat datang + ilustrasi – konten di tengah */}
+            <div className="flex flex-1 flex-col items-center">
+              <div className="mb-8 text-center">
+                <h2 className="text-[32px] font-semibold text-[#000000] md:text-[48px]">
+                  Selamat Datang Kembali!
+                </h2>
+                <p className="mt-2 text-[16px] font-light text-[#8B8B8B] md:text-[20px]">
+                  Silakan masuk ke akun mu
+                </p>
+              </div>
+
+              <div className="w-full max-w-[420px] md:max-w-[460px] lg:max-w-[500px] mx-auto">
+                <Image
+                  src="/images/signin-illustration.png"
+                  alt="Secure sign in illustration"
+                  width={504}
+                  height={760}
+                  className="h-auto w-full"
+                  priority
+                />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </main>
   );

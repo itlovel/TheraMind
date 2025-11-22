@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Niconne } from "next/font/google";
 
 const niconne = Niconne({
@@ -9,54 +10,57 @@ const niconne = Niconne({
 
 export function Hero() {
   return (
-    <section className="relative mx-auto mt-12 flex max-w-6xl flex-col items-center gap-10 px-4 pb-24 md:mt-16 md:flex-row md:items-start md:justify-between md:px-10 lg:px-0">
-      {/* KIRI: TEKS */}
-      <div className="max-w-xl">
-        {/* Badge Misi Kami */}
-        <div className="mb-8 inline-flex items-center rounded-[9999px] bg-thera-pink px-6 py-2">
-          <span className="text-[18px] md:text-[20px] font-medium text-black">
+    // Lebarnya mengikuti wrapper max-w-10xl di page
+    <section className="mt-14 flex flex-col items-center gap-10 pb-24 md:mt-20 md:flex-row md:items-start md:justify-between">
+      {/* =================== KIRI: TEKS =================== */}
+      <div className="max-w-4xl">
+        {/* Badge Misi Kami – Poppins Medium 20, bg #F2AEBB 50% */}
+        <div className="mb-10 inline-flex items-center rounded-full bg-[#F2AEBB]/50 px-6 py-2">
+          <span className="text-[18px] font-medium text-black md:text-[20px]">
             Misi Kami
           </span>
         </div>
 
-        {/* Heading 1 */}
-        <h2 className="text-[26px] md:text-[38px] lg:text-[50px] xl:text-[58px] font-medium leading-tight text-black">
-          Balance your{" "}
+        {/* Heading utama */}
+        <h1 className="text-[40px] font-medium leading-[1.1] text-black md:text-[56px] lg:text-[64px] xl:text-[80px]">
+          {/* Baris 1 */}
+          <span>Balance your </span>
           <span
-            className={`${niconne.className} text-thera-primary-soft block text-[64px] leading-[0.9] md:inline md:text-[76px] lg:text-[88px] xl:text-[96px]`}
+            className={`${niconne.className} block text-[72px] leading-[0.9] text-[#A7AAE1] md:inline md:text-[100px] lg:text-[112px] xl:text-[128px]`}
           >
             mind
           </span>
-        </h2>
-
-        {/* Heading 2 */}
-        <h2 className="mt-2 text-[26px] md:text-[38px] lg:text-[50px] xl:text-[58px] font-medium leading-tight text-black">
-          Track your{" "}
+          <br />
+          {/* Baris 2 */}
+          <span>Track your </span>
           <span
-            className={`${niconne.className} text-thera-pink block text-[64px] leading-[0.9] md:inline md:text-[76px] lg:text-[88px] xl:text-[96px]`}
+            className={`${niconne.className} block text-[72px] leading-[0.9] text-[#F2AEBB] md:inline md:text-[100px] lg:text-[112px] xl:text-[128px]`}
           >
             mood
           </span>
-        </h2>
+        </h1>
 
-        {/* Deskripsi (bahasa Indonesia) */}
-        <p className="mt-6 max-w-xl text-[16px] md:text-[18px] lg:text-[20px] italic text-[#8B8B8B]">
+        {/* Deskripsi – Poppins Italic 24, #8B8B8B */}
+        <p className="mt-8 max-w-xl text-[16px] italic text-[#8B8B8B] md:text-[20px] xl:text-[24px]">
           Pahami emosimu dengan lebih baik dan bangun hidup yang lebih
           seimbang melalui mood tracker harian.
         </p>
 
-        {/* CTA: Ayo Mulai! */}
-        <div className="mt-10">
-          <button className="inline-flex items-center gap-4 rounded-[9999px] bg-thera-primary px-9 py-3 text-[18px] md:text-[20px] font-medium text-white shadow-cta transition hover:bg-[#5a61c0]">
+        {/* CTA: Ayo Mulai! – sedikit ke tengah di kolom kiri */}
+        <div className="mt-10 flex justify-center md:justify-center">
+          <Link
+            href="/beranda" // ganti ke route beranda yang kamu pakai kalau berbeda
+            className="inline-flex items-center gap-4 rounded-full bg-[#696FC7] px-10 py-3 text-[18px] font-normal text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] transition hover:bg-[#5a61c0] md:text-[20px] xl:text-[24px]"
+          >
             Ayo Mulai!
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 20 20"
-                className="h-4 w-4 text-black -rotate-45"
+                className="h-5 w-5 -rotate-45 text-black"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth={2}
               >
                 <path
                   d="M5 10h8M9 6l4 4-4 4"
@@ -65,12 +69,12 @@ export function Hero() {
                 />
               </svg>
             </span>
-          </button>
+          </Link>
         </div>
       </div>
 
-      {/* KANAN: ILUSTRASI PEREMPUAN + KALENDER */}
-      <div className="w-full max-w-[420px] md:max-w-[460px] lg:max-w-[500px]">
+      {/* =================== KANAN: ILUSTRASI =================== */}
+      <div className="w-full max-w-[420px] md:max-w-[460px] lg:max-w-[520px]">
         <Image
           src="/images/landing-hero.png"
           alt="Ilustrasi perempuan melacak suasana hati"

@@ -36,7 +36,6 @@ export function ForgotPasswordCard() {
     if (error) {
       setError(error.message);
     } else {
-      // arahkan ke Email Sent khusus reset password
       router.push(
         `/auth/email-sent?type=reset&email=${encodeURIComponent(email)}`
       );
@@ -44,26 +43,27 @@ export function ForgotPasswordCard() {
   }
 
   return (
-    // 👉 card sedikit lebih lebar dari signup/signin
-    <div className="w-full max-w-[480px] rounded-[40px] bg-[#F2AEBB]/50 px-8 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
-      {/* inner container: jarak kiri kanan konten */}
-      <div className="mx-auto flex w-full max-w-[380px] flex-col">
+    // card lebih lebar dari sign in / sign up
+    <div className="w-full max-w-[520px] rounded-[40px] border border-[#D9D9D9] bg-[#F2AEBB]/50 px-10 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+      {/* inner container */}
+      <div className="mx-auto flex w-full max-w-[420px] flex-col">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-[32px] font-semibold leading-none text-foreground text-center">
+          <h1 className="text-[32px] font-semibold leading-none text-[#000000] md:text-[48px]">
             Lupa Password?
           </h1>
-          <p className="mt-3 text-[13px] leading-relaxed text-thera-muted text-justify">
-            Masukkan alamat email yang kamu gunakan saat membuat akun, dan kami akan mengirimkan instruksi untuk mengatur ulang kata sandi kamu.
+          <p className="mt-4 text-[14px] font-light leading-relaxed text-[#1E1E1E] md:text-[16px]">
+            Masukkan alamat email yang kamu gunakan saat membuat akun, dan kami
+            akan mengirimkan instruksi untuk mengatur ulang kata sandi kamu.
           </p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-foreground text-left"
+              className="block text-[14px] font-light text-[#1E1E1E] md:text-[16px]"
             >
               Email
             </label>
@@ -73,34 +73,35 @@ export function ForgotPasswordCard() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="block w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-5 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
+              className="block w-full rounded-[9999px] border border-[#000000] bg-white px-5 py-3 text-[14px] text-[#1E1E1E] outline-none ring-offset-0 focus:ring-2 focus:ring-[#696FC7]"
               placeholder="email@example.com"
             />
           </div>
 
-          {/* Button selebar input + jarak lebih lega */}
+          {/* Button Kirim Email */}
           <div className="pt-6">
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
+              className="flex w-full items-center justify-center rounded-[9999px] bg-[#696FC7] px-6 py-3 text-[18px] font-medium text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70 md:text-[24px]"
             >
               {loading ? "Sending..." : "Kirim Email"}
             </button>
           </div>
         </form>
 
-        {/* Error message */}
+        {/* Error / message */}
         <div className="mt-4 min-h-[24px] text-xs">
           {error && <p className="text-red-600">{error}</p>}
+          {message && <p className="text-green-700">{message}</p>}
         </div>
 
         {/* Link ke Sign In */}
-        <p className="mt-6 text-center text-[13px] text-thera-muted">
+        <p className="mt-6 text-center text-[14px] font-light text-[#000000] md:text-[16px]">
           Ingat Password?{" "}
           <Link
             href="/auth/signin"
-            className="font-semibold text-foreground hover:underline"
+            className="font-semibold text-[#000000] hover:underline"
           >
             Masuk
           </Link>
