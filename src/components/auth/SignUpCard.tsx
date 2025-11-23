@@ -3,20 +3,20 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
 export function SignUpCard() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loadingEmail, setLoadingEmail] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleEmailSignUp(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setMessage(null);
     setLoadingEmail(true);
 
     const { error } = await supabase.auth.signUp({
@@ -29,16 +29,15 @@ export function SignUpCard() {
     if (error) {
       setError(error.message);
     } else {
-      setMessage("Check your email to confirm your account.");
-      setEmail("");
-      setPassword("");
+      router.push(
+        `/auth/email-sent?type=signup&email=${encodeURIComponent(email)}`
+      );
     }
   }
 
   async function handleGoogleSignUp() {
     try {
       setError(null);
-      setMessage(null);
       setLoadingGoogle(true);
 
       const origin =
@@ -47,7 +46,7 @@ export function SignUpCard() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${origin}/`, // setelah sign up, kembali ke home (atau ganti ke /dashboard)
+          redirectTo: `${origin}/`,
         },
       });
 
@@ -55,6 +54,8 @@ export function SignUpCard() {
 
       if (error) {
         setError(error.message);
+      } else {
+        router.push("/auth/email-sent?type=signup");
       }
     } catch (err: any) {
       setLoadingGoogle(false);
@@ -63,94 +64,102 @@ export function SignUpCard() {
   }
 
   return (
-    <div className="w-full max-w-[430px] rounded-[32px] bg-[#F9C9DA] px-8 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
-      {/* Header */}
-      <div className="mb-8 flex items-start justify-between">
-        <h1 className="text-[32px] font-semibold leading-none text-foreground">
-          Sign Up
-        </h1>
+    <div className="w-full max-w-[480px] rounded-[40px] border border-[#D9D9D9] bg-[#F2AEBB]/50 px-10 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+      {/* inner container – sama seperti SignInCard */}
+      <div className="mx-auto flex w-full max-w-[380px] flex-col">
+        {/* Header */}
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <h1 className="text-[32px] font-semibold leading-none text-[#000000] md:text-[48px]">
+            Daftar
+          </h1>
 
-        <button
-          type="button"
-          onClick={handleGoogleSignUp}
-          className="flex items-center gap-2 text-[13px] font-medium text-thera-muted"
-          disabled={loadingGoogle}
-        >
-          <span>Register with</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
-            <Image
-              src="/images/google-logo.png"
-              alt="Google"
-              width={16}
-              height={16}
+          <button
+            type="button"
+            onClick={handleGoogleSignUp}
+            className="flex items-center gap-2 text-[14px] font-medium text-[#000000] disabled:opacity-70 md:text-[16px]"
+            disabled={loadingGoogle}
+          >
+            <span>Daftar dengan</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
+              <Image
+                src="/images/google-logo.png"
+                alt="Google"
+                width={24}
+                height={24}
+              />
+            </span>
+          </button>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleEmailSignUp} className="space-y-5">
+          {/* Email */}
+          <div className="space-y-2">
+            <label
+              htmlFor="email"
+              className="block text-[14px] font-light text-[#1E1E1E] md:text-[16px]"
+            >
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="block w-full rounded-[9999px] border border-[#8B8B8B] bg-white px-5 py-3 text-[14px] text-[#1E1E1E] outline-none ring-offset-0 focus:ring-2 focus:ring-[#696FC7]"
+              placeholder="email@example.com"
             />
-          </span>
-        </button>
-      </div>
+          </div>
 
-      {/* Form */}
-      <form onSubmit={handleEmailSignUp} className="space-y-5">
-        <div className="space-y-2">
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-foreground"
-          >
-            Email address
-          </label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
-            placeholder="you@example.com"
-          />
+          {/* Password */}
+          <div className="space-y-2">
+            <label
+              htmlFor="password"
+              className="block text-[14px] font-light text-[#1E1E1E] md:text-[16px]"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="block w-full rounded-[9999px] border border-[#8B8B8B] bg-white px-5 py-3 text-[14px] text-[#1E1E1E] outline-none ring-offset-0 focus:ring-2 focus:ring-[#696FC7]"
+              placeholder="••••••••"
+            />
+          </div>
+
+          {/* Button Daftar */}
+          <div className="pt-4 flex justify-center">
+            <button
+              type="submit"
+              disabled={loadingEmail}
+              className="flex w-[260px] items-center justify-center rounded-[9999px] bg-[#696FC7] px-6 py-3 text-[18px] font-medium text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70 md:w-[280px] md:text-[24px]"
+            >
+              {loadingEmail ? "Creating..." : "Daftar"}
+            </button>
+          </div>
+        </form>
+
+        {/* Feedback error */}
+        <div className="mt-4 min-h-[24px] text-xs">
+          {error && <p className="text-red-600">{error}</p>}
         </div>
 
-        <div className="space-y-2">
-          <label
-            htmlFor="password"
-            className="block text-sm font-medium text-foreground"
+        {/* Footer link */}
+        <p className="mt-6 text-center text-[14px] font-light text-[#000000] md:text-[16px]">
+          Sudah memiliki akun?{" "}
+          <Link
+            href="/auth/signin"
+            className="font-semibold text-[#000000] hover:underline"
           >
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none ring-offset-0 focus:ring-2 focus:ring-thera-button"
-            placeholder="••••••••"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loadingEmail}
-          className="mt-3 flex w-full items-center justify-center rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
-        >
-          {loadingEmail ? "Creating..." : "Create an Account"}
-        </button>
-      </form>
-
-      {/* Feedback */}
-      <div className="mt-4 min-h-[24px] text-xs">
-        {error && <p className="text-red-600">{error}</p>}
-        {message && <p className="text-green-700">{message}</p>}
+            Masuk
+          </Link>
+        </p>
       </div>
-
-      {/* Footer link */}
-      <p className="mt-6 text-center text-[13px] text-thera-muted">
-        Already have an account?{" "}
-        <Link
-        href="/auth/signin"
-        className="font-semibold text-foreground hover:underline">
-            Sign In
-        </Link>
-      </p>
     </div>
   );
 }
