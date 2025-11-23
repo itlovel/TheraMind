@@ -435,8 +435,19 @@ export default function MoodScreen() {
   }
 
   async function handleSend() {
-    await saveTodayEntry();
-  }
+  // simpan dulu mood & note hari ini
+  const entryId = await saveTodayEntry();
+
+  // kalau gagal simpan / mood belum dipilih, jangan pindah halaman
+  if (!entryId || !selectedMood) return;
+
+  // setelah berhasil, pindah ke halaman affirmation
+  router.push(
+    `/mood/affirmation?mood=${selectedMood}&reason=${encodeURIComponent(
+      note || ""
+    )}`
+  );
+}
 
   async function handleGoDetail() {
     const entryId = await saveTodayEntry();
