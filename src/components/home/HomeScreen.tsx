@@ -23,7 +23,7 @@ const FEATURES: FeatureCard[] = [
     title: "Daily Emotion Quiz",
     description: "Jawab pertanyaan untuk mengukur perasaanmu hari ini.",
     imageSrc: "/images/home/features/daily-quiz.png",
-    href: "/game/quiz",
+    href: "/game/daily-quiz",
   },
   {
     key: "regulation",
@@ -31,7 +31,7 @@ const FEATURES: FeatureCard[] = [
     description:
       "Mainkan game interaktif untuk menenangkan dan menstabilkan emosimu.",
     imageSrc: "/images/home/features/regulation-game.png",
-    href: "/game",
+    href: "/game/regulation",
   },
   {
     key: "tracker",
@@ -46,7 +46,7 @@ const FEATURES: FeatureCard[] = [
     title: "Journaling",
     description: "Simpan cerita dan ekspresikan perasaanmu secara digital.",
     imageSrc: "/images/home/features/journaling.png",
-    href: "/mood",
+    href: "/mood/detail",
   },
   {
     key: "chat-ai",

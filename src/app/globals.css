@@ -8,7 +8,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #ffffff;
     --foreground: #ededed;
   }
 }
@@ -51,6 +51,32 @@
   --shadow-nav: 0 18px 45px rgba(0, 0, 0, 0.08);
   --shadow-cta: 0 12px 30px rgba(105, 111, 199, 0.45);
 }
+
+/* Game Pernapasan – breathing ball */
+.breathing-circle {
+  background-image: linear-gradient(135deg, #A7ACEC, #F2AEBB);
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+@keyframes breathingPulse {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 40px rgba(105, 111, 199, 0.45);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 90px rgba(242, 174, 187, 0.75);
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 40px rgba(105, 111, 199, 0.45);
+  }
+}
+
+.breathing-circle--active {
+  animation: breathingPulse 12s ease-in-out infinite;
+}
+
 
 body {
   background: var(--background);

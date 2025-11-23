@@ -231,7 +231,7 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
         <div className="mt-28 flex justify-center gap-10">
           <button
             type="button"
-            onClick={() => router.push("/game")}
+            onClick={() => router.push("/game/daily-quiz")}
             className="h-9 w-[240px] rounded-[9999px] border border-black bg-[#A7ACEC] text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105"
           >
             Coba Kuis

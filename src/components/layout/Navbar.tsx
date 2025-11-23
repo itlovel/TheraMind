@@ -38,17 +38,17 @@ export function Navbar() {
   // ====== SUSUNAN MENU ======
   const itemsLoggedOut: NavItem[] = [
     { label: "Beranda", href: "/beranda" },
-    { label: "Game", href: "/game" },
+    { label: "Game", href: "/game/regulation" },
     { label: "Artikel", href: "/artikel" },
     { label: "Masuk", href: "/auth/signin" },
   ];
 
   const itemsLoggedIn: NavItem[] = [
-    { label: "Chat AI", href: "/chat-ai" },   // ⬅️ paling kiri setelah logo
-    { label: "Beranda", href: "/beranda" },
+    { label: "Beranda", href: "/beranda" }, // ⬅️ paling kiri setelah logo
     { label: "Mood", href: "/mood" },
-    { label: "Game", href: "/game" },
+    { label: "Game", href: "/game/regulation" },
     { label: "Artikel", href: "/artikel" },
+    { label: "Chat AI", href: "/chat-ai" },
   ];
 
   const navItems = isLoggedIn ? itemsLoggedIn : itemsLoggedOut;

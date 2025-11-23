@@ -409,7 +409,7 @@ export function DailyEmotionQuizScreen() {
             {/* tombol kembali */}
             <button
               type="button"
-              onClick={handleBackCard}
+              onClick={() => router.push("/mood")}
               className="inline-flex items-center gap-3 text-[20px] font-medium text-[#000000] md:text-[24px]"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-white">
