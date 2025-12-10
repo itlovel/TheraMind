@@ -11,21 +11,29 @@ type NavItem = {
   href: string;
 };
 
+type AuthState = "unknown" | "loggedOut" | "loggedIn";
+
 export function Navbar() {
   const pathname = usePathname();
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authState, setAuthState] = useState<AuthState>("unknown");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Cek status login Supabase sekali, dan dengarkan perubahan
   useEffect(() => {
     let mounted = true;
 
-    supabase.auth.getUser().then(({ data }) => {
+    const init = async () => {
+      const { data } = await supabase.auth.getUser();
       if (!mounted) return;
-      setIsLoggedIn(!!data.user);
-    });
+      setAuthState(data.user ? "loggedIn" : "loggedOut");
+    };
+
+    init();
 
     const { data: subscription } = supabase.auth.onAuthStateChange(
       (_event, session) => {
-        setIsLoggedIn(!!session?.user);
+        if (!mounted) return;
+        setAuthState(session?.user ? "loggedIn" : "loggedOut");
       }
     );
 
@@ -35,7 +43,7 @@ export function Navbar() {
     };
   }, []);
 
-  // ====== SUSUNAN MENU ======
+  // BELUM login: Beranda, Game, Artikel, Masuk
   const itemsLoggedOut: NavItem[] = [
     { label: "Beranda", href: "/beranda" },
     { label: "Game", href: "/game/regulation" },
@@ -43,49 +51,111 @@ export function Navbar() {
     { label: "Masuk", href: "/auth/signin" },
   ];
 
+  // SUDAH login: Beranda, Mood, Game, Artikel, Chat AI
   const itemsLoggedIn: NavItem[] = [
-    { label: "Beranda", href: "/beranda" }, // ⬅️ paling kiri setelah logo
+    { label: "Beranda", href: "/beranda" },
     { label: "Mood", href: "/mood" },
     { label: "Game", href: "/game/regulation" },
     { label: "Artikel", href: "/artikel" },
     { label: "Chat AI", href: "/chat-ai" },
   ];
 
-  const navItems = isLoggedIn ? itemsLoggedIn : itemsLoggedOut;
+  // Hanya set navItems kalau authState sudah jelas
+  let navItems: NavItem[] | null = null;
+  if (authState === "loggedIn") navItems = itemsLoggedIn;
+  if (authState === "loggedOut") navItems = itemsLoggedOut;
+
+  const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className="flex justify-center pt-4 md:pt-6">
-      <nav className="relative flex h-[78px] w-full max-w-10xl items-center rounded-[9999px] bg-thera-nav pr-6 pl-6 shadow-nav md:pr-8 md:pl-8 lg:pr-10 lg:pl-10">
-        {/* Bulatan logo – menutupi ujung kiri pill */}
-        <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 flex h-full aspect-square items-center justify-center rounded-full bg-[#F5D3C4]">
-          <Image
-            src="/images/logo-theramind.png"
-            alt="Logo Theramind"
-            width={52}
-            height={52}
-            className="h-[52px] w-[52px] object-contain"
-          />
-        </div>
+    <header className="flex justify-center pt-4 lg:pt-6">
+      <nav className="relative w-full max-w-10xl bg-thera-nav shadow-nav px-4 py-3 sm:px-6 rounded-none lg:rounded-[9999px] lg:px-8 lg:py-0 lg:h-[78px]">
+        {/* ============= MOBILE + TABLET (<= lg) : BURGER MENU ============= */}
+        <div className="lg:hidden">
+          {/* bar atas: logo kiri, text Theramind, burger kanan */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {/* logo bulat di kiri */}
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5D3C4]">
+                <Image
+                  src="/images/logo-theramind.png"
+                  alt="Logo Theramind"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+              </div>
+              <span className="text-base font-normal text-black">
+                Theramind
+              </span>
+            </div>
 
-        {/* Brand text – digeser supaya tidak menabrak bulatan */}
-        <div className="flex items-center">
-          <span className="ml-[72px] text-[18px] font-normal text-black md:text-[24px]">
-            Theramind
-          </span>
-        </div>
-
-        {/* Menu (semua item berjejer dari kiri ke kanan) */}
-        <div className="ml-6 flex flex-1 items-center justify-end">
-          <div className="flex items-center gap-5 md:gap-7 lg:gap-9">
-            {navItems.map((item) => (
-              <NavButton
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                pathname={pathname}
-              />
-            ))}
+            <button
+              type="button"
+              onClick={toggleMobileMenu}
+              className="flex h-10 w-10 items-center justify-center"
+              aria-label="Toggle navigation menu"
+            >
+              <span className="text-2xl leading-none text-black">
+                {isMobileMenuOpen ? "✕" : "≡"}
+              </span>
+            </button>
           </div>
+
+          {/* menu dropdown vertikal ketika burger dibuka */}
+          {isMobileMenuOpen && navItems && (
+            <div className="mt-6 flex w-full flex-col items-center gap-4 pb-2">
+              {navItems.map((item) => (
+                <NavButton
+                  key={item.href}
+                  href={item.href}
+                  label={item.label}
+                  pathname={pathname}
+                  variant="mobile"
+                  onClick={closeMobileMenu}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ============= DESKTOP (>= lg) : NAV HORIZONTAL ============= */}
+        <div className="hidden h-[78px] items-center lg:flex">
+          {/* bulatan logo kiri, setinggi navbar */}
+          <div className="pointer-events-none absolute left-0 top-1/2 hidden h-[78px] aspect-square -translate-y-1/2 items-center justify-center rounded-full bg-[#F5D3C4] lg:flex">
+            <Image
+              src="/images/logo-theramind.png"
+              alt="Logo Theramind"
+              width={52}
+              height={52}
+              className="h-[52px] w-[52px] object-contain"
+            />
+          </div>
+
+          {/* teks brand */}
+          <div className="flex items-center">
+            <span className="ml-[72px] text-[18px] font-normal text-black xl:text-[22px]">
+              Theramind
+            </span>
+          </div>
+
+          {/* menu pill di kanan, hanya render kalau authState sudah siap */}
+          {navItems && (
+            <div className="ml-6 flex flex-1 items-center justify-end">
+              <div className="flex flex-nowrap items-center justify-end gap-5 xl:gap-7">
+                {navItems.map((item) => (
+                  <NavButton
+                    key={item.href}
+                    href={item.href}
+                    label={item.label}
+                    pathname={pathname}
+                    variant="desktop"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </nav>
     </header>
@@ -96,21 +166,34 @@ type NavButtonProps = {
   href: string;
   label: string;
   pathname: string;
+  variant?: "desktop" | "mobile";
+  onClick?: () => void;
 };
 
-function NavButton({ href, label, pathname }: NavButtonProps) {
+function NavButton({
+  href,
+  label,
+  pathname,
+  variant = "desktop",
+  onClick,
+}: NavButtonProps) {
   const isActive =
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  const base =
+    "rounded-[9999px] border border-black text-center font-normal text-black transition-colors hover:bg-thera-peach";
+
+  const desktopSize =
+    "px-4 py-1 text-sm lg:px-5 lg:text-base xl:px-6 xl:text-lg whitespace-nowrap";
+  const mobileSize = "w-full max-w-[260px] px-4 py-1.5 text-base";
+
+  const size = variant === "mobile" ? mobileSize : desktopSize;
+  const active = isActive ? "bg-thera-peach" : "bg-white";
+
   return (
-    <Link
-      href={href}
-      className={`rounded-[9999px] border border-black px-5 py-1 text-center text-[18px] font-normal text-black md:text-[24px] ${
-        isActive ? "bg-thera-peach" : "bg-white"
-      } hover:bg-thera-peach transition-colors`}
-    >
+    <Link href={href} onClick={onClick} className={`${base} ${size} ${active}`}>
       {label}
     </Link>
   );
