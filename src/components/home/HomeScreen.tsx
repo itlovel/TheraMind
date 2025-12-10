@@ -70,18 +70,18 @@ export function HomeScreen() {
     <main className="relative min-h-screen bg-white">
       {/* =============== HERO (PUTIH) =============== */}
       <section className="bg-white">
-        <div className="mx-auto flex max-w-10xl flex-col gap-10 px-4 pb-16 pt-10 md:flex-row md:items-center md:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-10xl flex-col gap-8 px-4 pb-12 pt-8 md:flex-row md:items-center md:px-8 lg:px-20 lg:pb-10 lg:pt-8 2xl:pb-16 2xl:pt-10 lg:min-h-[calc(100vh-120px)] 2xl:min-h-[calc(100vh-140px)]">
           {/* Kiri: teks */}
           <div className="flex-1">
-            <h1 className="text-[40px] font-medium leading-tight text-black md:text-[64px] lg:text-[80px]">
+            <h1 className="text-[32px] font-medium leading-tight text-black md:text-[48px] lg:text-[56px] 2xl:text-[80px]">
               Apa itu
               <br />
               TheraMind?
             </h1>
 
             <p
-              className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#8B8B8B] md:text-[20px] lg:text-[24px]"
-              style={{ textAlign: "justify" }} // ⬅️ rata kiri–kanan
+              className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#8B8B8B] md:text-[18px] lg:text-[20px] 2xl:text-[24px]"
+              style={{ textAlign: "justify" }} // rata kiri–kanan
             >
               TheraMind adalah website yang membantumu mengenali dan mengatur
               emosi, serta meningkatkan kesadaran kesehatan mental melalui
@@ -89,7 +89,7 @@ export function HomeScreen() {
             </p>
 
             {/* ===== Tujuan TheraMind ===== */}
-<h2 className="mt-8 text-[64px] font-semibold leading-tight text-black">
+            <h2 className="mt-8 text-[40px] md:text-[48px] lg:text-[64px] font-semibold leading-tight text-black">
   Tujuan TheraMind
 </h2>
 
@@ -100,15 +100,15 @@ export function HomeScreen() {
     "Meningkatkan literasi kesehatan mental.",
   ].map((text, idx) => (
     <div key={idx} className="relative">
-      {/* pill pink – tinggi sama dengan bulatan (h-16) */}
-      <div className="flex h-16 items-center rounded-full bg-[#F9C9D6] pl-20 pr-10">
-        <p className="text-[20px] font-light leading-snug text-[#222222]">
+      {/* Pill pink: tinggi fleksibel, ikut isi */}
+      <div className="flex items-center rounded-full bg-[#F9C9D6] pl-16 pr-6 py-2 md:pl-20 md:py-3">
+        <p className="text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] font-light leading-snug text-[#222222]">
           {text}
         </p>
       </div>
 
-      {/* bulatan angka yang menimpa ujung kiri pill */}
-      <div className="absolute left-0 top-1/2 flex h-16 w-16 -translate-y-1/2 items-center justify-center rounded-full bg-[#696FC7] text-[32px] font-normal text-white">
+      {/* Bulatan angka: ukuran tetap, diposisikan di tengah pill */}
+      <div className="absolute left-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#696FC7] text-[18px] md:h-11 md:w-11 md:text-[20px] lg:h-13 lg:w-13 lg:text-[24px] font-normal text-white">
         {idx + 1}
       </div>
     </div>
