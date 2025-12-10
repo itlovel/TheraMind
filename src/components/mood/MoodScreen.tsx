@@ -65,6 +65,15 @@ const MOOD_RING_COLORS: Record<MoodType, string> = {
   sad: "#787EE3",
 };
 
+// label teks untuk ringkasan
+const MOOD_LABELS: Record<MoodType, string> = {
+  happy: "senang",
+  calm: "tenang",
+  dizzy: "bingung",
+  angry: "marah",
+  sad: "sedih",
+};
+
 function getGreeting() {
   const hour = new Date().getHours();
   if (hour >= 5 && hour < 11) return "Selamat Pagi,";
@@ -82,11 +91,9 @@ type MoodSummaryDonutProps = {
   dominantMood: MoodType | null;
 };
 
-function MoodSummaryDonut({
-  counts,
-  dominantMood,
-  thickness = 58, // tetap tebal
-}: MoodSummaryDonutProps & { thickness?: number }) {
+function MoodSummaryDonut({ counts, dominantMood }: MoodSummaryDonutProps) {
+  const thickness = 58; // tebal ring
+
   const total = (Object.keys(counts) as MoodType[]).reduce(
     (acc, key) => acc + counts[key],
     0
@@ -94,15 +101,16 @@ function MoodSummaryDonut({
 
   const ORDER: MoodType[] = ["happy", "calm", "dizzy", "angry", "sad"];
 
-  // ukuran SVG
-  const CX = 110;
-  const CY = 110;
+  // ukuran SVG (tetap, nanti diskalakan via CSS)
+  const SVG_SIZE = 220;
+  const CX = SVG_SIZE / 2;
+  const CY = SVG_SIZE / 2;
   const OUTER_RADIUS = 110;
   const STROKE_WIDTH = thickness;
   const INNER_RADIUS = OUTER_RADIUS - STROKE_WIDTH;
   const RING_RADIUS = (OUTER_RADIUS + INNER_RADIUS) / 2;
 
-  // gap antar warna (lebih besar)
+  // gap antar warna
   const BASE_GAP_DEG = 8;
 
   function polarToCartesian(
@@ -180,44 +188,43 @@ function MoodSummaryDonut({
     : undefined;
 
   return (
-    <div className="relative flex h-[320px] w-[320px] items-center justify-center">
-      {/* background ring putih supaya antar warna ada gap putih */}
-      <svg viewBox="0 0 220 220" className="h-[270px] w-[270px]">
-        <circle
-          cx={CX}
-          cy={CY}
-          r={RING_RADIUS}
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth={STROKE_WIDTH + 6}
-        />
-        {arcs}
-      </svg>
+  <div className="relative mx-auto flex aspect-square w-full max-w-[210px] sm:max-w-[240px] md:max-w-[270px] lg:max-w-[300px] items-center justify-center">
+    {/* background ring putih */}
+    <svg viewBox="0 0 220 220" className="h-full w-full">
+      <circle
+        cx={CX}
+        cy={CY}
+        r={RING_RADIUS}
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth={STROKE_WIDTH + 6}
+      />
+      {arcs}
+    </svg>
 
-      {/* lingkaran putih tengah – diperbesar untuk bikin jarak ke donut */}
-      <div className="absolute flex h-[170px] w-[170px] flex-col items-center justify-center rounded-full bg-white px-4 text-center text-[15px] leading-snug text-[#000000]">
-        {total === 0 ? (
-          <span>Belum ada data mood bulan ini</span>
-        ) : dominant ? (
-          <>
-            <Image
-              src={dominant.iconSrc}
-              alt={dominant.label}
-              width={42}
-              height={42}
-              className="mb-1"
-            />
-            <span>
-              Sebagian besar mood kamu adalah{" "}
-              <strong>{dominant.label.toLowerCase()}</strong>
-            </span>
-          </>
-        ) : null}
-      </div>
+    {/* lingkaran putih tengah */}
+    <div className="absolute flex h-[58%] w-[58%] flex-col items-center justify-center rounded-full bg-white px-3 text-center text-[12px] sm:text-[13px] md:text-[14px] leading-snug text-[#000000]">
+      {total === 0 ? (
+        <span>Belum ada data mood bulan ini</span>
+      ) : dominant ? (
+        <>
+          <Image
+            src={dominant.iconSrc}
+            alt={dominant.label}
+            width={42}
+            height={42}
+            className="mb-1 h-[32px] w-[32px] sm:h-[38px] sm:w-[38px]"
+          />
+          <span>
+            Sebagian besar mood kamu adalah{" "}
+            <strong>{dominant.label.toLowerCase()}</strong>
+          </span>
+        </>
+      ) : null}
     </div>
-  );
+  </div>
+);
 }
-
 
 /* ===========================
    MAIN COMPONENT
@@ -313,16 +320,37 @@ export default function MoodScreen() {
   }
 
   async function loadRecentEntries(uid: string) {
-    const { data, error } = await supabase
-      .from("mood_entries")
-      .select("id, entry_date, mood, title, note")
-      .eq("user_id", uid)
-      .order("entry_date", { ascending: false })
-      .limit(3);
+  const { data, error } = await supabase
+    .from("mood_entries")
+    .select("id, entry_date, mood, title, note")
+    .eq("user_id", uid)
+    .order("entry_date", { ascending: false })
+    .limit(30); // ambil lebih banyak dulu, nanti kita pilah di client
 
-    if (error) throw error;
-    setRecentEntries((data as MoodEntry[]) ?? []);
+  if (error) throw error;
+
+  const rows = (data ?? []) as MoodEntry[];
+
+  // Ambil maksimal 3 entri dengan tanggal berbeda (3 hari terakhir)
+  const uniqueByDate: MoodEntry[] = [];
+  const seenDates = new Set<string>();
+
+  for (const row of rows) {
+    if (!row.entry_date) continue;
+
+    if (seenDates.has(row.entry_date)) {
+      // sudah ada card untuk tanggal ini, lewati
+      continue;
+    }
+
+    uniqueByDate.push(row);
+    seenDates.add(row.entry_date);
+
+    if (uniqueByDate.length >= 3) break;
   }
+
+  setRecentEntries(uniqueByDate);
+}
 
   async function loadMonthlySummary(uid: string) {
     const now = new Date();
@@ -421,6 +449,7 @@ export default function MoodScreen() {
         ]);
 
         setNote("");
+        setTodayEntryId(entryId);
         return entryId;
       }
 
@@ -435,19 +464,15 @@ export default function MoodScreen() {
   }
 
   async function handleSend() {
-  // simpan dulu mood & note hari ini
-  const entryId = await saveTodayEntry();
+    const entryId = await saveTodayEntry();
+    if (!entryId || !selectedMood) return;
 
-  // kalau gagal simpan / mood belum dipilih, jangan pindah halaman
-  if (!entryId || !selectedMood) return;
-
-  // setelah berhasil, pindah ke halaman affirmation
-  router.push(
-    `/mood/affirmation?mood=${selectedMood}&reason=${encodeURIComponent(
-      note || ""
-    )}`
-  );
-}
+    router.push(
+      `/mood/affirmation?mood=${selectedMood}&reason=${encodeURIComponent(
+        note || ""
+      )}`
+    );
+  }
 
   async function handleGoDetail() {
     const entryId = await saveTodayEntry();
@@ -472,173 +497,176 @@ export default function MoodScreen() {
     <>
       {/* Greeting + nama user */}
       <div className="mb-8">
-        <p className="text-[32px] font-light text-[#696FC7]">{greeting}</p>
-        <h1 className="mt-1 text-[38px] font-medium text-[#000000]">
+        <p className="text-[28px] sm:text-[32px] font-light text-[#696FC7]">
+          {greeting}
+        </p>
+        <h1 className="mt-1 text-[34px] sm:text-[38px] font-medium text-[#000000]">
           {userName}
         </h1>
       </div>
 
       {/* 3 kartu terakhir + panah ke recap journal */}
-      <div className="flex items-center gap-20">
-        <div className="flex flex-1 flex-wrap gap-20">
-          {recentEntries.map((entry) => {
-            const mood = entry.mood && isMood(entry.mood) ? entry.mood : null;
+      <div className="flex flex-wrap items-center gap-6 md:gap-10">
+  <div className="flex flex-1 flex-wrap gap-6 md:gap-8">
+    {recentEntries.map((entry) => {
+      const mood = entry.mood && isMood(entry.mood) ? entry.mood : null;
 
-            const moodOption = mood
-              ? MOOD_OPTIONS.find((m) => m.value === mood)
-              : undefined;
+      const moodOption = mood
+        ? MOOD_OPTIONS.find((m) => m.value === mood)
+        : undefined;
 
-            const cardColors = mood
-              ? MOOD_CARD_COLORS[mood]
-              : { top: "#E5E5E5", bg: "#F7F7F7" };
+      const cardColors = mood
+        ? MOOD_CARD_COLORS[mood]
+        : { top: "#E5E5E5", bg: "#F7F7F7" };
 
-            const dateObj = new Date(entry.entry_date);
-            const dateLabel = dateObj.toLocaleDateString("id-ID", {
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-            });
+      const dateObj = new Date(entry.entry_date);
+      const dateLabel = dateObj.toLocaleDateString("id-ID", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      });
 
-            const titleText =
-              entry.title && entry.title.trim().length > 0
-                ? entry.title
-                : entry.note && entry.note.trim().length > 0
-                ? entry.note
-                : "Jurnal tanpa judul";
+      const titleText =
+        entry.title && entry.title.trim().length > 0
+          ? entry.title
+          : entry.note && entry.note.trim().length > 0
+          ? entry.note
+          : "Jurnal tanpa judul";
 
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                onClick={() =>
-                  router.push(`/mood/detail?entryId=${entry.id}`)
-                }
-                className="flex w-[310px] flex-col overflow-hidden rounded-b-[24px] border border-[#C7C7C7] bg-transparent shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition hover:translate-y-[1px]"
-              >
-                {/* bar atas */}
-                <div
-                  className="h-[10px] w-full"
-                  style={{ backgroundColor: cardColors.top }}
-                />
-
-                {/* badan card */}
-                <div
-                  className="flex flex-1 flex-col justify-between rounded-b-[24px] px-5 py-4"
-                  style={{ backgroundColor: cardColors.bg }}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <p
-                      className="max-w-[220px] text-left text-[20px] font-normal leading-snug"
-                      style={{ color: CARD_TEXT_COLOR }}
-                    >
-                      {titleText}
-                    </p>
-
-                    {moodOption && (
-                      <Image
-                        src={moodOption.iconSrc}
-                        alt={moodOption.label}
-                        width={32}
-                        height={32}
-                        className="h-8 w-8"
-                      />
-                    )}
-                  </div>
-
-                  <p
-                    className="mt-3 text-right text-[12px] font-normal"
-                    style={{ color: CARD_TEXT_COLOR }}
-                  >
-                    {dateLabel}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* tombol panah ke recap mood journal */}
+      return (
         <button
+          key={entry.id}
           type="button"
-          onClick={() => router.push("/mood/recap")}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
+          onClick={() =>
+            router.push(`/mood/detail?entryId=${entry.id}`)
+          }
+          className="flex w-full max-w-[310px] flex-col overflow-hidden rounded-b-[24px] border border-[#C7C7C7] bg-transparent shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition hover:translate-y-[1px]"
         >
-          <span className="sr-only">Lihat rekapan mood</span>
-          <svg
-            viewBox="0 0 20 20"
-            className="h-8 w-8 text-white"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.4}
+          {/* bar atas */}
+          <div
+            className="h-[10px] w-full"
+            style={{ backgroundColor: cardColors.top }}
+          />
+
+          {/* badan card */}
+          <div
+            className="flex flex-1 flex-col justify-between rounded-b-[24px] px-5 py-4"
+            style={{ backgroundColor: cardColors.bg }}
           >
-            <path
-              d="M7 5l5 5-5 5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+            <div className="flex items-center justify-between gap-3">
+              <p
+                className="max-w-[220px] text-left text-[18px] sm:text-[20px] font-normal leading-snug"
+                style={{ color: CARD_TEXT_COLOR }}
+              >
+                {titleText}
+              </p>
+
+              {moodOption && (
+                <Image
+                  src={moodOption.iconSrc}
+                  alt={moodOption.label}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8"
+                />
+              )}
+            </div>
+
+            <p
+              className="mt-3 text-right text-[11px] sm:text-[12px] font-normal"
+              style={{ color: CARD_TEXT_COLOR }}
+            >
+              {dateLabel}
+            </p>
+          </div>
         </button>
-      </div>
+      );
+    })}
+  </div>
+
+  {/* tombol panah ke recap mood journal */}
+  <button
+    type="button"
+    onClick={() => router.push("/mood/recap")}
+    className="ml-auto flex h-16 w-16 flex-none items-center justify-center rounded-full bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
+  >
+    <span className="sr-only">Lihat rekapan mood</span>
+    <svg
+      viewBox="0 0 20 20"
+      className="h-8 w-8 text-white"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+    >
+      <path
+        d="M7 5l5 5-5 5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </button>
+</div>
 
       {/* bawah: card mood hari ini + card ringkasan */}
-      <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center">
-
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
         {/* CARD MOOD HARI INI */}
-        <div className="relative rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-10 pt-16 pb-8 shadow-[0_1px_6px_rgba(0,0,0,0.16)]">
-          <h2 className="text-center text-[32px] font-normal text-[#262626]">
+        <section className="relative rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-5 pt-10 pb-8 shadow-[0_1px_6px_rgba(0,0,0,0.16)] sm:px-7 sm:pt-12 lg:px-10 lg:pt-16">
+          <h2 className="text-center text-[24px] sm:text-[28px] lg:text-[32px] font-normal text-[#262626]">
             Apa yang kamu rasakan hari ini?
           </h2>
 
-          {/* pilihan mood – diperbesar, tanpa ring putih */}
-<div className="mt-10 flex justify-center gap-10">
-  {MOOD_OPTIONS.map((mood) => {
-    const isSelected = selectedMood === mood.value;
-    const circleColor = MOOD_CIRCLE_COLORS[mood.value];
+          {/* pilihan mood – responsive, bisa wrap */}
+          <div className="mt-8 flex flex-wrap justify-center gap-6 sm:mt-10 sm:gap-8 lg:gap-10">
+            {MOOD_OPTIONS.map((mood) => {
+  const isSelected = selectedMood === mood.value;
+  const circleColor = MOOD_CIRCLE_COLORS[mood.value];
 
-    const size = isSelected ? 105 : 90; // mood terpilih lebih besar
-    const iconSize = isSelected ? 70 : 64;
+  const baseSize = 90;
+  const selectedSize = 100;
+  const size = isSelected ? selectedSize : baseSize;
+  const iconSize = size - 14; // margin tipis di tepi
 
-    return (
-      <button
-        key={mood.value}
-        type="button"
-        onClick={() => setSelectedMood(mood.value)}
-        className="flex items-center justify-center transition-transform"
+  return (
+    <button
+      key={mood.value}
+      type="button"
+      onClick={() => setSelectedMood(mood.value)}
+      className="flex items-center justify-center transition-transform"
+      style={{
+        transform: isSelected ? "scale(1.06)" : "scale(1)",
+      }}
+    >
+      <div
+        className="flex items-center justify-center rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.16)]"
         style={{
-          transform: isSelected ? "scale(1.06)" : "scale(1)",
+          width: size,
+          height: size,
+          backgroundColor: circleColor,
         }}
       >
-        <div
-          className="flex items-center justify-center rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.16)]"
-          style={{
-            width: size,
-            height: size,
-            backgroundColor: circleColor, // langsung warna mood, TANPA halo putih
-          }}
-        >
-          <Image
-            src={mood.iconSrc}
-            alt={mood.label}
-            width={iconSize}
-            height={iconSize}
-            className={`h-[${iconSize}px] w-[${iconSize}px]`}
-          />
-        </div>
-      </button>
-    );
-  })}
-</div>
+        <Image
+          src={mood.iconSrc}
+          alt={mood.label}
+          width={iconSize}
+          height={iconSize}
+          className="h-full w-full"
+        />
+      </div>
+    </button>
+  );
+})}
 
+          </div>
 
           {/* area input + add image + detail */}
-          <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-stretch">
-            {/* textarea lebih panjang ke samping */}
-            <div className="relative flex-[1.25] rounded-[24px] bg-[#F5D3C4] px-6 py-5">
+          <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-stretch">
+            {/* textarea melebar, tetap di dalam card */}
+            <div className="relative w-full flex-1 rounded-[24px] bg-[#F5D3C4] px-4 py-4 sm:px-6 sm:py-5">
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Ingin menulis sesuatu tentang hari ini?"
-                className="h-32 w-full resize-none bg-transparent text-[19px] font-light text-[#37474F] placeholder:text-[#37474F] outline-none"
+                className="min-h-[110px] w-full resize-none bg-transparent text-sm sm:text-[15px] md:text-base font-light text-[#37474F] placeholder:text-[#37474F] outline-none"
               />
 
               {/* ikon SEND */}
@@ -646,7 +674,7 @@ export default function MoodScreen() {
                 type="button"
                 onClick={handleSend}
                 disabled={saving}
-                className="absolute bottom-5 right-6 h-7 w-7 disabled:opacity-60"
+                className="absolute bottom-4 right-5 h-7 w-7 disabled:opacity-60"
               >
                 <Image
                   src="/images/icons/send.png"
@@ -658,83 +686,84 @@ export default function MoodScreen() {
               </button>
             </div>
 
-            {/* kolom kanan: add image + detail – dilebarkan textarea, tombol dipersempit */}
-            <div className="flex flex-[0.4] flex-col items-stretch justify-center gap-4 md:ml-4 max-w-[90px]">
-              <button
-                type="button"
-                onClick={handleGoDetail}
-                className="flex h-[72px] w-full items-center justify-center rounded-[20px] bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
-              >
-                <span className="sr-only">Tambah gambar</span>
-                <Image
-                  src="/images/icons/add-image.png"
-                  alt="Tambah gambar"
-                  width={28}
-                  height={28}
-                  className="h-[28px] w-[28px]"
-                />
-              </button>
+            {/* kolom kanan: add image + detail */}
+            {/* kolom kanan: add image + detail */}
+<div className="mt-2 flex w-full max-w-[120px] flex-col items-stretch gap-4 self-center md:mt-0 md:ml-6 md:self-stretch">
+  <button
+    type="button"
+    onClick={handleGoDetail}
+    className="flex h-[84px] w-full items-center justify-center rounded-[24px] bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
+  >
+    <span className="sr-only">Tambah gambar</span>
+    <Image
+      src="/images/icons/add-image.png"
+      alt="Tambah gambar"
+      width={40}
+      height={40}
+      className="h-[40px] w-[40px]"
+    />
+  </button>
 
-              <button
-                type="button"
-                onClick={handleGoDetail}
-                className="h-9 w-full rounded-[999px] bg-[#696FC7] text-[16px] font-normal text-white shadow-[0_2px_5px_rgba(0,0,0,0.2)] hover:bg-[#5a61c0]"
-              >
-                Detail
-              </button>
-            </div>
+  <button
+    type="button"
+    onClick={handleGoDetail}
+    className="h-11 w-full rounded-[999px] bg-[#696FC7] text-sm font-medium text-white shadow-[0_2px_5px_rgba(0,0,0,0.2)] hover:bg-[#5a61c0]"
+  >
+    Detail
+  </button>
+</div>
+
           </div>
 
           {/* area error */}
           <div className="mt-3 min-h-[18px] text-xs text-red-600">
             {error && <span>{error}</span>}
           </div>
-        </div>
+        </section>
 
         {/* CARD RINGKASAN + PANAH MENEMPEL */}
-        <div className="relative flex justify-end">
-          <div className="flex w-full items-center justify-end">
-            <div className="flex items-center">
-              {/* CARD RINGKASAN – ada jarak lebih besar dari atas card ke judul */}
-<div className="w-[380px] rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-8 pt-8 pb-6 shadow-[0_4px_10px_rgba(0,0,0,0.06)]">
-  <h2 className="mb-4 text-center text-[24px] font-normal text-[#000000]">
-    Ringkasan
-  </h2>
+        <section className="relative mt-4 flex justify-center lg:mt-0 lg:justify-center">
+  <div className="flex w-full max-w-[420px] items-center justify-center">
+    <div className="flex w-full items-center">
+      {/* CARD RINGKASAN */}
+      <div className="flex-1 rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 pt-6 pb-6 shadow-[0_4px_10px_rgba(0,0,0,0.06)] sm:px-8 sm:pt-8 sm:pb-6">
+        <h2 className="mb-4 text-center text-[20px] sm:text-[22px] lg:text-[24px] font-normal text-[#000000]">
+          Ringkasan
+        </h2>
 
-  <div className="flex justify-center">
-    <MoodSummaryDonut
-      counts={summaryCounts}
-      dominantMood={dominantMood}
-      thickness={58}
-    />
-  </div>
-</div>
-
-{/* PANAH KANAN – background lebih pendek, ikon lebih besar */}
-<button
-  type="button"
-  onClick={() => router.push("/mood/tracker")}
-  className="ml-[-1px] flex h-[140px] w-[40px] items-center justify-center rounded-l-none rounded-r-[32px] border border-[#C7C7C7] bg-[#FFF3EE] shadow-[0_4px_10px_rgba(0,0,0,0.12)]"
-  aria-label="Lihat rekapan mood"
->
-  <svg
-    viewBox="0 0 20 20"
-    className="h-7 w-7"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2.7}
-  >
-    <path
-      d="M7 5l5 5-5 5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-</button>
-
-            </div>
-          </div>
+        <div className="flex justify-center">
+          <MoodSummaryDonut
+            counts={summaryCounts}
+            dominantMood={dominantMood}
+          />
         </div>
+
+        {/* tidak ada teks paragraf di bawah donut */}
+      </div>
+
+      {/* PANAH PIL MENEMPEL, TANPA GAP, BACKGROUND SAMA DENGAN CARD */}
+      <button
+        type="button"
+        onClick={() => router.push("/mood/recap")}
+        className="flex h-[150px] w-[30px] flex-none items-center justify-center rounded-l-none rounded-r-[35px] border border-[#C7C7C7] border-l-0 bg-[#FFF3EE] shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
+        <span className="sr-only">Lihat rekapan mood</span>
+        <svg
+          viewBox="0 0 20 20"
+          className="h-6 w-6 text-[#333333]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.4}
+        >
+          <path
+            d="M7 5l5 5-5 5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
       </div>
     </>
   );
