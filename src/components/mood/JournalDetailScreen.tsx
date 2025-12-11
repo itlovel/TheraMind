@@ -19,7 +19,6 @@ type Entry = {
 
 const ICON_SIZE = 24;
 
-// warna yang muncul di palette
 const COLOR_OPTIONS = [
   "#000000",
   "#FF9ABB",
@@ -42,6 +41,7 @@ export function JournalDetailScreen() {
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null);
 
   const [title, setTitle] = useState("");
+  const [initialHtml, setInitialHtml] = useState(""); // <- isi jurnal yang di-load
   const [textColor, setTextColor] = useState("#000000");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -52,7 +52,7 @@ export function JournalDetailScreen() {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // ================== LOAD ENTRY ==================
+  // ================== LOAD ENTRY DARI SUPABASE ==================
   useEffect(() => {
     (async () => {
       const {
@@ -73,6 +73,7 @@ export function JournalDetailScreen() {
 
       let entry: Entry | null = null;
 
+      // 1) Kalau ada ?entryId= pakai itu
       if (entryIdParam) {
         const { data, error } = await supabase
           .from("mood_entries")
@@ -86,6 +87,7 @@ export function JournalDetailScreen() {
         }
       }
 
+      // 2) Kalau tidak ada / tidak ketemu → pakai entri hari ini (kalau ada)
       if (!entry) {
         const { data: existing, error: exErr } = await supabase
           .from("mood_entries")
@@ -97,6 +99,7 @@ export function JournalDetailScreen() {
         if (!exErr && existing) {
           entry = existing as Entry;
         } else {
+          // 3) Kalau belum ada sama sekali → buat entri kosong hari ini
           const { data: inserted, error: insErr } = await supabase
             .from("mood_entries")
             .insert({
@@ -115,18 +118,25 @@ export function JournalDetailScreen() {
       if (entry) {
         setCurrentEntryId(entry.id);
         setTitle(entry.title || "");
-        if (editorRef.current) {
-          editorRef.current.innerHTML = entry.content || entry.note || "";
-          const txt = editorRef.current.innerText.trim();
-          setIsEditorEmpty(txt.length === 0);
-        }
+        // simpan HTML awal, nanti baru dimasukkan ke editor setelah editor muncul
+        const html = entry.content || entry.note || "";
+        setInitialHtml(html);
       } else {
-        setIsEditorEmpty(true);
+        setInitialHtml("");
       }
 
       setLoading(false);
     })();
   }, [entryIdParam, router]);
+
+  // ================== INJEKSI ISI KE EDITOR ==================
+  useEffect(() => {
+    if (!loading && editorRef.current) {
+      editorRef.current.innerHTML = initialHtml || "";
+      const txt = editorRef.current.innerText.trim();
+      setIsEditorEmpty(txt.length === 0);
+    }
+  }, [loading, initialHtml]);
 
   // ================== TOOLBAR ACTIONS ==================
   function exec(command: string, value?: string) {
@@ -186,14 +196,15 @@ export function JournalDetailScreen() {
         .from("mood_entries")
         .update({
           title: title || null,
-          content: htmlContent || null,
-          note: plainText.slice(0, 160) || null,
+          content: htmlContent || null,       // <-- isi jurnal utama (HTML)
+          note: plainText.slice(0, 160) || null, // <-- ringkasan yg dipakai di card
         })
         .eq("id", currentEntryId)
         .eq("user_id", userId);
 
       if (error) throw error;
 
+      // setelah simpan, semua tempat yang baca dari mood_entries akan melihat isi terbaru
       router.push("/mood");
     } catch (err: any) {
       alert(`Gagal menyimpan: ${err.message || "unknown error"}`);
@@ -217,7 +228,6 @@ export function JournalDetailScreen() {
   // ================== UI ==================
   return (
     <section className="mt-10 md:mt-14">
-      {/* max-w-10xl supaya sejajar dengan navbar */}
       <div className="mx-auto max-w-10xl">
         {/* JUDUL */}
         <div className="rounded-[20px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-5">
@@ -232,7 +242,6 @@ export function JournalDetailScreen() {
 
         {/* TOOLBAR */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-foreground">
-          {/* Bold */}
           <button
             type="button"
             onClick={() => exec("bold")}
@@ -240,8 +249,6 @@ export function JournalDetailScreen() {
           >
             B
           </button>
-
-          {/* Italic */}
           <button
             type="button"
             onClick={() => exec("italic")}
@@ -249,8 +256,6 @@ export function JournalDetailScreen() {
           >
             I
           </button>
-
-          {/* Underline */}
           <button
             type="button"
             onClick={() => exec("underline")}
@@ -258,8 +263,6 @@ export function JournalDetailScreen() {
           >
             <span className="underline">U</span>
           </button>
-
-          {/* Link */}
           <button
             type="button"
             onClick={() => {
@@ -275,8 +278,6 @@ export function JournalDetailScreen() {
               height={ICON_SIZE}
             />
           </button>
-
-          {/* Emoji */}
           <button
             type="button"
             onClick={() => {
@@ -295,8 +296,6 @@ export function JournalDetailScreen() {
               height={ICON_SIZE}
             />
           </button>
-
-          {/* Bullet list */}
           <button
             type="button"
             onClick={() => exec("insertUnorderedList")}
@@ -309,8 +308,6 @@ export function JournalDetailScreen() {
               height={ICON_SIZE}
             />
           </button>
-
-          {/* Image upload */}
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
@@ -331,7 +328,6 @@ export function JournalDetailScreen() {
             onChange={handleImageChange}
           />
 
-          {/* Color */}
           <div className="relative flex items-center">
             <button
               type="button"
@@ -365,7 +361,6 @@ export function JournalDetailScreen() {
         {/* EDITOR */}
         <div className="mt-6 rounded-[24px] bg-[#FADCE8] p-6">
           <div className="relative">
-            {/* Hint isi jurnal */}
             {isEditorEmpty && (
               <div className="pointer-events-none absolute inset-x-0 top-0 z-0 px-1 text-[24px] leading-relaxed text-[#8B8B8B]">
                 Tulis isi jurnalmu di sini...
@@ -389,26 +384,23 @@ export function JournalDetailScreen() {
 
         {/* TOMBOL SIMPAN / BATAL */}
         <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:justify-end sm:gap-6">
-  {/* Batal – di mobile ada di bawah, di desktop di kiri */}
-  <button
-    type="button"
-    onClick={handleCancel}
-    className="w-full sm:w-auto sm:min-w-[140px] rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-  >
-    Batal
-  </button>
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="w-full rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:w-auto sm:min-w-[140px]"
+          >
+            Batal
+          </button>
 
-  {/* Simpan – di mobile di atas, di desktop di kanan */}
-  <button
-    type="button"
-    onClick={handleSave}
-    disabled={saving}
-    className="w-full sm:w-auto sm:min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60"
-  >
-    {saving ? "Menyimpan..." : "Simpan"}
-  </button>
-</div>
-
+          <button
+            type="button"
+            onClick={handleSave}
+            disabled={saving}
+            className="w-full rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60 sm:w-auto sm:min-w-[140px]"
+          >
+            {saving ? "Menyimpan..." : "Simpan"}
+          </button>
+        </div>
       </div>
     </section>
   );
