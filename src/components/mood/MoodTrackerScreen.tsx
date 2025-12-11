@@ -37,7 +37,14 @@ function formatDateShortEn(dateStr: string) {
   });
 }
 
-// warna kartu overview 3 hari terakhir (sesuai spesifikasi)
+/** Helper TANPA toISOString, supaya tidak geser hari karena timezone */
+function makeYMD(year: number, monthIndex0: number, day: number) {
+  const mm = String(monthIndex0 + 1).padStart(2, "0");
+  const dd = String(day).padStart(2, "0");
+  return `${year}-${mm}-${dd}`;
+}
+
+// warna kartu overview 3 hari terakhir
 const MOOD_CARD_COLORS: Record<MoodType, { top: string; bg: string }> = {
   happy: {
     top: "#FF9ABB",
@@ -77,6 +84,7 @@ export function MoodTrackerScreen() {
   const entriesByDate = useMemo(() => {
     const map: Record<string, MoodEntry> = {};
     entries.forEach((e) => {
+      if (!e.entry_date) return;
       map[e.entry_date] = e;
     });
     return map;
@@ -98,10 +106,9 @@ export function MoodTrackerScreen() {
 
       setUserId(user.id);
 
-      const firstDay = new Date(year, month, 1).toISOString().slice(0, 10);
-      const lastDay = new Date(year, month + 1, 0)
-        .toISOString()
-        .slice(0, 10);
+      // gunakan makeYMD agar konsisten dengan entry_date di DB
+      const firstDay = makeYMD(year, month, 1);
+      const lastDay = makeYMD(year, month, daysInMonth);
 
       const { data, error } = await supabase
         .from("mood_entries")
@@ -118,7 +125,7 @@ export function MoodTrackerScreen() {
       const all = (data as MoodEntry[]) ?? [];
       setEntries(all);
 
-      // 3 hari kebelakang (3 entry terakhir)
+      // 3 entry terakhir (overview kanan)
       const { data: recentData, error: recentErr } = await supabase
         .from("mood_entries")
         .select("id, user_id, entry_date, mood, title, note")
@@ -132,7 +139,7 @@ export function MoodTrackerScreen() {
 
       setLoading(false);
     })();
-  }, [router, month, year]);
+  }, [router, month, year, daysInMonth]);
 
   async function handleDelete(entry: MoodEntry) {
     if (!confirm("Hapus jurnal ini?")) return;
@@ -162,39 +169,33 @@ export function MoodTrackerScreen() {
     );
   }
 
-  /* ==========================
-     RENDER
-     ========================== */
-
   const monthLabel = today
     .toLocaleDateString("en-US", { month: "long" })
     .toUpperCase();
 
-  const hasSelection = !!selectedEntry; // ➜ dipakai untuk atur opacity mood lain
+  const hasSelection = !!selectedEntry;
 
   return (
     <section className="mt-10 md:mt-14">
-      {/* Judul utama – Poppins Semibold 48 */}
       <h1 className="mb-10 text-center text-[28px] font-semibold leading-tight text-[#000000] md:text-[48px]">
         Perasaanmu Bulan Ini
       </h1>
 
       <div className="grid items-start gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.1fr)]">
         {/* ====================== */}
-        {/* KARTU BULAN (KIRI)     */}
+        {/* KALENDER BULAN (KIRI) */}
         {/* ====================== */}
-        <div className="rounded-[40px] border border-[#C7C7C7] bg-[#FFEFE4] px-8 py-10 shadow-[0_10px_25px_rgba(0,0,0,0.06)] md:px-10">
-          {/* judul bulan – Poppins Medium 40 + gap dari atas */}
-          <p className="mb-8 text-center text-[26px] font-medium text-[#000000] md:text-[40px]">
+        <div className="rounded-[40px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 sm:py-10 md:px-10">
+          <p className="mb-8 text-center text-[24px] font-medium text-[#000000] sm:text-[28px] md:text-[40px]">
             {monthLabel}
           </p>
 
-          <div className="grid grid-cols-7 gap-4">
+          {/* di layar kecil tidak dipaksa 7 kolom */}
+          <div className="grid grid-cols-4 gap-3 sm:grid-cols-7 sm:gap-4">
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const day = idx + 1;
-              const dateStr = new Date(year, month, day)
-                .toISOString()
-                .slice(0, 10);
+              // gunakan makeYMD supaya sinkron dengan entry_date
+              const dateStr = makeYMD(year, month, day);
 
               const entry = entriesByDate[dateStr];
               const mood = entry?.mood;
@@ -204,35 +205,51 @@ export function MoodTrackerScreen() {
                   ? MOOD_OPTIONS.find((m) => m.value === mood)
                   : undefined;
 
+              const hasMood = !!entry && !!base;
               const isSelected = !!entry && selectedEntry?.id === entry.id;
-              const iconSize = isSelected ? 60 : 54;
 
-              // kalau ada yang dipilih, mood lain dibuat lebih transparan
+              // kalau ada selection: mood lain sedikit transparan
               const iconOpacityClass =
                 hasSelection && entry && !isSelected
-                  ? "opacity-25"
+                  ? "opacity-35"
                   : "opacity-100";
+
+              const dateOpacityClass =
+                hasSelection && !isSelected ? "opacity-40" : "opacity-80";
 
               return (
                 <button
                   key={dateStr}
                   type="button"
                   onClick={() => entry && setSelectedEntry(entry)}
-                  className={`flex h-16 w-16 items-center justify-center rounded-full transition-all duration-150 ${
-                    entry ? "" : "opacity-30"
-                  } ${isSelected ? "scale-110" : ""}`}
-                  style={{ backgroundColor: "transparent" }}
+                  className="flex flex-col items-center gap-1"
+                  style={{
+                    transform: isSelected ? "scale(1.1)" : "scale(1)",
+                    transition: "transform 0.15s ease-out",
+                  }}
                 >
-                  {entry && base ? (
-                    <Image
-                      src={base.iconSrc}
-                      alt={base.label}
-                      width={iconSize}
-                      height={iconSize}
-                      className={`transition-opacity ${iconOpacityClass}`}
-                    />
-                  ) : (
-                    <span className="text-[10px] text-[#bbbbbb]">
+                  {/* area icon/tanggal – TANPA background putih / ring */}
+                  <div className="flex h-12 w-12 items-center justify-center">
+                    {hasMood && base ? (
+                      <Image
+                        src={base.iconSrc}
+                        alt={base.label}
+                        width={56}
+                        height={56}
+                        className={`h-12 w-12 ${iconOpacityClass}`}
+                      />
+                    ) : (
+                      <span
+                        className={`text-[14px] font-medium text-[#555555] ${dateOpacityClass}`}
+                      >
+                        {day}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* angka tanggal kecil di bawah kalau ada mood */}
+                  {hasMood && (
+                    <span className="text-[12px] font-medium text-[#555555]">
                       {day}
                     </span>
                   )}
@@ -246,7 +263,6 @@ export function MoodTrackerScreen() {
         {/* KANAN: OVERVIEW / DETAIL CARD  */}
         {/* ============================== */}
         {!selectedEntry ? (
-          // ====== MODE OVERVIEW: 3 kartu terakhir ======
           <div className="flex flex-col items-end gap-7">
             {recentEntries.map((entry) => {
               const mood = entry.mood;
@@ -276,35 +292,30 @@ export function MoodTrackerScreen() {
                   }
                   className="flex w-full flex-col overflow-hidden rounded-b-[24px] border border-[#C7C7C7] bg-transparent text-left shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition hover:translate-y-[1px] md:w-[90%]"
                 >
-                  {/* bar atas (weight 13-ish di figma) */}
                   <div
                     className="h-[10px] w-full"
                     style={{ backgroundColor: colors.top }}
                   />
-
-                  {/* badan card – tinggi fleksibel, judul dibatasi lebarnya */}
                   <div
                     className="flex flex-1 items-start justify-between rounded-b-[24px] px-5 py-4"
                     style={{ backgroundColor: colors.bg }}
                   >
-                    {/* judul – Poppins regular 27.62, warna 8B8B8B */}
-                    <div className="max-w-[260px]">
-                      <p className="text-[27.62px] font-normal leading-snug text-[#8B8B8B]">
+                    <div className="max-w-full md:max-w-[260px]">
+                      <p className="break-words text-[18px] sm:text-[22px] md:text-[27.62px] font-normal leading-snug text-[#8B8B8B]">
                         {title}
                       </p>
                     </div>
-
-                    {/* mood + tanggal – di tengah atas, tidak terdorong turun */}
-                    <div className="flex flex-shrink-0 flex-col items-center gap-1">
+                    <div className="ml-3 flex flex-shrink-0 flex-col items-center gap-1">
                       {base && (
                         <Image
                           src={base.iconSrc}
                           alt={base.label}
                           width={40}
                           height={40}
+                          className="h-10 w-10"
                         />
                       )}
-                      <p className="text-[16.57px] font-normal text-[#8B8B8B]">
+                      <p className="text-[13px] font-normal text-[#8B8B8B]">
                         {formatDateShortEn(entry.entry_date)}
                       </p>
                     </div>
@@ -314,10 +325,9 @@ export function MoodTrackerScreen() {
             })}
           </div>
         ) : (
-          // ====== MODE DETAIL: kartu detail ======
+          /* DETAIL CARD */
           <div className="flex justify-end">
-            <div className="relative flex w-full flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] md:px-10">
-              {/* Tombol X di pojok kanan atas dengan jarak */}
+            <div className="relative flex w-full max-w-[480px] flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 md:px-10">
               <button
                 type="button"
                 onClick={() => setSelectedEntry(null)}
@@ -326,13 +336,11 @@ export function MoodTrackerScreen() {
                 ×
               </button>
 
-              {/* Judul Details – Poppins Regular 32 + gap dari atas */}
               <h2 className="mb-6 text-center text-[22px] font-normal text-[#000000] md:text-[32px]">
                 Details
               </h2>
 
               <div className="flex flex-col text-[#444444]">
-                {/* bar atas: mood + judul jurnal */}
                 <div className="flex items-center gap-4">
                   {selectedEntry.mood && isMood(selectedEntry.mood) && (
                     <Image
@@ -350,15 +358,13 @@ export function MoodTrackerScreen() {
                       height={32}
                     />
                   )}
-                  {/* judul jurnal – Poppins Regular 24 */}
-                  <p className="text-[18px] font-normal text-[#000000] md:text-[24px]">
+                  <p className="break-words text-[18px] font-normal text-[#000000] md:text-[24px]">
                     {selectedEntry.title ||
                       selectedEntry.note ||
                       "Jurnal tanpa judul"}
                   </p>
                 </div>
 
-                {/* tanggal – Poppins Regular 20, warna 6A6A6A */}
                 <div className="mt-4 flex items-center gap-3 text-[14px] text-[#6A6A6A] md:text-[20px]">
                   <Image
                     src="/images/icons/calendar.png"
@@ -369,7 +375,6 @@ export function MoodTrackerScreen() {
                   <span>{formatDateLong(selectedEntry.entry_date)}</span>
                 </div>
 
-                {/* isi jurnal – Poppins Regular 20, warna 6A6A6A */}
                 <div className="mt-4 flex items-start gap-3 text-[16px] leading-relaxed text-[#6A6A6A] md:text-[20px]">
                   <Image
                     src="/images/icons/paragraph.png"
@@ -378,12 +383,13 @@ export function MoodTrackerScreen() {
                     height={18}
                     className="mt-1 h-4 w-4 flex-shrink-0"
                   />
-                  <p className="flex-1 whitespace-pre-wrap break-words">
-                    {selectedEntry.note || "Belum ada isi jurnal."}
-                  </p>
+                  <div className="flex-1 max-h-[260px] overflow-y-auto">
+                    <p className="whitespace-pre-wrap break-words">
+                      {selectedEntry.note || "Belum ada isi jurnal."}
+                    </p>
+                  </div>
                 </div>
 
-                {/* ikon action di pojok kanan bawah */}
                 <div className="mt-6 flex justify-end gap-3">
                   <button
                     type="button"

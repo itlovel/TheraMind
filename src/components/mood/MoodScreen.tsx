@@ -744,7 +744,7 @@ export default function MoodScreen() {
       {/* PANAH PIL MENEMPEL, TANPA GAP, BACKGROUND SAMA DENGAN CARD */}
       <button
         type="button"
-        onClick={() => router.push("/mood/recap")}
+        onClick={() => router.push("/mood/tracker")}
         className="flex h-[150px] w-[30px] flex-none items-center justify-center rounded-l-none rounded-r-[35px] border border-[#C7C7C7] border-l-0 bg-[#FFF3EE] shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
         <span className="sr-only">Lihat rekapan mood</span>
         <svg
