@@ -402,7 +402,7 @@ export function DailyEmotionQuizScreen() {
               {/* tombol kembali */}
               <button
                 type="button"
-                onClick={() => router.push("/mood")}
+                onClick={() => router.push("/beranda")}
                 className="inline-flex items-center gap-3 text-[18px] font-medium text-[#000000] sm:text-[20px] md:text-[24px]"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-white">
@@ -494,7 +494,7 @@ export function DailyEmotionQuizScreen() {
             {isFirst ? (
               <button
                 type="button"
-                onClick={() => router.push("/game")}
+                onClick={() => router.push("/beranda")}
                 className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
               >
                 Batal
