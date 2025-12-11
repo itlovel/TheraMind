@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
 
 type MoodKey = "happy" | "calm" | "dizzy" | "angry" | "sad";
 
@@ -95,9 +96,32 @@ export default function EmotionCardGameScreen() {
   const router = useRouter();
   const [selectedMood, setSelectedMood] = useState<MoodKey | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   const activeModal =
     selectedMood !== null ? MOOD_MODAL_CONFIG[selectedMood] : null;
+
+  // 🔒 Proteksi: game kartu perasaan hanya untuk user yang sudah login
+  useEffect(() => {
+    let mounted = true;
+
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      if (!mounted) return;
+
+      if (!data.user) {
+        // kalau belum login, lempar balik ke halaman regulation game
+        router.replace("/game/regulation");
+        return;
+      }
+
+      setCheckingAuth(false);
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, [router]);
 
   function handleSeeResult() {
     if (!selectedMood) return;
@@ -113,14 +137,32 @@ export default function EmotionCardGameScreen() {
     router.push("/bantuan-profesional");
   }
 
+  function handleBack() {
+    // kembali ke daftar Regulation Game
+    router.push("/game/regulation");
+  }
+
+  function handleNextGame() {
+    // game selanjutnya: Game Uji Pikiran (boleh untuk login / non-login)
+    router.push("/game/regulation/thinking");
+  }
+
+  if (checkingAuth) {
+    return (
+      <section className="mt-10 md:mt-12">
+        <p className="text-sm text-thera-muted">Memuat permainan...</p>
+      </section>
+    );
+  }
+
   return (
-    <section>
+    <section className="mt-10 md:mt-12 lg:mt-14">
       {/* Bar atas: kembali & lainnya */}
       <div className="mb-8 flex items-center justify-between">
         <button
           type="button"
-          onClick={() => router.push("/game/regulation")}
-          className="flex items-center gap-3 text-[18px] md:text-[20px] font-medium text-[#000000]"
+          onClick={handleBack}
+          className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
             <Image
@@ -135,8 +177,8 @@ export default function EmotionCardGameScreen() {
 
         <button
           type="button"
-          onClick={() => router.push("/game/regulation/thinking")}
-          className="flex items-center gap-3 text-[18px] md:text-[20px] font-medium text-[#000000]"
+          onClick={handleNextGame}
+          className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
         >
           <span>Lainnya</span>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
@@ -164,27 +206,31 @@ export default function EmotionCardGameScreen() {
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {MOOD_CARDS.map((card) => {
           const isSelected = selectedMood === card.key;
+          const isDimmed = selectedMood !== null && !isSelected;
+
           return (
             <button
               key={card.key}
               type="button"
               onClick={() => setSelectedMood(card.key)}
-              className={`flex h-[260px] w-full flex-col items-center justify-center rounded-[28px] border bg-white shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-transform ${
+              className={`flex h-[230px] w-full flex-col items-center justify-center rounded-[28px] border bg-white shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-transform transition-opacity ${
                 isSelected
-                  ? "border-[#696FC7] scale-[1.02]"
+                  ? "border-[#696FC7] scale-[1.02] opacity-100"
+                  : isDimmed
+                  ? "border-black/40 opacity-40 hover:opacity-60 hover:scale-[1.01]"
                   : "border-black/70 hover:scale-[1.01]"
               }`}
               style={{ backgroundColor: card.bg }}
             >
-              <div className="flex flex-col items-center justify-center gap-4">
+              <div className="flex flex-col items-center justify-center gap-4 px-4">
                 <Image
                   src={card.iconSrc}
                   alt={card.label}
-                  width={90}
-                  height={90}
-                  className="h-[90px] w-[90px] object-contain"
+                  width={80}
+                  height={80}
+                  className="h-[80px] w-[80px] object-contain"
                 />
-                <span className="text-[22px] md:text-[26px] lg:text-[32px] font-medium text-[#000000]">
+                <span className="text-[20px] font-medium text-[#000000] md:text-[22px] lg:text-[24px]">
                   {card.label}
                 </span>
               </div>
@@ -199,7 +245,7 @@ export default function EmotionCardGameScreen() {
           type="button"
           disabled={!selectedMood}
           onClick={handleSeeResult}
-          className="h-10 rounded-[9999px] border border-black bg-[#696FC7] px-10 text-[18px] md:text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-10 rounded-[9999px] border border-black bg-[#696FC7] px-10 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] disabled:cursor-not-allowed disabled:opacity-60 md:text-[20px]"
         >
           Lihat Hasilnya
         </button>
@@ -207,7 +253,7 @@ export default function EmotionCardGameScreen() {
 
       {/* Info emosi bawah */}
       <div className="mt-8 text-center">
-        <p className="text-[16px] md:text-[18px] lg:text-[20px] text-[#6A6A6A]">
+        <p className="text-[16px] text-[#6A6A6A] md:text-[18px] lg:text-[20px]">
           Cocok untuk membantu mengatasi emosi:
         </p>
 
@@ -215,7 +261,7 @@ export default function EmotionCardGameScreen() {
           {["Sedih", "Demotivasi", "Bingung"].map((label) => (
             <span
               key={label}
-              className="rounded-[9999px] bg-[#F5D3C4] px-6 py-1 text-[18px] md:text-[20px] font-normal text-[#6A6A6A]"
+              className="rounded-[9999px] bg-[#F5D3C4] px-6 py-1 text-[18px] font-normal text-[#6A6A6A] md:text-[20px]"
             >
               {label}
             </span>
@@ -227,13 +273,13 @@ export default function EmotionCardGameScreen() {
       {showResult && activeModal && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#FFF3EE]/80 px-4">
           <div
-            className="relative w-full max-w-[720px] rounded-[32px] px-8 py-10 text-center shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+            className="relative w-full max-w-[720px] max-h-[80vh] overflow-y-auto rounded-[32px] px-6 py-8 text-center shadow-[0_10px_30px_rgba(0,0,0,0.18)] md:px-8 md:py-10"
             style={{ backgroundColor: activeModal.modalColor }}
           >
             <button
               type="button"
               onClick={handleClose}
-              className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]"
             >
               <Image
                 src="/images/icons/close-x-white.png"
@@ -243,7 +289,7 @@ export default function EmotionCardGameScreen() {
               />
             </button>
 
-            <h2 className="text-[28px] font-semibold text-[#000000] md:text-[36px] lg:text-[48px]">
+            <h2 className="text-[24px] font-semibold text-[#000000] md:text-[32px] lg:text-[40px]">
               {activeModal.title}
             </h2>
 
