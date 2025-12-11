@@ -118,12 +118,48 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
 function AffirmationPill({ text, bg }: { text: string; bg: string }) {
   return (
     <div
-      className="inline-flex min-w-[420px] max-w-[460px] items-center justify-center rounded-[9999px] border border-[#C7C7C7] px-10 py-3 shadow-[0_4px_10px_rgba(0,0,0,0.18)]"
+      className="inline-flex w-full max-w-[460px] items-center justify-center rounded-[9999px] border border-[#C7C7C7] px-6 py-3 shadow-[0_4px_10px_rgba(0,0,0,0.18)] sm:px-8 md:px-10"
       style={{ backgroundColor: bg }}
     >
-      <p className="text-center text-[20px] font-normal text-[#3A3A3A]">
+      <p className="text-center text-[18px] font-normal text-[#3A3A3A] sm:text-[20px]">
         {text}
       </p>
+    </div>
+  );
+}
+
+/* ============================
+   Lingkaran tengah
+   ============================ */
+
+function CenterMoodCircle({
+  config,
+  moodMeta,
+}: {
+  config: AffirmationConfig;
+  moodMeta?: { iconSrc: string; label: string };
+}) {
+  return (
+    <div
+      className="relative flex h-[260px] w-[260px] flex-col items-center justify-center rounded-full border border-[#C7C7C7] shadow-[0_8px_20px_rgba(0,0,0,0.08)] sm:h-[300px] sm:w-[300px] lg:h-[380px] lg:w-[380px]"
+      style={{ backgroundColor: config.circleBg }}
+    >
+      {moodMeta && (
+        <div className="mb-5 flex items-center justify-center sm:mb-6">
+          <Image
+            src={moodMeta.iconSrc}
+            alt={moodMeta.label}
+            width={86}
+            height={86}
+            className="h-[64px] w-[64px] sm:h-[76px] sm:w-[76px] lg:h-[86px] lg:w-[86px]"
+          />
+        </div>
+      )}
+      <div className="max-w-[260px] px-4 text-center">
+        <p className="whitespace-pre-line text-[18px] font-normal text-[#3A3A3A] sm:text-[20px] lg:text-[24px]">
+          {config.centerText}
+        </p>
+      </div>
     </div>
   );
 }
@@ -151,54 +187,44 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
 
   return (
     <section className="mt-10 md:mt-14">
-      <h1 className="mb-16 md:mb-20 text-center text-[32px] font-semibold text-[#000000] md:text-[40px] lg:text-[48px]">
-  {config.title}
-</h1>
-
+      <h1 className="mb-12 text-center text-[28px] font-semibold text-[#000000] sm:mb-16 sm:text-[32px] md:text-[40px] lg:mb-20 lg:text-[48px]">
+        {config.title}
+      </h1>
 
       <div className="flex flex-col items-center">
-        {/* grid 3 kolom: kiri - lingkaran - kanan */}
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] grid-rows-[auto_auto_auto] items-center gap-x-10 gap-y-6">
-          {/* BARIS ATAS – lebih dekat ke lingkaran */}
-          <div className="flex justify-end -mr-6 md:-mr-10 -mb-2">
+        {/* ========= Layout mobile & tablet (< lg): stack ========= */}
+        <div className="flex w-full flex-col items-center gap-8 lg:hidden">
+          <CenterMoodCircle config={config} moodMeta={moodMeta} />
+
+          <div className="mt-2 flex w-full flex-col items-center gap-4">
+            {config.affirmations.map((a, idx) => (
+              <AffirmationPill key={idx} text={a.text} bg={a.bg} />
+            ))}
+          </div>
+        </div>
+
+        {/* ========= Layout desktop (>= lg): mirip Figma 3 kolom ========= */}
+        <div className="hidden w-full lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto] lg:items-center lg:gap-x-10 lg:gap-y-6">
+          {/* BARIS ATAS */}
+          <div className="flex justify-end -mr-10 -mb-2">
             <AffirmationPill
               text={config.affirmations[0].text}
               bg={config.affirmations[0].bg}
             />
           </div>
 
-          {/* lingkaran tengah (row-span 3) */}
           <div className="row-span-3 flex justify-center">
-            <div
-              className="relative flex h-[380px] w-[380px] flex-col items-center justify-center rounded-full border border-[#C7C7C7] shadow-[0_8px_20px_rgba(0,0,0,0.08)]"
-              style={{ backgroundColor: config.circleBg }}
-            >
-              {moodMeta && (
-                <div className="mb-6 flex items-center justify-center">
-                  <Image
-                    src={moodMeta.iconSrc}
-                    alt={moodMeta.label}
-                    width={86}
-                    height={86}
-                  />
-                </div>
-              )}
-              <div className="max-w-[260px] px-4 text-center">
-                <p className="whitespace-pre-line text-[24px] font-normal text-[#3A3A3A]">
-                  {config.centerText}
-                </p>
-              </div>
-            </div>
+            <CenterMoodCircle config={config} moodMeta={moodMeta} />
           </div>
 
-          <div className="flex justify-start -ml-6 md:-ml-10 -mb-2">
+          <div className="flex justify-start -ml-10 -mb-2">
             <AffirmationPill
               text={config.affirmations[1].text}
               bg={config.affirmations[1].bg}
             />
           </div>
 
-          {/* BARIS TENGAH – jarak standar (paling jauh) */}
+          {/* BARIS TENGAH */}
           <div className="flex justify-end">
             <AffirmationPill
               text={config.affirmations[2].text}
@@ -212,14 +238,14 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
             />
           </div>
 
-          {/* BARIS BAWAH – lebih dekat ke lingkaran */}
-          <div className="flex justify-end -mr-6 md:-mr-10 mt-1">
+          {/* BARIS BAWAH */}
+          <div className="flex justify-end -mr-10 mt-1">
             <AffirmationPill
               text={config.affirmations[4].text}
               bg={config.affirmations[4].bg}
             />
           </div>
-          <div className="flex justify-start -ml-6 md:-ml-10 mt-1">
+          <div className="flex justify-start -ml-10 mt-1">
             <AffirmationPill
               text={config.affirmations[5].text}
               bg={config.affirmations[5].bg}
@@ -227,12 +253,12 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
           </div>
         </div>
 
-        {/* tombol bawah */}
-        <div className="mt-28 flex justify-center gap-10">
+        {/* Tombol bawah – responsive */}
+        <div className="mt-16 flex w-full flex-col items-center gap-4 sm:mt-20 sm:flex-row sm:justify-center sm:gap-10">
           <button
             type="button"
             onClick={() => router.push("/game/daily-quiz")}
-            className="h-9 w-[240px] rounded-[9999px] border border-black bg-[#A7ACEC] text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105"
+            className="w-full max-w-[240px] h-9 rounded-[9999px] border border-black bg-[#A7ACEC] text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 sm:text-[20px]"
           >
             Coba Kuis
           </button>
@@ -240,7 +266,7 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
           <button
             type="button"
             onClick={() => router.push("/chat-ai")}
-            className="h-9 w-[240px] rounded-[9999px] border border-black bg-[#696FC7] text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105"
+            className="w-full max-w-[240px] h-9 rounded-[9999px] border border-black bg-[#696FC7] text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 sm:text-[20px]"
           >
             Curhat ke AI
           </button>

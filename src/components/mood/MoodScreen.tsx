@@ -252,6 +252,7 @@ export default function MoodScreen() {
   const [loadingPage, setLoadingPage] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showAnalyzing, setShowAnalyzing] = useState(false);
 
   const greeting = useMemo(() => getGreeting(), []);
   const todayYMD = useMemo(
@@ -464,15 +465,32 @@ export default function MoodScreen() {
   }
 
   async function handleSend() {
-    const entryId = await saveTodayEntry();
-    if (!entryId || !selectedMood) return;
-
-    router.push(
-      `/mood/affirmation?mood=${selectedMood}&reason=${encodeURIComponent(
-        note || ""
-      )}`
-    );
+  // pastikan mood sudah dipilih
+  if (!selectedMood) {
+    setError("Pilih mood terlebih dahulu.");
+    return;
   }
+
+  // tampilkan popup "menganalisis"
+  setShowAnalyzing(true);
+
+  const entryId = await saveTodayEntry();
+
+  // jika gagal menyimpan, tutup popup dan jangan redirect
+  if (!entryId) {
+    setShowAnalyzing(false);
+    return;
+  }
+
+  const reasonParam = encodeURIComponent(note || "");
+  const moodParam = selectedMood;
+
+  // beri sedikit jeda biar popup sempat kelihatan
+  setTimeout(() => {
+    router.push(`/mood/affirmation?mood=${moodParam}&reason=${reasonParam}`);
+    // tidak perlu setShowAnalyzing(false) karena akan pindah halaman
+  }, 800); // boleh kamu ubah durasinya (ms)
+}
 
   async function handleGoDetail() {
     const entryId = await saveTodayEntry();
@@ -671,11 +689,11 @@ export default function MoodScreen() {
 
               {/* ikon SEND */}
               <button
-                type="button"
-                onClick={handleSend}
-                disabled={saving}
-                className="absolute bottom-4 right-5 h-7 w-7 disabled:opacity-60"
-              >
+  type="button"
+  onClick={handleSend}
+  disabled={saving || showAnalyzing}
+  className="absolute bottom-4 right-5 h-7 w-7 disabled:opacity-60"
+>
                 <Image
                   src="/images/icons/send.png"
                   alt="Kirim"
@@ -765,6 +783,21 @@ export default function MoodScreen() {
   </div>
 </section>
       </div>
+
+      {showAnalyzing && (
+  <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-[1px]">
+    <div className="flex w-[260px] flex-col items-center gap-3 rounded-3xl bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+      {/* "spinner" sederhana */}
+      <div className="h-10 w-10 rounded-full border-4 border-[#696FC7]/30 border-t-[#696FC7] animate-spin" />
+      <p className="mt-1 text-center text-[16px] font-medium text-[#3A3A3A]">
+        Menganalisis mood kamu...
+      </p>
+      <p className="text-center text-[12px] text-[#7A7A7A]">
+        Tunggu sebentar, kami sedang menyiapkan afirmasi yang cocok untukmu.
+      </p>
+    </div>
+  </div>
+)}
     </>
   );
 }
