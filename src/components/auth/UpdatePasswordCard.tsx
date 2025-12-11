@@ -52,7 +52,7 @@ export function UpdatePasswordCard() {
         </p>
       </div>
 
-      {/* Form, field & button lebih pendek (seperti Figma) */}
+      {/* Form, field & button */}
       <form
         onSubmit={handleSubmit}
         className="mt-8 flex flex-col items-center gap-5"
@@ -93,7 +93,7 @@ export function UpdatePasswordCard() {
           />
         </div>
 
-        {/* Button: sedikit lebih pendek dari input (seperti Figma) */}
+        {/* Button */}
         <button
           type="submit"
           disabled={loading}

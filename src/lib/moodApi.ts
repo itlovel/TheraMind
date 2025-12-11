@@ -1,4 +1,3 @@
-// src/lib/moodApi.ts
 import { supabase } from "@/lib/supabaseClient";
 
 export type MoodType = "happy" | "calm" | "dizzy" | "angry" | "sad";
@@ -91,7 +90,7 @@ export async function fetchMonthEntries(userId: string, monthStart: string, mont
   return (data as MoodEntry[]) ?? [];
 }
 
-// ======== FUNGSI YANG KITA BAHAS: UPSERT HARI INI ========
+// ======== UPSERT HARI INI ========
 
 export async function upsertTodayEntry(params: {
   userId: string;

@@ -106,7 +106,7 @@ export function MoodTrackerScreen() {
 
       setUserId(user.id);
 
-      // gunakan makeYMD agar konsisten dengan entry_date di DB
+      // menggunakan makeYMD agar konsisten dengan entry_date di DB
       const firstDay = makeYMD(year, month, 1);
       const lastDay = makeYMD(year, month, daysInMonth);
 
@@ -194,7 +194,7 @@ export function MoodTrackerScreen() {
           <div className="grid grid-cols-4 gap-3 sm:grid-cols-7 sm:gap-4">
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const day = idx + 1;
-              // gunakan makeYMD supaya sinkron dengan entry_date
+              // menggunakan makeYMD supaya sinkron dengan entry_date
               const dateStr = makeYMD(year, month, day);
 
               const entry = entriesByDate[dateStr];

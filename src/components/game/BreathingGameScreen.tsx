@@ -3,25 +3,60 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
 
 type Phase = "inhale" | "hold" | "exhale";
+
+// Durasi pola napas (box breathing ringan: 4–4–4)
+const INHALE_DURATION = 4;
+const HOLD_DURATION = 4;
+const EXHALE_DURATION = 4;
+
+// Berapa kali siklus napas dilakukan sebelum otomatis berhenti
+const TOTAL_CYCLES = 6;
 
 export default function BreathingGameScreen() {
   const router = useRouter();
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [phase, setPhase] = useState<Phase>("inhale");
-  const [countdown, setCountdown] = useState(4);
+  const [countdown, setCountdown] = useState(INHALE_DURATION);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
 
-  // Simple loop: tarik 4s -> tahan 4s -> buang 4s
+  /* =====================================
+     Cek login (untuk navigasi "Lainnya")
+     ===================================== */
+  useEffect(() => {
+    let mounted = true;
+
+    supabase.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      setIsLoggedIn(!!data.user);
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      if (!mounted) return;
+      setIsLoggedIn(!!session?.user);
+    });
+
+    return () => {
+      mounted = false;
+      sub.subscription.unsubscribe();
+    };
+  }, []);
+
+  /* ========================================
+     Loop pernapasan: tarik → tahan → buang
+     ======================================== */
   useEffect(() => {
     if (!isPlaying) return;
 
-    setPhase("inhale");
-    setCountdown(4);
-
     let currentPhase: Phase = "inhale";
-    let remaining = 4;
+    let remaining = INHALE_DURATION;
+    let cyclesDone = 1;
+
+    setPhase(currentPhase);
+    setCountdown(remaining);
 
     const interval = setInterval(() => {
       remaining -= 1;
@@ -29,13 +64,20 @@ export default function BreathingGameScreen() {
       if (remaining <= 0) {
         if (currentPhase === "inhale") {
           currentPhase = "hold";
-          remaining = 4;
+          remaining = HOLD_DURATION;
         } else if (currentPhase === "hold") {
           currentPhase = "exhale";
-          remaining = 4;
+          remaining = EXHALE_DURATION;
         } else {
+          // exhale selesai → cek sudah berapa siklus
+          if (cyclesDone >= TOTAL_CYCLES) {
+            clearInterval(interval);
+            setIsPlaying(false); // sesi selesai
+            return;
+          }
+          cyclesDone += 1;
           currentPhase = "inhale";
-          remaining = 4;
+          remaining = INHALE_DURATION;
         }
       }
 
@@ -50,12 +92,19 @@ export default function BreathingGameScreen() {
     setIsPlaying(true);
   }
 
+  // Kembali ke daftar Regulation Game
   function handleBack() {
     router.push("/game/regulation");
   }
 
+  // Navigasi "Lainnya":
+  // - user belum login → langsung ke Game Uji Pikiran
+  // - user sudah login → ke Game Kartu Perasaan
   function handleNext() {
-    router.push("/game/regulation/cards");
+    const nextHref = isLoggedIn
+      ? "/game/regulation/cards"
+      : "/game/regulation/thinking";
+    router.push(nextHref);
   }
 
   const phaseLabel: Record<Phase, string> = {
@@ -63,6 +112,16 @@ export default function BreathingGameScreen() {
     hold: "Tahan napas…",
     exhale: "Buang napas…",
   };
+
+  // Kelas animasi lingkaran sesuai fase napas
+  const circlePhaseClass =
+    !isPlaying
+      ? ""
+      : phase === "inhale"
+      ? "breathing-circle--inhale"
+      : phase === "hold"
+      ? "breathing-circle--hold"
+      : "breathing-circle--exhale";
 
   return (
     <section className="mt-10 md:mt-12 lg:mt-14">
@@ -113,29 +172,28 @@ export default function BreathingGameScreen() {
           <div
             className={[
               "breathing-circle mb-6 flex items-center justify-center rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.16)]",
-              "h-[240px] w-[240px] md:h-[300px] md:w-[300px] lg:h-[340px] lg:w-[340px]",
-              isPlaying ? "breathing-circle--active" : "",
+              "h-[220px] w-[220px] sm:h-[240px] sm:w-[240px] md:h-[300px] md:w-[300px] lg:h-[340px] lg:w-[340px]",
+              circlePhaseClass,
             ].join(" ")}
           >
             {isPlaying && (
-              <div className="text-center text-[20px] font-medium text-white md:text-[24px]">
+              <div className="text-center text-[18px] font-medium text-white md:text-[22px]">
                 <p>{phaseLabel[phase]}</p>
-                <p className="mt-1 text-[18px] font-normal">
+                <p className="mt-1 text-[16px] font-normal md:text-[18px]">
                   {countdown}s
                 </p>
               </div>
             )}
           </div>
 
-          {/* ⬇️ lebih lebar dari sebelumnya */}
-          <p className="max-w-[540px] text-center text-[18px] font-normal text-[#000000] md:text-[22px]">
+          <p className="max-w-[540px] text-center text-[16px] font-normal text-[#000000] md:text-[20px]">
             Bernapaslah sesuai dengan ritme pada bola ini
           </p>
 
           <button
             type="button"
             onClick={handleStart}
-            className="mt-6 inline-flex h-10 items-center justify-center rounded-[999px] border border-black bg-[#696FC7] px-10 text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.25)] hover:brightness-105"
+            className="mt-6 inline-flex h-10 items-center justify-center rounded-[999px] border border-black bg-[#696FC7] px-10 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.25)] hover:brightness-105"
           >
             Mulai
           </button>
@@ -143,28 +201,26 @@ export default function BreathingGameScreen() {
 
         {/* KANAN: card hasil */}
         <div className="flex justify-center md:justify-end">
-          {/* ⬇️ card dibuat lebih lebar */}
-          <div className="w-full max-w-[540px] rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-8 py-8 shadow-[0_6px_18px_rgba(0,0,0,0.12)] md:px-10 md:py-9">
-            <h2 className="mb-6 text-center text-[24px] font-medium text-[#000000] md:text-[28px] lg:text-[32px]">
+          <div className="w-full max-w-[540px] rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 py-7 shadow-[0_6px_18px_rgba(0,0,0,0.12)] sm:px-8 sm:py-8 md:px-10 md:py-9">
+            <h2 className="mb-6 text-center text-[22px] font-medium text-[#000000] md:text-[26px] lg:text-[32px]">
               Result
             </h2>
 
-            <div className="mb-5 space-y-1 text-center text-[18px] font-medium text-[#000000] md:text-[20px]">
-              <p>Tarik napas 4 detik</p>
-              <p>Tahan napas 4 detik</p>
-              <p>Buang napas 4 detik</p>
+            <div className="mb-5 space-y-1 text-center text-[16px] font-medium text-[#000000] md:text-[18px] lg:text-[20px]">
+              <p>Tarik napas {INHALE_DURATION} detik</p>
+              <p>Tahan napas {HOLD_DURATION} detik</p>
+              <p>Buang napas {EXHALE_DURATION} detik</p>
             </div>
 
-            <div className="mb-5 text-center text-[18px] font-normal text-[#6A6A6A] md:text-[20px]">
+            <div className="mb-5 text-center text-[16px] font-normal text-[#6A6A6A] md:text-[18px]">
               Latihan ini cocok untuk membantu mengatasi emosi:
             </div>
 
-            {/* ⬇️ md:flex-nowrap supaya di desktop 1 baris */}
-            <div className="flex flex-wrap justify-center gap-3 md:flex-nowrap">
+            <div className="flex flex-wrap justify-center gap-3">
               {["Cemas", "Overthinking", "Grogi"].map((label) => (
                 <span
                   key={label}
-                  className="rounded-[999px] bg-[#F5D3C4] px-5 py-2 text-[18px] font-normal text-[#000000] md:text-[20px]"
+                  className="rounded-[999px] bg-[#F5D3C4] px-5 py-2 text-[15px] font-normal text-[#000000] md:text-[18px]"
                 >
                   {label}
                 </span>

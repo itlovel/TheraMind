@@ -1,4 +1,3 @@
-// src/app/mood/tracker/page.tsx
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { MoodTrackerScreen } from "@/components/mood/MoodTrackerScreen";
@@ -21,7 +20,7 @@ export default function TrackerPage() {
         />
       </div>
 
-      {/* wrapper utama: navbar + konten pakai lebar yang sama (10xl) */}
+      {/* wrapper utama */}
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />

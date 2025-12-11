@@ -203,7 +203,7 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
           </div>
         </div>
 
-        {/* ========= Layout desktop (>= lg): mirip Figma 3 kolom ========= */}
+        {/* ========= Layout desktop */}
         <div className="hidden w-full lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto] lg:items-center lg:gap-x-10 lg:gap-y-6">
           {/* BARIS ATAS */}
           <div className="flex justify-end -mr-10 -mb-2">
@@ -253,7 +253,7 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
           </div>
         </div>
 
-        {/* Tombol bawah – responsive */}
+        {/* Tombol bawah */}
         <div className="mt-16 flex w-full flex-col items-center gap-4 sm:mt-20 sm:flex-row sm:justify-center sm:gap-10">
           <button
             type="button"

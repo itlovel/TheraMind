@@ -172,14 +172,14 @@ export function HomeScreen() {
     "Meningkatkan literasi kesehatan mental.",
   ].map((text, idx) => (
     <div key={idx} className="relative">
-      {/* Pill pink: tinggi fleksibel, ikut isi */}
+      {/* Pill pink */}
       <div className="flex items-center rounded-full bg-[#F9C9D6] pl-16 pr-6 py-2 md:pl-20 md:py-3">
         <p className="text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] font-light leading-snug text-[#222222]">
           {text}
         </p>
       </div>
 
-      {/* Bulatan angka: ukuran tetap, diposisikan di tengah pill */}
+      {/* Bulatan angka */}
       <div className="absolute left-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#696FC7] text-[18px] md:h-11 md:w-11 md:text-[20px] lg:h-13 lg:w-13 lg:text-[24px] font-normal text-white">
         {idx + 1}
       </div>
@@ -326,7 +326,7 @@ export function HomeScreen() {
               <span>info@theramind.co</span>
             </div>
 
-            {/* Alamat – icon tidak dipaksa skalanya supaya bentuknya natural */}
+            {/* Alamat */}
             <div className="flex items-start gap-3">
               <Image
                 src="/images/home/contact/location.png"

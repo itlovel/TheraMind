@@ -326,7 +326,7 @@ export default function MoodScreen() {
     .select("id, entry_date, mood, title, note")
     .eq("user_id", uid)
     .order("entry_date", { ascending: false })
-    .limit(30); // ambil lebih banyak dulu, nanti kita pilah di client
+    .limit(30); 
 
   if (error) throw error;
 
@@ -488,8 +488,7 @@ export default function MoodScreen() {
   // beri sedikit jeda biar popup sempat kelihatan
   setTimeout(() => {
     router.push(`/mood/affirmation?mood=${moodParam}&reason=${reasonParam}`);
-    // tidak perlu setShowAnalyzing(false) karena akan pindah halaman
-  }, 700); // boleh kamu ubah durasinya (ms)
+  }, 700); // durasinya (ms)
 }
 
   async function handleGoDetail() {
@@ -755,11 +754,9 @@ export default function MoodScreen() {
             dominantMood={dominantMood}
           />
         </div>
-
-        {/* tidak ada teks paragraf di bawah donut */}
       </div>
 
-      {/* PANAH PIL MENEMPEL, TANPA GAP, BACKGROUND SAMA DENGAN CARD */}
+      {/* PANAH PIL MENEMPEL */}
       <button
         type="button"
         onClick={() => router.push("/mood/tracker")}

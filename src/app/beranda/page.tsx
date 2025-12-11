@@ -9,14 +9,14 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
-      {/* NAVBAR – sejajar dengan halaman lain, max-w-10xl */}
+      {/* NAVBAR */}
       <div className="relative z-10 px-4 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />
         </div>
       </div>
 
-      {/* KONTEN HOME – section full-width tapi isi tetap max-w-10xl */}
+      {/* KONTEN HOME */}
       <div className="relative z-10">
         <HomeScreen />
       </div>

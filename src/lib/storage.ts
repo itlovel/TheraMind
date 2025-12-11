@@ -1,4 +1,3 @@
-// src/lib/storage.ts
 import { supabase } from "./supabaseClient";
 
 const BUCKET_NAME = "journal-images";

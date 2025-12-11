@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MoodAffirmationScreen } from "@/components/mood/MoodAffirmationScreen";
 
 type PageProps = {
-  // searchParams sekarang Promise
+  // searchParams adalah Promise
   searchParams: Promise<{
     mood?: string;
     reason?: string;
@@ -11,12 +11,12 @@ type PageProps = {
 };
 
 export default async function MoodAffirmationPage({ searchParams }: PageProps) {
-  // wajib di-await dulu sebelum dipakai
+  // di-await dulu sebelum dipakai
   const { mood } = await searchParams;
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
-      {/* wave dekorasi kanan bawah (opsional) */}
+      {/* wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 w-[55vw] max-w-[640px] min-w-[320px]">
         <Image
           src="/images/mood-wave.png"

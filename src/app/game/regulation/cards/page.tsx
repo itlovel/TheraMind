@@ -3,14 +3,14 @@ import EmotionCardGameScreen from "@/components/game/EmotionCardGameScreen";
 
 export default function EmotionCardGamePage() {
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-white overflow-x-hidden">
       {/* Wave kanan bawah */}
-      <div className="pointer-events-none select-none absolute bottom-0 right-0 -z-10">
+      <div className="pointer-events-none select-none absolute bottom-0 right-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/background/wave-bottom-right.png"
+          src="/images/breath-wave.png"
           alt=""
-          className="w-[260px] md:w-[380px] lg:w-[460px]"
+          className="block h-auto w-[220px] md:w-[320px] lg:w-[420px] xl:w-[520px]"
         />
       </div>
 

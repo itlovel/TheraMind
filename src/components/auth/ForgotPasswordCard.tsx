@@ -43,7 +43,6 @@ export function ForgotPasswordCard() {
   }
 
   return (
-    // card lebih lebar dari sign in / sign up
     <div className="w-full max-w-[520px] rounded-[40px] border border-[#D9D9D9] bg-[#F2AEBB]/50 px-10 pb-10 pt-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
       {/* inner container */}
       <div className="mx-auto flex w-full max-w-[420px] flex-col">

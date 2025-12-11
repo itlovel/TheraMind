@@ -1,4 +1,3 @@
-// src/app/bantuan-profesional/page.tsx
 import { Navbar } from "@/components/layout/Navbar";
 
 type Hospital = {
@@ -34,18 +33,18 @@ export const metadata = {
 
 export default function BantuanProfesionalPage() {
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-white overflow-x-hidden">
       {/* Wave kanan bawah */}
-      <div className="pointer-events-none select-none absolute bottom-0 right-0 -z-10">
+      <div className="pointer-events-none select-none fixed bottom-0 right-0 -z-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/background/wave-bottom-right.png"
+          src="/images/breath-wave.png"
           alt=""
-          className="w-[260px] md:w-[380px] lg:w-[460px]"
+          className="block h-auto w-[220px] md:w-[340px] lg:w-[430px] xl:w-[520px]"
         />
       </div>
 
-      <div className="relative z-10 px-4 pb-16 pt-6 md:px-8 lg:px-20">
+      <div className="relative z-10 px-4 pb-20 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />
 
@@ -57,18 +56,17 @@ export default function BantuanProfesionalPage() {
               Dapatkan bantuan profesional dari psikolog atau psikiater
             </p>
 
-            {/* Container card dibuat lebih sempit dari navigasi */}
-            <div className="mt-10 space-y-6 mx-auto max-w-6xl">
+            <div className="mx-auto mt-10 max-w-6xl space-y-6">
               {HOSPITALS.map((rs) => (
                 <article
                   key={rs.name}
-                  className="flex flex-col items-start justify-between rounded-[24px] border border-[#C7C7C7] bg-white px-6 py-5 shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:flex-row md:items-center md:px-10 md:py-6"
+                  className="flex flex-col gap-4 rounded-[24px] border border-[#C7C7C7] bg-white px-6 py-5 shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:flex-row md:items-center md:justify-between md:gap-8 md:px-10 md:py-6"
                 >
                   <div className="max-w-[70ch]">
-                    <h2 className="text-[22px] font-medium text-[#000000] md:text-[26px] lg:text-[32px]">
+                    <h2 className="text-[20px] font-medium text-[#000000] md:text-[24px] lg:text-[28px]">
                       {rs.name}
                     </h2>
-                    <p className="mt-1 text-[16px] text-[#6A6A6A] md:text-[18px] lg:text-[24px]">
+                    <p className="mt-1 text-[15px] text-[#6A6A6A] md:text-[17px] lg:text-[20px]">
                       {rs.address}
                     </p>
                   </div>
@@ -77,7 +75,7 @@ export default function BantuanProfesionalPage() {
                     href={rs.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex h-10 items-center justify-center rounded-[9999px] bg-[#696FC7] px-6 text-[16px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] md:mt-0 md:text-[18px] lg:text-[20px]"
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-[9999px] bg-[#696FC7] px-6 py-2 text-[16px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] hover:brightness-105 md:mt-0 md:w-auto md:text-[18px] lg:text-[20px]"
                   >
                     Lihat Detail
                   </a>

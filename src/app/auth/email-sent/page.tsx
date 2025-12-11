@@ -9,7 +9,7 @@ type SearchParams = {
 export default async function EmailSentPage({
   searchParams,
 }: {
-  // Next.js 16 mengirim searchParams sebagai Promise
+  // mengirim searchParams sebagai Promise
   searchParams: Promise<SearchParams>;
 }) {
   const params = await searchParams;
@@ -26,7 +26,7 @@ export default async function EmailSentPage({
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-10 lg:px-20">
         <Navbar />
 
-        {/* DI SINI KITA TURUNKAN CARD-NYA */}
+        {/* CARD */}
         <section className="mx-auto mt-20 flex max-w-4xl justify-center md:mt-24 lg:mt-28">
           <EmailSentCard type={type} email={email} />
         </section>

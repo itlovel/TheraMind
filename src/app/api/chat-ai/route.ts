@@ -1,4 +1,3 @@
-// src/app/api/chat-ai/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 
@@ -24,19 +23,16 @@ function formatReply(raw: string) {
       : "tidak diketahui";
 
     // Format:
-    // Respons:
     //
     // <isi respons>
     //
-    // Mood yang terdeteksi ...
+    // Mood yang terdeteksi (analisis ini bisa jadi tidak akurat): <mood>
     return (
-      `Respons:\n\n` +
       `${respons || "-"}\n\n` +
       `Mood yang terdeteksi (analisis ini bisa jadi tidak akurat): ${mood}`
     );
   } catch {
     return (
-      `Respons:\n\n` +
       `${raw.trim() || "-"}\n\n` +
       `Mood yang terdeteksi (analisis ini bisa jadi tidak akurat): tidak diketahui`
     );
@@ -99,7 +95,7 @@ Tugasmu:
       ],
     });
 
-    // library @google/genai biasanya punya helper text()
+    // library @google/genai helper text()
     const rawText =
       typeof (response as any).text === "function"
         ? await (response as any).text()

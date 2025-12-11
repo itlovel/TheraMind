@@ -5,12 +5,12 @@ const VALID_MOODS = ["happy", "calm", "dizzy", "angry", "sad"] as const;
 type ResultMood = (typeof VALID_MOODS)[number];
 
 type PageProps = {
-  // ✅ di Next 16 searchParams adalah Promise
+  // searchParams adalah Promise
   searchParams: Promise<{ mood?: string }>;
 };
 
 export default async function DailyQuizResultPage({ searchParams }: PageProps) {
-  // ✅ unwrap Promise dulu
+  // unwrap Promise dulu
   const sp = await searchParams;
 
   const rawMood = (sp.mood ?? "").toString().toLowerCase();
@@ -24,7 +24,7 @@ export default async function DailyQuizResultPage({ searchParams }: PageProps) {
       {/* Wave kiri bawah */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[40vw] min-w-[260px] max-w-[520px]">
         <img
-          src="/images/quiz-wave.png" // ganti sesuai nama file wave-mu
+          src="/images/quiz-wave.png" 
           alt="decorative wave"
           className="h-auto w-full"
         />

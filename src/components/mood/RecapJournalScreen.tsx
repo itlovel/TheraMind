@@ -19,7 +19,7 @@ type MoodEntry = {
   note: string | null;
 };
 
-// warna kartu recap – sesuai mapping terbaru
+// warna kartu recap
 const MOOD_CARD_COLORS: Record<MoodType, { top: string; bg: string }> = {
   happy: {
     top: "#FF9ABB",
@@ -94,7 +94,7 @@ export function RecapJournalScreen() {
 
   return (
     <section className="mt-10 md:mt-14">
-      {/* Judul – Poppins semibold 48px, center */}
+      {/* Judul */}
       <h1 className="mb-10 text-center text-[48px] font-semibold leading-tight text-[#000000]">
         Kumpulan Jurnal Digitalmu
       </h1>
@@ -131,13 +131,13 @@ export function RecapJournalScreen() {
               onClick={() => router.push(`/mood/detail?entryId=${entry.id}`)}
               className="flex h-full flex-col overflow-hidden rounded-b-[24px] border border-[#C7C7C7] bg-white text-left shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition hover:-translate-y-[2px]"
             >
-              {/* bar atas warna pekat – tinggi 10, tanpa sudut melengkung */}
+              {/* bar atas */}
               <div
                 className="h-[10px] w-full"
                 style={{ backgroundColor: colors.top }}
               />
 
-              {/* badan kartu – hanya sudut bawah yang melengkung mengikuti container */}
+              {/* badan kartu */}
               <div
                 className="flex flex-1 flex-col px-4 pb-4 pt-4"
                 style={{ backgroundColor: colors.bg }}

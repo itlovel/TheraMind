@@ -40,7 +40,7 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
         typeof window !== "undefined" ? window.location.origin : "";
 
       if (isReset) {
-        // resend password recovery email: cukup panggil resetPasswordForEmail lagi
+        // resend password recovery email dengan memanggil resetPasswordForEmail lagi
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${origin}/auth/update-password`,
         });
@@ -67,9 +67,9 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
 
   return (
     <div className="w-full max-w-[540px] rounded-[40px] bg-[#F2AEBB]/50 px-10 pb-12 pt-12 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
-      {/* inner wrapper: konten di tengah + ada jarak kiri kanan */}
+      {/* inner wrapper */}
       <div className="mx-auto flex max-w-[380px] flex-col items-center text-center">
-        {/* HEADER: icon + title, sejajar & di tengah */}
+        {/* HEADER: icon + title */}
         <div className="mb-6 flex items-center justify-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
             <span className="text-lg" aria-hidden>
