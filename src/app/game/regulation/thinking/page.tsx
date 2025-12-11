@@ -43,7 +43,7 @@ export default function ThinkingGamePage() {
                 <span>Kembali</span>
               </button>
 
-              {/* Boleh diarahkan ke game pernapasan atau daily quiz, bebas */}
+              {/* Diarahkan ke game pernapasan atau daily quiz, bebas */}
               <button
                 type="button"
                 onClick={() => router.push("/game/breathing")}

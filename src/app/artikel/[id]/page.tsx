@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { ArticleDetailScreen } from "@/components/article/ArticleDetailScreen";
 
-// ✅ di Next 16, params adalah Promise
+// params adalah Promise
 type Props = {
   params: Promise<{ id: string }>;
 };

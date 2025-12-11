@@ -1,4 +1,3 @@
-// src/app/chat-ai/page.tsx
 import { Navbar } from "@/components/layout/Navbar";
 import { ChatAIScreen } from "@/components/chat/ChatAIScreen";
 

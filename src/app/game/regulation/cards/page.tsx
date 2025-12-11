@@ -4,7 +4,7 @@ import EmotionCardGameScreen from "@/components/game/EmotionCardGameScreen";
 export default function EmotionCardGamePage() {
   return (
     <main className="relative min-h-screen bg-white overflow-x-hidden">
-      {/* Wave kanan bawah, menempel di pojok bawah HALAMAN (bukan viewport) */}
+      {/* Wave kanan bawah */}
       <div className="pointer-events-none select-none absolute bottom-0 right-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

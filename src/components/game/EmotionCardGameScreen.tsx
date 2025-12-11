@@ -101,7 +101,7 @@ export default function EmotionCardGameScreen() {
   const activeModal =
     selectedMood !== null ? MOOD_MODAL_CONFIG[selectedMood] : null;
 
-  // 🔒 Proteksi: game kartu perasaan hanya untuk user yang sudah login
+  // game kartu perasaan hanya untuk user yang sudah login
   useEffect(() => {
     let mounted = true;
 
@@ -110,7 +110,7 @@ export default function EmotionCardGameScreen() {
       if (!mounted) return;
 
       if (!data.user) {
-        // kalau belum login, lempar balik ke halaman regulation game
+        // kalau belum login, kembali ke halaman regulation game
         router.replace("/game/regulation");
         return;
       }

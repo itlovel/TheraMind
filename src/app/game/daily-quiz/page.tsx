@@ -12,7 +12,7 @@ export default function DailyEmotionQuizPage() {
       {/* wave kiri bawah */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[40vw] min-w-[260px]">
         <Image
-          src="/images/quiz-wave.png" // sesuaikan nama file wave
+          src="/images/quiz-wave.png" 
           alt="wave"
           width={600}
           height={260}

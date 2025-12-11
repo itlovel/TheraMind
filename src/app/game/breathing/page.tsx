@@ -19,7 +19,7 @@ export default function BreathingGamePage() {
       {/* Wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 -z-0 w-[420px] max-w-full">
         <Image
-          src="/images/breath-wave.png" // ganti ke path wave-mu
+          src="/images/breath-wave.png" 
           alt=""
           width={800}
           height={400}

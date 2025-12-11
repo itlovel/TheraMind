@@ -17,18 +17,18 @@ export default function ForgotPasswordPage() {
         />
       </div>
 
-      {/* Wrapper utama: lebar sejajar navbar (max-w-10xl) */}
+      {/* Wrapper utama */}
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />
 
           <section className="mt-10 flex flex-col items-center gap-12 md:mt-16 md:flex-row md:items-start md:justify-between">
-            {/* Card Forgot Password – sejajar awal navbar */}
+            {/* Card Forgot Password */}
             <div className="flex justify-start md:flex-1 md:mt-6 lg:mt-8">
               <ForgotPasswordCard />
             </div>
 
-            {/* Oh, Tidak! + ilustrasi – sejajar akhir navbar */}
+            {/* Oh, Tidak! + ilustrasi */}
             <div className="flex flex-1 flex-col items-center">
               <div className="mb-8 text-center">
                 <h2 className="text-[32px] font-semibold text-[#000000] md:text-[48px]">

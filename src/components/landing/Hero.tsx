@@ -10,11 +10,10 @@ const niconne = Niconne({
 
 export function Hero() {
   return (
-    // Lebarnya mengikuti wrapper max-w-10xl di page
     <section className="mt-14 flex flex-col items-center gap-10 pb-24 md:mt-20 md:flex-row md:items-start md:justify-between">
       {/* =================== KIRI: TEKS =================== */}
       <div className="max-w-4xl">
-        {/* Badge Misi Kami – Poppins Medium 20, bg #F2AEBB 50% */}
+        {/* Badge Misi Kami */}
         <div className="mb-10 inline-flex items-center rounded-full bg-[#F2AEBB]/50 px-6 py-2">
           <span className="text-[18px] font-medium text-black md:text-[20px]">
             Misi Kami
@@ -40,16 +39,16 @@ export function Hero() {
           </span>
         </h1>
 
-        {/* Deskripsi – Poppins Italic 24, #8B8B8B */}
+        {/* Deskripsi */}
         <p className="mt-8 max-w-xl text-[16px] italic text-[#8B8B8B] md:text-[20px] xl:text-[24px]">
           Pahami emosimu dengan lebih baik dan bangun hidup yang lebih
           seimbang melalui mood tracker harian.
         </p>
 
-        {/* CTA: Ayo Mulai! – sedikit ke tengah di kolom kiri */}
+        {/* CTA: Ayo Mulai! */}
         <div className="mt-10 flex justify-center md:justify-center">
           <Link
-            href="/beranda" // ganti ke route beranda yang kamu pakai kalau berbeda
+            href="/beranda" 
             className="inline-flex items-center gap-4 rounded-full bg-[#696FC7] px-10 py-3 text-[18px] font-normal text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] transition hover:bg-[#5a61c0] md:text-[20px] xl:text-[24px]"
           >
             Ayo Mulai!

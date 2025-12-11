@@ -88,7 +88,7 @@ export function ChatAIScreen() {
           Gunakan AI untuk mendeteksi emosi
         </h1>
 
-        {/* INPUT CARD – lebih lebar + jarak lebih besar dari judul */}
+        {/* INPUT CARD */}
         <div className="mt-12 w-full">
           <div className="relative w-full rounded-[24px] bg-[#F9D7DD] px-7 py-6 md:px-9 md:py-7">
             <textarea
@@ -99,7 +99,7 @@ export function ChatAIScreen() {
               className="block h-[170px] w-full resize-none bg-transparent text-[18px] font-normal text-[#4A4A4A] outline-none placeholder:text-[19px] placeholder:font-normal placeholder:text-[#7A7A7A] md:text-[20px]"
             />
 
-            {/* tombol kirim (panah ke atas) */}
+            {/* tombol kirim */}
             <button
               type="button"
               onClick={handleSend}
@@ -123,7 +123,7 @@ export function ChatAIScreen() {
           </div>
         </div>
 
-        {/* CONTOH KALIMAT – sejajar dengan start input, hilang setelah ada jawaban AI */}
+        {/* CONTOH KALIMAT */}
         {!hasAssistantReply && (
           <div className="mt-6 w-full">
             <p className="mb-3 text-[18px] font-medium text-[#000000]">

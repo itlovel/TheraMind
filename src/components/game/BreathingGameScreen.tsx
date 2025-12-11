@@ -23,9 +23,9 @@ export default function BreathingGameScreen() {
   const [countdown, setCountdown] = useState(INHALE_DURATION);
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
 
-  /* ======================
+  /* =====================================
      Cek login (untuk navigasi "Lainnya")
-     ====================== */
+     ===================================== */
   useEffect(() => {
     let mounted = true;
 
@@ -45,9 +45,9 @@ export default function BreathingGameScreen() {
     };
   }, []);
 
-  /* ======================
+  /* ========================================
      Loop pernapasan: tarik → tahan → buang
-     ====================== */
+     ======================================== */
   useEffect(() => {
     if (!isPlaying) return;
 
@@ -92,7 +92,7 @@ export default function BreathingGameScreen() {
     setIsPlaying(true);
   }
 
-  // Kembali ke daftar Regulation Game (tidak pakai /game/regulation)
+  // Kembali ke daftar Regulation Game
   function handleBack() {
     router.push("/game/regulation");
   }

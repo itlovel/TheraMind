@@ -1,4 +1,3 @@
-// src/app/api/chat-ai/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 
@@ -99,7 +98,7 @@ Tugasmu:
       ],
     });
 
-    // library @google/genai biasanya punya helper text()
+    // library @google/genai helper text()
     const rawText =
       typeof (response as any).text === "function"
         ? await (response as any).text()

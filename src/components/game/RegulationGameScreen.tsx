@@ -81,7 +81,7 @@ export function RegulationGameScreen() {
 
   const gamesToShow =
     !authChecked
-      ? [] // masih cek auth → jangan tampilkan card dulu biar tidak 2→3
+      ? [] // masih cek auth → jangan tampilkan card dulu 
       : isLoggedIn
       ? ALL_GAMES
       : ALL_GAMES.filter((g) => g.id !== "emotion-cards");
@@ -97,7 +97,7 @@ export function RegulationGameScreen() {
         </h1>
 
         {!authChecked ? (
-          // state loading singkat saat cek auth, supaya tidak kelihatan 2 card dulu
+          // state loading singkat saat cek auth
           <p className="mt-8 text-center text-sm text-[#8B8B8B]">
             Menyiapkan daftar game untukmu...
           </p>
@@ -132,9 +132,9 @@ function GameCard({ config, onClick }: GameCardProps) {
       className="flex h-full flex-col overflow-hidden rounded-[32px] border border-[#DBDBDB] shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
       style={{ backgroundColor: cardBg }}
     >
-      {/* isi card di-stretch sampai bawah */}
+      {/* isi card */}
       <div className="flex h-full flex-col px-6 pt-8 pb-6 sm:px-10 sm:pt-10 sm:pb-8">
-        {/* blok ilustrasi – tinggi sama di semua card */}
+        {/* blok ilustrasi */}
         <div
           className="relative mx-auto mb-8 w-full max-w-[390px] overflow-hidden rounded-[32px]"
           style={{ backgroundColor: imageBg, minHeight: "230px" }}
@@ -156,7 +156,7 @@ function GameCard({ config, onClick }: GameCardProps) {
           {description}
         </p>
 
-        {/* tombol panah selalu di pojok kanan-bawah card */}
+        {/* tombol panah */}
         <button
           type="button"
           onClick={onClick}

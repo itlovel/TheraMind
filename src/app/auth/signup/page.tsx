@@ -5,7 +5,7 @@ import { SignUpCard } from "@/components/auth/SignUpCard";
 export default function SignUpPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
-      {/* Wave kanan bawah – sama seperti SignIn */}
+      {/* Wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 w-[32vw] max-w-[420px] min-w-[220px]">
         <Image
           src="/images/signup-wave.png"
@@ -17,18 +17,18 @@ export default function SignUpPage() {
         />
       </div>
 
-      {/* Wrapper utama: navbar + konten sejajar (max-w-10xl) */}
+      {/* Wrapper utama */}
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />
 
           <section className="mt-10 flex flex-col items-center gap-12 md:mt-16 md:flex-row md:items-start md:justify-between">
-            {/* Card Sign Up – sejajar awal navbar, sama seperti SignIn */}
+            {/* Card Sign Up */}
             <div className="flex justify-start md:flex-1 md:mt-6 lg:mt-8">
               <SignUpCard />
             </div>
 
-            {/* Teks + ilustrasi – sejajar akhir navbar, sama pola dengan SignIn */}
+            {/* Teks + ilustrasi */}
             <div className="flex flex-1 flex-col items-center">
               <div className="mb-8 text-center">
                 <h2 className="text-[32px] font-semibold text-[#000000] md:text-[48px]">

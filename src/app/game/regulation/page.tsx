@@ -1,4 +1,3 @@
-// src/app/game/page.tsx
 import { Navbar } from "@/components/layout/Navbar";
 import { RegulationGameScreen } from "@/components/game/RegulationGameScreen";
 import Image from "next/image";

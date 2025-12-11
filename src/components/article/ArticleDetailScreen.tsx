@@ -79,7 +79,7 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
 
   return (
     <section className="mt-8 md:mt-10">
-      {/* Tombol kembali – sejajar dengan navbar (karena sudah di dalam max-w-10xl) */}
+      {/* Tombol kembali */}
       <button
         type="button"
         onClick={() => router.back()}
@@ -126,7 +126,7 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
           </div>
         </div>
 
-        {/* Konten di bawah gambar – dibuat lebih lebar dan ada gap dari gambar */}
+        {/* Konten di bawah gambar */}
         <div className="mt-10 w-full max-w-[900px]">
           {/* Baris hashtag + terakhir diupdate */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
