@@ -127,6 +127,7 @@ export async function upsertTodayEntry(params: {
         .update({
           mood,
           note,
+          content: note, 
           updated_at: new Date().toISOString(),
         })
         .eq("id", existing.id);
@@ -152,6 +153,7 @@ export async function upsertTodayEntry(params: {
         entry_date: dateYMD,
         mood,
         note,
+        content: note,
       })
       .select("id")
       .single();

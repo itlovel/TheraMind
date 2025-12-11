@@ -86,8 +86,7 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 3,
     step: 3,
-    title:
-      "Bagaimana interaksi Anda dengan orang di sekitar Anda hari ini?",
+    title: "Bagaimana interaksi Anda dengan orang di sekitar Anda hari ini?",
     helper: "Pilih salah satu jawaban",
     illustrationSrc: "/images/quiz/quiz-3.png",
     options: [
@@ -145,8 +144,7 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 5,
     step: 5,
-    title:
-      "Ketika menghadapi masalah kecil, apa reaksi spontan Anda?",
+    title: "Ketika menghadapi masalah kecil, apa reaksi spontan Anda?",
     helper: "Pilih salah satu jawaban",
     illustrationSrc: "/images/quiz/quiz-5.png",
     options: [
@@ -204,8 +202,7 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 7,
     step: 7,
-    title:
-      "Saat melihat media sosial, apa yang paling sering Anda rasakan?",
+    title: "Saat melihat media sosial, apa yang paling sering Anda rasakan?",
     helper: "Pilih salah satu jawaban",
     illustrationSrc: "/images/quiz/quiz-7.png",
     options: [
@@ -349,10 +346,6 @@ export function DailyEmotionQuizScreen() {
     }));
   }
 
-  function handleBackCard() {
-    router.push("/game");
-  }
-
   function goPrev() {
     setCurrentStep((s) => Math.max(1, s - 1));
   }
@@ -400,131 +393,132 @@ export function DailyEmotionQuizScreen() {
 
   return (
     <section className="mt-10 md:mt-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-0">
+        {/* GRID: card kiri + kolom kanan */}
+        <div className="grid gap-10 md:auto-rows-min md:grid-cols-2 md:items-stretch">
+          {/* CARD PERTANYAAN */}
+          <div className="flex h-full">
+            <div className="flex h-full w-full flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 pb-8 pt-6 shadow-[0_4px_12px_rgba(0,0,0,0.08)] sm:px-8 md:px-10 md:pb-10 md:pt-8">
+              {/* tombol kembali */}
+              <button
+                type="button"
+                onClick={() => router.push("/mood")}
+                className="inline-flex items-center gap-3 text-[18px] font-medium text-[#000000] sm:text-[20px] md:text-[24px]"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-white">
+                  <svg
+                    viewBox="0 0 20 20"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.2}
+                  >
+                    <path
+                      d="M11.5 5L7 9.5 11.5 14"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                Kembali
+              </button>
 
-      {/* GRID: baris 1 -> card & opsi, baris 2 -> tombol di bawah kolom kanan */}
-      <div className="grid gap-10 md:grid-cols-2 md:items-stretch md:auto-rows-min">
-        {/* CARD PERTANYAAN */}
-        <div className="flex h-full">
-          <div className="flex h-full w-full flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-10 pb-10 pt-8 shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-            {/* tombol kembali */}
-            <button
-              type="button"
-              onClick={() => router.push("/mood")}
-              className="inline-flex items-center gap-3 text-[20px] font-medium text-[#000000] md:text-[24px]"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-white">
-                <svg
-                  viewBox="0 0 20 20"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                >
-                  <path
-                    d="M11.5 5L7 9.5 11.5 14"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              Kembali
-            </button>
+              {/* konten tengah card */}
+              <div className="mt-8 flex flex-1 flex-col justify-center md:mt-10">
+                <p className="mb-4 text-[20px] font-medium text-[#000000] md:text-[22px]">
+                  langkah {currentStep}/{QUESTIONS.length}
+                </p>
 
-            {/* konten tengah card */}
-            <div className="mt-10 flex flex-1 flex-col justify-center">
-              <p className="mb-4 text-[22px] font-medium text-[#000000] md:text-[28px]">
-                langkah {currentStep}/{QUESTIONS.length}
-              </p>
+                <h2 className="text-[22px] font-medium leading-snug text-[#000000] sm:text-[26px] md:text-[32px] lg:text-[40px]">
+                  {currentQuestion.title}
+                </h2>
 
-              <h2 className="text-[26px] font-medium leading-snug text-[#000000] md:text-[32px] lg:text-[40px]">
-                {currentQuestion.title}
-              </h2>
+                <p className="mt-4 text-[16px] font-normal text-[#555555] sm:text-[18px]">
+                  {currentQuestion.helper}
+                </p>
+              </div>
 
-              <p className="mt-4 text-[18px] font-normal text-[#555555]">
-                {currentQuestion.helper}
+              {/* detail tanggal */}
+              <p className="mt-4 text-[16px] font-normal text-[#000000] sm:text-[18px]">
+                {todayLabel}
               </p>
             </div>
-
-            {/* detail tanggal */}
-            <p className="mt-4 text-[18px] font-normal text-[#000000]">
-              {todayLabel}
-            </p>
-          </div>
-        </div>
-
-        {/* KOLOM KANAN: ilustrasi + opsi */}
-        <div className="flex h-full flex-col">
-          {/* ilustrasi di TENGAH */}
-          <div className="mb-6 flex justify-center">
-            <Image
-              src={currentQuestion.illustrationSrc}
-              alt={`Ilustrasi langkah ${currentQuestion.step}`}
-              width={360}
-              height={240}
-              className="h-auto w-full max-w-[320px] object-contain"
-            />
           </div>
 
-          {/* opsi jawaban */}
-          <div className="space-y-4">
-            {currentQuestion.options.map((opt) => {
-              const isSelected = selectedOptionId === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleSelect(opt.id)}
-                  className={`flex w-full items-center gap-4 rounded-[24px] border px-5 py-4 text-left shadow-[0_4px_10px_rgba(0,0,0,0.08)] ${
-                    isSelected
-                      ? "border-[#696FC7] bg-[#FFF8F2]"
-                      : "border-[#C7C7C7] bg-white"
-                  }`}
-                >
-                  {/* radio circle (tetap kecil) */}
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#696FC7]">
-                    {isSelected && (
-                      <span className="h-3.5 w-3.5 rounded-full bg-[#696FC7]" />
-                    )}
-                  </span>
-                  <span className="text-[18px] font-normal text-[#000000] md:text-[20px]">
-                    {opt.text}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+          {/* KOLOM KANAN: ilustrasi + opsi */}
+          <div className="flex h-full flex-col">
+            {/* ilustrasi */}
+            <div className="mb-6 flex justify-center">
+              <Image
+                src={currentQuestion.illustrationSrc}
+                alt={`Ilustrasi langkah ${currentQuestion.step}`}
+                width={360}
+                height={240}
+                className="h-auto w-full max-w-[280px] sm:max-w-[320px] object-contain"
+              />
+            </div>
 
-        {/* BARIS 2: tombol di bawah kolom kanan, POSISI TENGAH */}
-        <div className="mt-8 flex justify-center gap-6 md:col-start-2">
-          {/* kiri: Batal / Sebelumnya */}
-          {isFirst ? (
+            {/* opsi jawaban */}
+            <div className="space-y-4">
+              {currentQuestion.options.map((opt) => {
+                const isSelected = selectedOptionId === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelect(opt.id)}
+                    className={`flex w-full items-center gap-4 rounded-[24px] border px-4 py-3 text-left shadow-[0_4px_10px_rgba(0,0,0,0.08)] sm:px-5 sm:py-4 ${
+                      isSelected
+                        ? "border-[#696FC7] bg-[#FFF8F2]"
+                        : "border-[#C7C7C7] bg-white"
+                    }`}
+                  >
+                    {/* radio circle */}
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-[#696FC7]">
+                      {isSelected && (
+                        <span className="h-3.5 w-3.5 rounded-full bg-[#696FC7]" />
+                      )}
+                    </span>
+                    <span className="text-[16px] font-normal text-[#000000] sm:text-[18px] md:text-[20px]">
+                      {opt.text}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* BARIS 2: tombol – di bawah kolom kanan */}
+          <div className="mt-8 flex flex-wrap justify-center gap-4 md:col-start-2">
+            {/* kiri: Batal / Sebelumnya */}
+            {isFirst ? (
+              <button
+                type="button"
+                onClick={() => router.push("/game")}
+                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
+              >
+                Batal
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={goPrev}
+                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
+              >
+                Sebelumnya
+              </button>
+            )}
+
+            {/* kanan: Selanjutnya / Lihat Hasil */}
             <button
               type="button"
-              onClick={() => router.push("/game")}
-              className="h-10 min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105"
+              disabled={!selectedOptionId}
+              onClick={isLast ? handleSeeResult : goNext}
+              className="h-10 w-full max-w-[240px] rounded-[9999px] border border-black bg-[#696FC7] px-8 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:max-w-none md:text-[20px]"
             >
-              Batal
+              {isLast ? "Lihat Hasil" : "Selanjutnya"}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={goPrev}
-              className="h-10 min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105"
-            >
-              Sebelumnya
-            </button>
-          )}
-
-          {/* kanan: Selanjutnya / Lihat Hasil */}
-          <button
-            type="button"
-            disabled={!selectedOptionId}
-            onClick={isLast ? handleSeeResult : goNext}
-            className="h-10 min-w-[160px] rounded-[9999px] border border-black bg-[#696FC7] px-8 text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isLast ? "Lihat Hasil" : "Selanjutnya"}
-          </button>
+          </div>
         </div>
       </div>
     </section>

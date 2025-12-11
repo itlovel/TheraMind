@@ -388,23 +388,26 @@ export function JournalDetailScreen() {
         </div>
 
         {/* TOMBOL SIMPAN / BATAL */}
-        <div className="mt-8 flex justify-end gap-6">
-         <button
-           type="button"
-           onClick={handleSave}
-           disabled={saving}
-           className="min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60"
-         >
-           {saving ? "Menyimpan..." : "Simpan"}
-         </button>
-         <button
-           type="button"
-           onClick={handleCancel}
-           className="min-w-[140px] rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-         >
-           Batal
-         </button>
-       </div>
+        <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:justify-end sm:gap-6">
+  {/* Batal – di mobile ada di bawah, di desktop di kiri */}
+  <button
+    type="button"
+    onClick={handleCancel}
+    className="w-full sm:w-auto sm:min-w-[140px] rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+  >
+    Batal
+  </button>
+
+  {/* Simpan – di mobile di atas, di desktop di kanan */}
+  <button
+    type="button"
+    onClick={handleSave}
+    disabled={saving}
+    className="w-full sm:w-auto sm:min-w-[140px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60"
+  >
+    {saving ? "Menyimpan..." : "Simpan"}
+  </button>
+</div>
 
       </div>
     </section>
