@@ -60,43 +60,45 @@ export function DailyEmotionResultScreen({ mood }: Props) {
 
   return (
     <section className="mt-10 md:mt-14">
-      {/* Card hasil – lebar sejajar dengan konten lain */}
-      <div className="rounded-[40px] bg-[#FFF3EE] px-6 py-10 shadow-[0_4px_16px_rgba(0,0,0,0.08)] md:px-10 lg:px-14">
-        <div className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-          {/* KIRI: gambar ~50% */}
-          <div className="flex w-full justify-center md:flex-1">
-            <div className="relative w-full max-w-[420px] md:max-w-[460px]">
-              <Image
-                src={config.imageSrc}
-                alt="Daily emotion quiz result illustration"
-                width={460}
-                height={360}
-                className="h-auto w-full object-contain"
-                priority
-              />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-0">
+        {/* Card hasil */}
+        <div className="rounded-[40px] bg-[#FFF3EE] px-6 py-10 shadow-[0_4px_16px_rgba(0,0,0,0.08)] md:px-10 lg:px-14">
+          <div className="flex flex-col items-center gap-10 md:flex-row md:items-center">
+            {/* KIRI: gambar */}
+            <div className="flex w-full justify-center md:flex-1">
+              <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[460px]">
+                <Image
+                  src={config.imageSrc}
+                  alt="Daily emotion quiz result illustration"
+                  width={460}
+                  height={360}
+                  className="h-auto w-full object-contain"
+                  priority
+                />
+              </div>
             </div>
-          </div>
 
-          {/* KANAN: judul + deskripsi + tombol */}
-          <div className="w-full md:flex-1">
-            <h1 className="text-[28px] font-medium leading-tight text-[#000000] md:text-[34px] lg:text-[40px]">
-              {config.titleLine1}
-              <br />
-              {config.titleLine2}
-            </h1>
+            {/* KANAN: teks + tombol */}
+            <div className="w-full md:flex-1">
+              <h1 className="text-center text-[24px] font-medium leading-tight text-[#000000] sm:text-[28px] md:text-left md:text-[34px] lg:text-[40px]">
+                {config.titleLine1}
+                <br />
+                {config.titleLine2}
+              </h1>
 
-            <p className="mt-6 text-[18px] leading-relaxed text-[#6A6A6A] md:text-[20px] lg:text-[24px]">
-              {config.description}
-            </p>
+              <p className="mt-6 text-center text-[16px] leading-relaxed text-[#6A6A6A] sm:text-[18px] md:text-left md:text-[20px] lg:text-[24px]">
+                {config.description}
+              </p>
 
-            <div className="mt-10 flex justify-start md:justify-start">
-              <button
-                type="button"
-                onClick={() => router.push("/game/daily-quiz")}
-                className="rounded-[9999px] border border-black bg-[#696FC7] px-10 py-2.5 text-[20px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.22)] hover:brightness-105"
-              >
-                Coba Lagi
-              </button>
+              <div className="mt-10 flex justify-center md:justify-start">
+                <button
+                  type="button"
+                  onClick={() => router.push("/game/daily-quiz")}
+                  className="rounded-[9999px] border border-black bg-[#696FC7] px-10 py-2.5 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.22)] hover:brightness-105 sm:text-[20px]"
+                >
+                  Coba Lagi
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -48,7 +48,7 @@ export function UpdatePasswordCard() {
           Buat Password Baru
         </h1>
         <p className="mt-2 text-xs text-thera-muted md:text-[13px]">
-          YKata sandi baru wajib berbeda dari kata sandi yang pernah digunakan sebelumnya
+          Kata sandi baru wajib berbeda dari kata sandi yang pernah digunakan sebelumnya
         </p>
       </div>
 

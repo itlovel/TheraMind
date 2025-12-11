@@ -489,7 +489,7 @@ export default function MoodScreen() {
   setTimeout(() => {
     router.push(`/mood/affirmation?mood=${moodParam}&reason=${reasonParam}`);
     // tidak perlu setShowAnalyzing(false) karena akan pindah halaman
-  }, 800); // boleh kamu ubah durasinya (ms)
+  }, 700); // boleh kamu ubah durasinya (ms)
 }
 
   async function handleGoDetail() {
