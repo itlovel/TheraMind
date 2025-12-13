@@ -10,7 +10,7 @@ export default function MoodDetailPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
       {/* Wave kanan bawah */}
-      <div className="pointer-events-none select-none absolute bottom-0 right-0 -z-10">
+      <div className="pointer-events-none absolute bottom-0 left-0 -z-0 w-[420px] max-w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/jurnal-wave(2).png"
