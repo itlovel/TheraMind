@@ -3,7 +3,7 @@ import { UpdatePasswordCard } from "@/components/auth/UpdatePasswordCard";
 
 export default function UpdatePasswordPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-hidden bg-ruagpulih-white">
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-10 lg:px-20">
         <Navbar />
 

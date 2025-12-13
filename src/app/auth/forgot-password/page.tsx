@@ -8,7 +8,7 @@ export default function ForgotPasswordPage() {
       {/* Wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 w-[32vw] max-w-[420px] min-w-[220px]">
         <Image
-          src="/images/signup-wave.png"
+          src="/images/signup-wave(2).png"
           alt="forgot password wave"
           width={600}
           height={260}
@@ -31,14 +31,14 @@ export default function ForgotPasswordPage() {
             {/* Oh, Tidak! + ilustrasi */}
             <div className="flex flex-1 flex-col items-center">
               <div className="mb-8 text-center">
-                <h2 className="text-[32px] font-semibold text-[#000000] md:text-[48px]">
+                <h2 className="text-[32px] font-semibold text-ruangpulih-text md:text-[48px]">
                   Oh, Tidak!
                 </h2>
               </div>
 
               <div className="mx-auto w-full max-w-[420px] md:max-w-[460px] lg:max-w-[500px]">
                 <Image
-                  src="/images/forgot-illustration.png"
+                  src="/images/forgot-illustration(2).png"
                   alt="Forgot password illustration"
                   width={504}
                   height={760}

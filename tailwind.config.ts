@@ -8,13 +8,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        thera: {
-          bg: "#FFFBFF",          // latar belakang lembut (boleh kamu sesuaikan)
-          primary: "#696FC7",     // ungu utama (navbar, button)
-          primarySoft: "#A7AAE1", // ungu lembut
-          peach: "#F5D3C4",       // tone peach
-          pink: "#F2AEBB",        // pink accent
-          text: "#1F1F1F",        // teks utama
+        ruangpulih: {
+          bg: "#FFFBFF",          // background
+          primary: "var(--color-ruangpulih-primary)",     // biru utama (navbar, button)
+          primarySoft: "var(--color-ruangpulih-primary-soft)", // biru lembut
+          almond: "var(--color-ruangpulih-almond)",       // tone almond
+          mint: "var(--color-ruangpulih-mint)",        // mint accent
+          text: "var(--color-ruangpulih-black)",        // teks utama
+          desc: "var(--color-ruangpulih-grey)",
           subtle: "#6B6B7A",      // teks sekunder
         },
       },
