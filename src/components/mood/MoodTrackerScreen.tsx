@@ -164,7 +164,7 @@ export function MoodTrackerScreen() {
   if (loading) {
     return (
       <section className="mt-10 md:mt-14">
-        <p className="text-sm text-thera-muted">Memuat rekapan mood...</p>
+        <p className="text-sm text-ruangpulih-muted">Memuat rekapan mood...</p>
       </section>
     );
   }
@@ -177,7 +177,7 @@ export function MoodTrackerScreen() {
 
   return (
     <section className="mt-10 md:mt-14">
-      <h1 className="mb-10 text-center text-[28px] font-semibold leading-tight text-[#000000] md:text-[48px]">
+      <h1 className="mb-10 text-center text-[28px] font-semibold leading-tight text-ruangpulih-text md:text-[48px]">
         Perasaanmu Bulan Ini
       </h1>
 
@@ -185,8 +185,8 @@ export function MoodTrackerScreen() {
         {/* ====================== */}
         {/* KALENDER BULAN (KIRI) */}
         {/* ====================== */}
-        <div className="rounded-[40px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 sm:py-10 md:px-10">
-          <p className="mb-8 text-center text-[24px] font-medium text-[#000000] sm:text-[28px] md:text-[40px]">
+        <div className="rounded-[40px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 sm:py-10 md:px-10">
+          <p className="mb-8 text-center text-[24px] font-medium text-ruangpulih-text sm:text-[28px] md:text-[40px]">
             {monthLabel}
           </p>
 
@@ -301,7 +301,7 @@ export function MoodTrackerScreen() {
                     style={{ backgroundColor: colors.bg }}
                   >
                     <div className="max-w-full md:max-w-[260px]">
-                      <p className="break-words text-[18px] sm:text-[22px] md:text-[27.62px] font-normal leading-snug text-[#8B8B8B]">
+                      <p className="break-words text-[18px] sm:text-[22px] md:text-[27.62px] font-normal leading-snug text-ruangpulih-grey">
                         {title}
                       </p>
                     </div>
@@ -315,7 +315,7 @@ export function MoodTrackerScreen() {
                           className="h-10 w-10"
                         />
                       )}
-                      <p className="text-[13px] font-normal text-[#8B8B8B]">
+                      <p className="text-[13px] font-normal text-ruangpulih-grey">
                         {formatDateShortEn(entry.entry_date)}
                       </p>
                     </div>
@@ -327,16 +327,16 @@ export function MoodTrackerScreen() {
         ) : (
           /* DETAIL CARD */
           <div className="flex justify-end">
-            <div className="relative flex w-full max-w-[480px] flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 md:px-10">
+            <div className="relative flex w-full max-w-[480px] flex-col rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 py-8 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:px-8 md:px-10">
               <button
                 type="button"
                 onClick={() => setSelectedEntry(null)}
-                className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-lg font-bold text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
+                className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button text-lg font-bold text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
               >
                 ×
               </button>
 
-              <h2 className="mb-6 text-center text-[22px] font-normal text-[#000000] md:text-[32px]">
+              <h2 className="mb-6 text-center text-[22px] font-normal text-ruangpulih-text md:text-[32px]">
                 Details
               </h2>
 
@@ -358,7 +358,7 @@ export function MoodTrackerScreen() {
                       height={32}
                     />
                   )}
-                  <p className="break-words text-[18px] font-normal text-[#000000] md:text-[24px]">
+                  <p className="break-words text-[18px] font-normal text-ruangpulih-text md:text-[24px]">
                     {selectedEntry.title ||
                       selectedEntry.note ||
                       "Jurnal tanpa judul"}

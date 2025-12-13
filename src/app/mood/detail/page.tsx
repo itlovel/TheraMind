@@ -2,6 +2,10 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { JournalDetailScreen } from "@/components/mood/JournalDetailScreen";
 
+export const metadata = {
+  title: "Detail Jurnal | RuangPulih",
+};
+
 export default function MoodDetailPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
@@ -9,7 +13,7 @@ export default function MoodDetailPage() {
       <div className="pointer-events-none select-none absolute bottom-0 right-0 -z-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/background/wave-bottom-right.png"
+          src="/images/jurnal-wave(2).png"
           alt=""
           className="w-[260px] md:w-[380px] lg:w-[460px]"
         />
@@ -24,7 +28,7 @@ export default function MoodDetailPage() {
             {/* Bungkus komponen yang pakai useSearchParams di dalam Suspense */}
             <Suspense
               fallback={
-                <p className="text-sm text-[#8B8B8B]">
+                <p className="text-sm text-ruangpulih-grey">
                   Memuat detail mood...
                 </p>
               }

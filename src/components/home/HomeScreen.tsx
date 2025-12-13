@@ -26,7 +26,7 @@ const FEATURES: FeatureCard[] = [
     key: "quiz",
     title: "Daily Emotion Quiz",
     description: "Jawab pertanyaan untuk mengukur perasaanmu hari ini.",
-    imageSrc: "/images/home/features/daily-quiz.png",
+    imageSrc: "/images/home/features/daily-quiz(2).png",
     href: "/game/daily-quiz",
   },
   {
@@ -34,7 +34,7 @@ const FEATURES: FeatureCard[] = [
     title: "Regulation Game",
     description:
       "Mainkan game interaktif untuk menenangkan dan menstabilkan emosimu.",
-    imageSrc: "/images/home/features/regulation-game.png",
+    imageSrc: "/images/home/features/regulation-game(2).png",
     href: "/game/regulation",
   },
   {
@@ -42,14 +42,14 @@ const FEATURES: FeatureCard[] = [
     title: "Mood Tracker",
     description:
       "Pantau pola emosi harianmu agar lebih sadar dengan suasana hati sendiri.",
-    imageSrc: "/images/home/features/mood-tracker.png",
+    imageSrc: "/images/home/features/mood-tracker(2).png",
     href: "/mood/tracker",
   },
   {
     key: "journaling",
     title: "Journaling",
     description: "Simpan cerita dan ekspresikan perasaanmu secara digital.",
-    imageSrc: "/images/home/features/journaling.png",
+    imageSrc: "/images/home/features/journaling(2).png",
     href: "/mood/detail",
   },
   {
@@ -57,14 +57,14 @@ const FEATURES: FeatureCard[] = [
     title: "Curhat dengan AI",
     description:
       "Lampiskan emosi dengan AI dan dapatkan respon saran menangani emosimu.",
-    imageSrc: "/images/home/features/ai-chat.png",
+    imageSrc: "/images/home/features/ai-chat(2).png",
     href: "/chat-ai",
   },
   {
     key: "article",
     title: "Artikel",
     description: "Temukan informasi dan tips seputar kesehatan mental.",
-    imageSrc: "/images/home/features/articles.png",
+    imageSrc: "/images/home/features/articles(2).png",
     href: "/artikel",
   },
 ];
@@ -101,12 +101,12 @@ export function HomeScreen() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-ruangpulih-white">
       {/* Popup pembatasan fitur */}
       {blockedFeature && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ruangpulih-black/40 px-4">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-semibold text-black md:text-xl">
+            <h2 className="text-lg font-semibold text-ruangpulih-text md:text-xl">
               Login dulu, ya ✨
             </h2>
             <p className="mt-2 text-sm text-[#555555] md:text-base">
@@ -119,19 +119,19 @@ export function HomeScreen() {
               <button
                 type="button"
                 onClick={() => setBlockedFeature(null)}
-                className="rounded-full border border-[#696FC7] px-4 py-1.5 text-sm font-medium text-[#696FC7] hover:bg-[#696FC7]/10"
+                className="rounded-full border border-[#696FC7] px-4 py-1.5 text-sm font-medium text-ruangpulih-button hover:bg-ruangpulih-button/10"
               >
                 Nanti saja
               </button>
               <Link
                 href="/auth/signin"
-                className="rounded-full bg-[#696FC7] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#565ac0]"
+                className="rounded-full bg-[#696FC7] px-4 py-1.5 text-sm font-medium text-ruangpulih-button hover:bg-ruangpulih-primary-soft"
               >
                 Masuk
               </Link>
               <Link
                 href="/auth/signup"
-                className="rounded-full bg-[#F49D37] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#dd7f23]"
+                className="rounded-full bg-[#F49D37] px-4 py-1.5 text-sm font-medium text-white hover:bg-ruangpulih-almond]"
               >
                 Daftar
               </Link>
@@ -145,24 +145,24 @@ export function HomeScreen() {
         <div className="mx-auto flex max-w-10xl flex-col gap-8 px-4 pb-12 pt-8 md:flex-row md:items-center md:px-8 lg:px-20 lg:pb-10 lg:pt-8 2xl:pb-16 2xl:pt-10 lg:min-h-[calc(100vh-120px)] 2xl:min-h-[calc(100vh-140px)]">
           {/* Kiri: teks */}
           <div className="flex-1">
-            <h1 className="text-[32px] font-medium leading-tight text-black md:text-[48px] lg:text-[56px] 2xl:text-[80px]">
+            <h1 className="text-[32px] font-medium leading-tight text-ruangpulih-text md:text-[48px] lg:text-[56px] 2xl:text-[80px]">
               Apa itu
               <br />
-              TheraMind?
+              RuangPulih?
             </h1>
 
             <p
-              className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#8B8B8B] md:text-[18px] lg:text-[20px] 2xl:text-[24px]"
+              className="mt-3 max-w-xl text-[16px] leading-relaxed text-ruangpulih-text-desc md:text-[18px] lg:text-[20px] 2xl:text-[24px]"
               style={{ textAlign: "justify" }} // rata kiri–kanan
             >
-              TheraMind adalah website yang membantumu mengenali dan mengatur
+              RuangPulih adalah website yang membantumu mengenali dan mengatur
               emosi, serta meningkatkan kesadaran kesehatan mental melalui
               artikel, quiz, dan mini-game interaktif.
             </p>
 
-            {/* ===== Tujuan TheraMind ===== */}
-            <h2 className="mt-8 text-[40px] md:text-[48px] lg:text-[64px] font-semibold leading-tight text-black">
-  Tujuan TheraMind
+            {/* ===== Tujuan RuangPulih ===== */}
+            <h2 className="mt-8 text-[40px] md:text-[48px] lg:text-[64px] font-semibold leading-tight text-ruangpulih-text">
+  Tujuan RuangPulih
 </h2>
 
 <div className="mt-6 space-y-4">
@@ -173,14 +173,14 @@ export function HomeScreen() {
   ].map((text, idx) => (
     <div key={idx} className="relative">
       {/* Pill pink */}
-      <div className="flex items-center rounded-full bg-[#F9C9D6] pl-16 pr-6 py-2 md:pl-20 md:py-3">
-        <p className="text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] font-light leading-snug text-[#222222]">
+      <div className="flex items-center rounded-full bg-ruangpulih-almond pl-16 pr-6 py-2 md:pl-20 md:py-3">
+        <p className="text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] font-light leading-snug text-ruangpulih-text">
           {text}
         </p>
       </div>
 
       {/* Bulatan angka */}
-      <div className="absolute left-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#696FC7] text-[18px] md:h-11 md:w-11 md:text-[20px] lg:h-13 lg:w-13 lg:text-[24px] font-normal text-white">
+      <div className="absolute left-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-ruangpulih-primary text-[18px] md:h-11 md:w-11 md:text-[20px] lg:h-13 lg:w-13 lg:text-[24px] font-normal text-ruangpulih-text">
         {idx + 1}
       </div>
     </div>
@@ -192,8 +192,8 @@ export function HomeScreen() {
           {/* Kanan: ilustrasi */}
           <div className="flex flex-1 justify-center md:justify-end">
             <Image
-              src="/images/home/hero-theramind.png"
-              alt="Ilustrasi TheraMind"
+              src="/images/home/hero-ruangpulih.png"
+              alt="Ilustrasi RuangPulih"
               width={640}
               height={640}
               className="h-auto w-[360px] md:w-[520px] lg:w-[600px]"
@@ -203,12 +203,12 @@ export function HomeScreen() {
         </div>
       </section>
 
-      {/* ========== FITUR INTERAKTIF (PEACH PENUH) ========== */}
-      <section className="bg-[#F5D3C4]">
+      {/* ========== FITUR INTERAKTIF ========== */}
+      <section className="bg-ruangpulih-primary-soft">
   <div className="mx-auto max-w-10xl px-4 py-12 md:px-8 lg:px-20">
   {/* Judul */}
   <div className="mb-10">
-    <h2 className="flex flex-col items-start text-black leading-none md:flex-row md:items-baseline">
+    <h2 className="flex flex-col items-start text-ruangpulih-text leading-none md:flex-row md:items-baseline">
       <span className="font-medium text-[32px] sm:text-[40px] md:text-[64px] lg:text-[80px]">
         Fitur
       </span>
@@ -237,7 +237,7 @@ export function HomeScreen() {
                   className="flex min-h-[400px] flex-col rounded-[30px] bg-white p-5 shadow-[0_12px_25px_rgba(0,0,0,0.08)]"
                 >
                   {/* Gambar */}
-                  <div className="mb-5 flex h-[300px] items-center justify-center rounded-[24px] bg-[#A7AAE1] px-5 pt-5 pb-4">
+                  <div className="mb-5 flex h-[300px] items-center justify-center rounded-[24px] bg-ruangpulih-mint px-5 pt-5 pb-4">
                     <Image
                       src={feature.imageSrc}
                       alt={feature.title}
@@ -248,10 +248,10 @@ export function HomeScreen() {
                   </div>
 
                   {/* Teks */}
-                  <h3 className="text-[20px] font-medium text-[#111111] md:text-[24px] lg:text-[32px]">
+                  <h3 className="text-[20px] font-medium text-ruangpulih-text md:text-[24px] lg:text-[32px]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#8B8B8B] md:text-[16px] lg:text-[20px]">
+                  <p className="mt-2 text-[14px] leading-relaxed text-ruangpulih-text-desc md:text-[16px] lg:text-[20px]">
                     {feature.description}
                   </p>
 
@@ -265,10 +265,10 @@ export function HomeScreen() {
                           setBlockedFeature(feature);
                         }
                       }}
-                      className="mt-5 ml-auto flex h-8 w-[72px] items-center justify-center rounded-[999px] bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
+                      className="mt-5 ml-auto flex h-8 w-[72px] items-center justify-center rounded-[999px] bg-ruangpulih-button shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
                     >
                       <Image
-                        src="/images/icons/arrow-right-white.png"
+                        src="/images/icons/arrow-right-black.png"
                         alt="Lihat fitur"
                         width={18}
                         height={18}
@@ -288,7 +288,7 @@ export function HomeScreen() {
         {/* wave kanan bawah */}
         <div className="pointer-events-none absolute bottom-0 right-0 w-[55vw] max-w-[520px] min-w-[260px]">
           <Image
-            src="/images/home/contact-wave.png"
+            src="/images/home/contact-wave(2).png"
             alt=""
             width={700}
             height={220}
@@ -297,7 +297,7 @@ export function HomeScreen() {
         </div>
 
         <div className="relative mx-auto max-w-10xl px-4 py-12 md:px-8 lg:px-20">
-          <h2 className="mb-6 font-medium text-black text-[32px] md:text-[40px] lg:text-[48px]">
+          <h2 className="mb-6 font-medium text-ruangpulih-text text-[32px] md:text-[40px] lg:text-[48px]">
             Contact Us
           </h2>
 
@@ -323,7 +323,7 @@ export function HomeScreen() {
                 height={20}
                 className="mt-[2px]"
               />
-              <span>info@theramind.co</span>
+              <span>info@ruangpulih.com</span>
             </div>
 
             {/* Alamat */}

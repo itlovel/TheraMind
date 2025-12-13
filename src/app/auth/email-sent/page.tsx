@@ -1,6 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { EmailSentCard } from "@/components/auth/EmailSentCard";
 
+export const metadata = {
+  title: "Email Sent | RuangPulih",
+};
+
 type SearchParams = {
   type?: string;
   email?: string;

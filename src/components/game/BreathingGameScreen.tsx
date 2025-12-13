@@ -13,7 +13,7 @@ const HOLD_DURATION = 4;
 const EXHALE_DURATION = 4;
 
 // Berapa kali siklus napas dilakukan sebelum otomatis berhenti
-const TOTAL_CYCLES = 6;
+const TOTAL_CYCLES = 4;
 
 export default function BreathingGameScreen() {
   const router = useRouter();
@@ -130,11 +130,11 @@ export default function BreathingGameScreen() {
         <button
           type="button"
           onClick={handleBack}
-          className="inline-flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[24px]"
+          className="inline-flex items-center gap-3 text-[18px] font-medium text-ruangpulih-text md:text-[24px]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
             <Image
-              src="/images/icons/arrow-left-white.png"
+              src="/images/icons/arrow-left-black.png"
               alt="Kembali"
               width={16}
               height={16}
@@ -146,12 +146,12 @@ export default function BreathingGameScreen() {
         <button
           type="button"
           onClick={handleNext}
-          className="inline-flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[24px]"
+          className="inline-flex items-center gap-3 text-[18px] font-medium text-ruangpulih-text md:text-[24px]"
         >
           <span>Lainnya</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
             <Image
-              src="/images/icons/arrow-right-white.png"
+              src="/images/icons/arrow-right-black.png"
               alt="Game lain"
               width={16}
               height={16}
@@ -161,7 +161,7 @@ export default function BreathingGameScreen() {
       </div>
 
       {/* Judul */}
-      <h1 className="mb-10 text-center text-[32px] font-semibold text-[#000000] md:mb-12 md:text-[40px] lg:text-[48px]">
+      <h1 className="mb-10 text-center text-[32px] font-semibold text-ruangpulih-text md:mb-12 md:text-[40px] lg:text-[48px]">
         Game Pernapasan
       </h1>
 
@@ -177,7 +177,7 @@ export default function BreathingGameScreen() {
             ].join(" ")}
           >
             {isPlaying && (
-              <div className="text-center text-[18px] font-medium text-white md:text-[22px]">
+              <div className="text-center text-[18px] font-medium text-ruangpulih-text md:text-[22px]">
                 <p>{phaseLabel[phase]}</p>
                 <p className="mt-1 text-[16px] font-normal md:text-[18px]">
                   {countdown}s
@@ -186,14 +186,14 @@ export default function BreathingGameScreen() {
             )}
           </div>
 
-          <p className="max-w-[540px] text-center text-[16px] font-normal text-[#000000] md:text-[20px]">
+          <p className="max-w-[540px] text-center text-[16px] font-normal text-ruangpulih-text md:text-[20px]">
             Bernapaslah sesuai dengan ritme pada bola ini
           </p>
 
           <button
             type="button"
             onClick={handleStart}
-            className="mt-6 inline-flex h-10 items-center justify-center rounded-[999px] border border-black bg-[#696FC7] px-10 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.25)] hover:brightness-105"
+            className="mt-6 inline-flex h-10 items-center justify-center rounded-[999px] border border-black bg-ruangpulih-button px-10 text-[18px] font-normal text-ruangpulih-text shadow-[0_3px_8px_rgba(0,0,0,0.25)] hover:brightness-105"
           >
             Mulai
           </button>
@@ -201,12 +201,12 @@ export default function BreathingGameScreen() {
 
         {/* KANAN: card hasil */}
         <div className="flex justify-center md:justify-end">
-          <div className="w-full max-w-[540px] rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 py-7 shadow-[0_6px_18px_rgba(0,0,0,0.12)] sm:px-8 sm:py-8 md:px-10 md:py-9">
-            <h2 className="mb-6 text-center text-[22px] font-medium text-[#000000] md:text-[26px] lg:text-[32px]">
+          <div className="w-full max-w-[540px] rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 py-7 shadow-[0_6px_18px_rgba(0,0,0,0.12)] sm:px-8 sm:py-8 md:px-10 md:py-9">
+            <h2 className="mb-6 text-center text-[22px] font-medium text-ruangpulih-text md:text-[26px] lg:text-[32px]">
               Result
             </h2>
 
-            <div className="mb-5 space-y-1 text-center text-[16px] font-medium text-[#000000] md:text-[18px] lg:text-[20px]">
+            <div className="mb-5 space-y-1 text-center text-[16px] font-medium text-ruangpuliih-text md:text-[18px] lg:text-[20px]">
               <p>Tarik napas {INHALE_DURATION} detik</p>
               <p>Tahan napas {HOLD_DURATION} detik</p>
               <p>Buang napas {EXHALE_DURATION} detik</p>
@@ -220,7 +220,7 @@ export default function BreathingGameScreen() {
               {["Cemas", "Overthinking", "Grogi"].map((label) => (
                 <span
                   key={label}
-                  className="rounded-[999px] bg-[#F5D3C4] px-5 py-2 text-[15px] font-normal text-[#000000] md:text-[18px]"
+                  className="rounded-[999px] bg-[#88CE9C] px-5 py-2 text-[15px] font-normal text-ruangpulih-text md:text-[18px]"
                 >
                   {label}
                 </span>

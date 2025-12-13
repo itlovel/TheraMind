@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { RecapJournalScreen } from "@/components/mood/RecapJournalScreen";
 
 export const metadata = {
-  title: "Kumpulan Jurnal Digitalmu | Theramind",
+  title: "Recap Jurnal | RuangPulih",
 };
 
 export default function RecapJournalPage() {
@@ -12,7 +12,7 @@ export default function RecapJournalPage() {
       {/* Wave kiri bawah */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[55vw] max-w-[640px] min-w-[320px]">
         <Image
-          src="/images/detailjurnal-wave.png"
+          src="/images/jurnal-wave(2).png"
           alt=""
           width={900}
           height={260}

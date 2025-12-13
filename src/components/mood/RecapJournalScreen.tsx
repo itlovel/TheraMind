@@ -85,7 +85,7 @@ export function RecapJournalScreen() {
   if (loading) {
     return (
       <section className="mt-10 md:mt-14">
-        <p className="text-sm text-thera-muted">
+        <p className="text-sm text-ruangpulih-muted">
           Memuat kumpulan jurnal digitalmu...
         </p>
       </section>
@@ -95,7 +95,7 @@ export function RecapJournalScreen() {
   return (
     <section className="mt-10 md:mt-14">
       {/* Judul */}
-      <h1 className="mb-10 text-center text-[48px] font-semibold leading-tight text-[#000000]">
+      <h1 className="mb-10 text-center text-[48px] font-semibold leading-tight text-ruangpulih-text">
         Kumpulan Jurnal Digitalmu
       </h1>
 
@@ -144,7 +144,7 @@ export function RecapJournalScreen() {
               >
                 {/* judul + icon mood */}
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <p className="max-w-[170px] text-[15px] font-medium leading-snug text-[#000000]">
+                  <p className="max-w-[170px] text-[15px] font-medium leading-snug text-ruangpulih-text">
                     {title}
                   </p>
                   {base && (
@@ -158,12 +158,12 @@ export function RecapJournalScreen() {
                 </div>
 
                 {/* sneak peek isi jurnal */}
-                <p className="mb-4 text-[12px] leading-snug text-[#8B8B8B]">
+                <p className="mb-4 text-[12px] leading-snug text-ruangpulih-grey">
                   {snippet || "Belum ada isi jurnal..."}
                 </p>
 
                 {/* tanggal + ikon kalender di bawah kiri */}
-                <div className="mt-auto flex items-center gap-2 text-[12px] font-medium text-[#000000]">
+                <div className="mt-auto flex items-center gap-2 text-[12px] font-medium text-ruangpulih-text">
                   <Image
                     src="/images/icons/calendar.png"
                     alt="Kalender"

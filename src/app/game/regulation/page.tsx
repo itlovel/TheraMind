@@ -2,6 +2,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { RegulationGameScreen } from "@/components/game/RegulationGameScreen";
 import Image from "next/image";
 
+export const metadata = {
+  title: "Regulatiaon Game | RuangPulih",
+};
+
 export default function GamePage() {
   return (
     <main className="relative min-h-screen bg-white overflow-hidden">
@@ -16,7 +20,7 @@ export default function GamePage() {
       {/* WAVE DI POJOK KANAN BAWAH */}
       <div className="pointer-events-none absolute bottom-0 right-0 w-[55vw] max-w-[520px] min-w-[260px] z-0 md:w-[40vw]">
         <Image
-          src="/images/game-wave.png"
+          src="/images/game-wave(2).png"
           alt="wave"
           width={520}
           height={260}
