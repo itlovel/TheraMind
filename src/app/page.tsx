@@ -12,7 +12,7 @@ export default function LandingPage() {
       {/* Wave di bawah kanan*/}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[55vw] max-w-[640px] min-w-[320px]">
         <Image
-          src="/images/landing-wave.png" 
+          src="/images/landing-wave(2).png" 
           alt=""
           width={900}
           height={260}

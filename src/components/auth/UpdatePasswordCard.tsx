@@ -41,13 +41,13 @@ export function UpdatePasswordCard() {
   }
 
   return (
-    <div className="w-full max-w-[640px] rounded-[32px] bg-[#F2AEBB]/50 px-10 py-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+    <div className="w-full max-w-[640px] rounded-[32px] bg-ruangpulih-mint px-10 py-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-[28px] font-semibold text-foreground md:text-[32px]">
+        <h1 className="text-[28px] font-semibold text-ruangpulih-text md:text-[32px]">
           Buat Password Baru
         </h1>
-        <p className="mt-2 text-xs text-thera-muted md:text-[13px]">
+        <p className="mt-2 text-xs text-ruangpulih-black-2 md:text-[13px]">
           Kata sandi baru wajib berbeda dari kata sandi yang pernah digunakan sebelumnya
         </p>
       </div>
@@ -61,7 +61,7 @@ export function UpdatePasswordCard() {
         <div className="w-full max-w-[320px] space-y-2">
           <label
             htmlFor="new-password"
-            className="block text-xs font-medium text-foreground"
+            className="block text-xs font-medium text-ruangpulih-label"
           >
             Password Baru
           </label>
@@ -71,7 +71,7 @@ export function UpdatePasswordCard() {
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-thera-button"
+            className="w-full rounded-[9999px] border border-ruangpulih-grey bg-ruangpulih-white px-4 py-3 text-sm text-ruangpulih-text outline-none focus:ring-2 focus:ring-ruangpulih-primary"
           />
         </div>
 
@@ -79,7 +79,7 @@ export function UpdatePasswordCard() {
         <div className="w-full max-w-[320px] space-y-2">
           <label
             htmlFor="confirm-password"
-            className="block text-xs font-medium text-foreground"
+            className="block text-xs font-medium text-ruangpulih-label"
           >
             Kofirmasi Password
           </label>
@@ -89,7 +89,7 @@ export function UpdatePasswordCard() {
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full rounded-[9999px] border border-[#E5D7DE] bg-white px-4 py-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-thera-button"
+            className="w-full rounded-[9999px] border border-ruangpulih-grey bg-white px-4 py-3 text-sm text-ruangpulih-text outline-none focus:ring-2 focus:ring-ruangpulih-primary"
           />
         </div>
 
@@ -97,7 +97,7 @@ export function UpdatePasswordCard() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 w-full max-w-[260px] rounded-[9999px] bg-thera-button px-6 py-3 text-sm font-semibold text-white shadow-cta transition hover:bg-[#5c63b8] disabled:opacity-70"
+          className="mt-2 w-full max-w-[260px] rounded-[9999px] bg-ruangpulih-button px-6 py-3 text-sm font-semibold text-ruangpulih-text shadow-cta transition hover:bg-ruangpulih-primary-hover disabled:opacity-70"
         >
           {loading ? "Updating..." : "Reset Password"}
         </button>

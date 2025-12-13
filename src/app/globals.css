@@ -13,26 +13,40 @@
   }
 }
 
-/* Design tokens TheraMind untuk Tailwind v4 */
+/* Design tokens RuangPulih untuk Tailwind v4 */
 @theme inline {
   /* biar bisa pakai bg-background / text-foreground */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
   /* ===== CORE PALETTE DARI FIGMA ===== */
-  --color-thera-white: #ffffff;   /* base background */
-  --color-thera-primary: #696fc7; /* ungu utama: tombol, action */
-  --color-thera-primary-soft: #A7AAE1; /* ungu muda: navbar pill */
-  --color-thera-peach: #f5d3c4;   /* wave peach */
-  --color-thera-pink: #f2aebb;    /* pink lembut: card/badge */
+  --color-ruangpulih-white: #ffffff;   /* base background */
+  --color-ruangpulih-primary: #7AA2E3; /* biru utama: tombol, action */
+  --color-ruangpulih-primary-soft: #9EC6F3; /* biru muda: navbar pill */
+  --color-ruangpulih-almond: #FFF1CB;   /* wave almond */
+  --color-ruangpulih-mint: #C9E9D2;    /* mint: card/badge */
 
   /* warna teks netral */
-  --color-thera-muted: #6e6e7a;
+  --color-ruangpulih-muted: #6e6e7a;
+  --color-ruangpulih-grey: #8B8B8B;
+  --color-ruangpulih-black: #000000;
+  --color-ruangpulih-black-2: #1E1E1E;
+
+  --color-ruangpulih-yellow: #FFE893;
+  --color-ruangpulih-silver: #D9D9D9;
+  --color-ruangpulih-primary-hover:#507CC4;
 
   /* ===== ALIAS UNTUK PENGGUNAAN SPESIFIK ===== */
-  --color-thera-nav: var(--color-thera-primary-soft);
-  --color-thera-button: var(--color-thera-primary);
-  --color-thera-badge: var(--color-thera-pink);
+  --color-ruangpulih-nav: var(--color-ruangpulih-primary-soft);
+  --color-ruangpulih-nav-hover: var(--color-ruangpulih-yellow);
+  --color-ruangpulih-button: var(--color-ruangpulih-primary);
+  --color-ruangpulih-badge: var(--color-ruangpulih-mint);
+  --color-ruangpulih-text: var(--color-ruangpulih-black);
+  --color-ruangpulih-text-desc: var(--color-ruangpulih-grey);
+  --color-ruangpulih-label: var(--color-ruangpulih-black-2);
+  --color-ruangpulih-stroke: var(--color-ruangpulih-silver);
+  
+  
 
   /* ===== TYPE SCALE HERO & NAV ===== */
   --text-hero-title: 3.5rem;

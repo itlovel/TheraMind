@@ -10,7 +10,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "TheraMind – Balance Your Mind, Track Your Mood",
+  title: "RuangPulih – Balance Your Mind, Track Your Mood",
   description:
     "Interactive web for mood tracking, emotional regulation mini games, journaling, and mental health education.",
 };

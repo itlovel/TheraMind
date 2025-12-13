@@ -21,7 +21,7 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
 
   const description = isReset
     ? `Kami telah mengirimkan email ke ${displayEmail}. Periksa kotak masuk kamu dan ikuti instruksi untuk mengatur ulang kata sandi akun kamu.`
-    : `Kami telah mengirimkan email ke ${displayEmail}. Periksa kotak masuk kamu dan ikuti instruksi untuk memverifikasi akun TheraMind.`;
+    : `Kami telah mengirimkan email ke ${displayEmail}. Periksa kotak masuk kamu dan ikuti instruksi untuk memverifikasi akun RuangPulih.`;
 
   const changeEmailHref = isReset ? "/auth/forgot-password" : "/auth/signup";
 
@@ -66,23 +66,23 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
   }
 
   return (
-    <div className="w-full max-w-[540px] rounded-[40px] bg-[#F2AEBB]/50 px-10 pb-12 pt-12 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+    <div className="w-full max-w-[540px] rounded-[40px] bg-ruangpulih-mint px-10 pb-12 pt-12 shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
       {/* inner wrapper */}
       <div className="mx-auto flex max-w-[380px] flex-col items-center text-center">
         {/* HEADER: icon + title */}
         <div className="mb-6 flex items-center justify-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ruangpulih-white shadow-sm">
             <span className="text-lg" aria-hidden>
               ✉️
             </span>
           </div>
-          <h1 className="text-[32px] font-semibold leading-none text-foreground">
+          <h1 className="text-[32px] font-semibold leading-none text-ruangpulih-text">
             Email Terkirim
           </h1>
         </div>
 
         {/* Deskripsi */}
-        <p className="w-full text-left text-[13px] leading-relaxed text-thera-muted">
+        <p className="w-full text-left text-[13px] leading-relaxed text-ruangpulih-black-2">
             {description}
         </p>
 
@@ -93,7 +93,7 @@ export function EmailSentCard({ type, email }: EmailSentCardProps) {
         </div>
 
         {/* Links bawah */}
-        <div className="mt-8 w-full space-y-3 text-center text-[13px] text-foreground">
+        <div className="mt-8 w-full space-y-3 text-center text-[13px] text-ruangpulih-text">
           <p>
             Tidak mendapatkan email?{" "}
             <button

@@ -70,24 +70,24 @@ export function Navbar() {
 
   return (
     <header className="flex justify-center pt-4 lg:pt-6">
-      <nav className="relative w-full max-w-10xl bg-thera-nav shadow-nav px-4 py-3 sm:px-6 rounded-none lg:rounded-[9999px] lg:px-8 lg:py-0 lg:h-[78px]">
+      <nav className="relative w-full max-w-10xl bg-ruangpulih-primary-soft shadow-nav px-4 py-3 sm:px-6 rounded-none lg:rounded-[9999px] lg:px-8 lg:py-0 lg:h-[78px]">
         {/* ============= MOBILE + TABLET (<= lg) : BURGER MENU ============= */}
         <div className="lg:hidden">
-          {/* bar atas: logo kiri, text Theramind, burger kanan */}
+          {/* bar atas: logo kiri, text RuangPulih, burger kanan */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {/* logo bulat di kiri */}
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5D3C4]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ruangpulih-nav-hover">
                 <Image
-                  src="/images/logo-theramind.png"
-                  alt="Logo Theramind"
+                  src="/images/logo-ruangpulih.png"
+                  alt="Logo RuangPulih"
                   width={32}
                   height={32}
                   className="h-8 w-8 object-contain"
                 />
               </div>
               <span className="text-base font-normal text-black">
-                Theramind
+                RuangPulih
               </span>
             </div>
 
@@ -123,9 +123,9 @@ export function Navbar() {
         {/* ============= DESKTOP (>= lg) : NAV HORIZONTAL ============= */}
         <div className="hidden h-[78px] items-center lg:flex">
           {/* bulatan logo kiri, setinggi navbar */}
-          <div className="pointer-events-none absolute left-0 top-1/2 hidden h-[78px] aspect-square -translate-y-1/2 items-center justify-center rounded-full bg-[#F5D3C4] lg:flex">
+          <div className="pointer-events-none absolute left-0 top-1/2 hidden h-[78px] aspect-square -translate-y-1/2 items-center justify-center rounded-full bg-ruangpulih-nav-hover lg:flex">
             <Image
-              src="/images/logo-theramind.png"
+              src="/images/logo-ruangpulih.png"
               alt="Logo Theramind"
               width={52}
               height={52}
@@ -136,7 +136,7 @@ export function Navbar() {
           {/* teks brand */}
           <div className="flex items-center">
             <span className="ml-[72px] text-[18px] font-normal text-black xl:text-[22px]">
-              Theramind
+              RuangPulih
             </span>
           </div>
 
@@ -183,14 +183,14 @@ function NavButton({
       : pathname === href || pathname.startsWith(`${href}/`);
 
   const base =
-    "rounded-[9999px] border border-black text-center font-normal text-black transition-colors hover:bg-thera-peach";
+    "rounded-[9999px] border border-black text-center font-normal text-black transition-colors hover:bg-ruangpulih-nav-hover";
 
   const desktopSize =
     "px-4 py-1 text-sm lg:px-5 lg:text-base xl:px-6 xl:text-lg whitespace-nowrap";
   const mobileSize = "w-full max-w-[260px] px-4 py-1.5 text-base";
 
   const size = variant === "mobile" ? mobileSize : desktopSize;
-  const active = isActive ? "bg-thera-peach" : "bg-white";
+  const active = isActive ? "bg-ruangpulih-nav-hover" : "bg-white";
 
   return (
     <Link href={href} onClick={onClick} className={`${base} ${size} ${active}`}>
