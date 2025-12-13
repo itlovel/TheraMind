@@ -35,7 +35,7 @@ export default function BantuanProfesionalPage() {
   return (
     <main className="relative min-h-screen bg-white overflow-x-hidden">
       {/* Wave kanan bawah */}
-      <div className="pointer-events-none select-none fixed bottom-0 right-0 -z-10">
+      <div className="pointer-events-none absolute bottom-0 right-0 -z-0 w-[420px] max-w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/game-wave(2).png"
