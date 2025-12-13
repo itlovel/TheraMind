@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation"; 
 import { supabase } from "@/lib/supabaseClient";
 
 export function UpdatePasswordCard() {
+  const router = useRouter();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,6 +35,7 @@ export function UpdatePasswordCard() {
       if (error) throw error;
 
       setSuccess("Your password has been updated successfully.");
+      router.push("/beranda")
     } catch (err: any) {
       setError(err.message || "Failed to update password.");
     } finally {
