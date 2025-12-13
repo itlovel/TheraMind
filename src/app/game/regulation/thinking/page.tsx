@@ -13,7 +13,7 @@ export default function ThinkingGamePage() {
       <div className="pointer-events-none select-none fixed bottom-0 right-0 -z-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/breath-wave.png"
+          src="/images/game-wave(2).png"
           alt=""
           className="block h-auto w-[220px] md:w-[340px] lg:w-[430px] xl:w-[520px]"
         />
@@ -31,11 +31,11 @@ export default function ThinkingGamePage() {
               <button
                 type="button"
                 onClick={() => router.push("/game/regulation")}
-                className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
+                className="flex items-center gap-3 text-[18px] font-medium text-ruangpulih-text md:text-[24px]"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
                   <Image
-                    src="/images/icons/arrow-left-white.png"
+                    src="/images/icons/arrow-left-black.png"
                     alt="Kembali"
                     width={14}
                     height={14}
@@ -48,12 +48,12 @@ export default function ThinkingGamePage() {
               <button
                 type="button"
                 onClick={() => router.push("/game/breathing")}
-                className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
+                className="flex items-center gap-3 text-[18px] font-medium text-ruangpulih-text md:text-[24px]"
               >
                 <span>Lainnya</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
                   <Image
-                    src="/images/icons/arrow-right-white.png"
+                    src="/images/icons/arrow-right-black.png"
                     alt="Game lain"
                     width={14}
                     height={14}
@@ -64,22 +64,22 @@ export default function ThinkingGamePage() {
 
             {/* Judul + card konten */}
             <div className="flex flex-col items-center text-center">
-              <h1 className="text-[32px] font-semibold text-[#000000] md:text-[40px] lg:text-[48px]">
+              <h1 className="text-[32px] font-semibold text-ruangpulih md:text-[40px] lg:text-[48px]">
                 Game Uji Pikiran
               </h1>
 
-              <div className="mt-10 w-full max-w-xl rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 py-8 shadow-[0_6px_18px_rgba(0,0,0,0.08)] md:px-8 md:py-10">
+              <div className="mt-10 w-full max-w-xl rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 py-8 shadow-[0_6px_18px_rgba(0,0,0,0.08)] md:px-8 md:py-10">
                 <p className="text-[20px] font-medium text-[#000000] md:text-[22px]">
                   We&apos;re still developing this page ✨
                 </p>
 
-                <p className="mt-4 text-[15px] text-[#6A6A6A] md:text-[16px] lg:text-[18px] leading-relaxed">
+                <p className="mt-4 text-[15px] text-ruangpulih-text-desc md:text-[16px] lg:text-[18px] leading-relaxed">
                   Nantinya, di sini kamu akan menemukan game untuk membantu
                   melihat situasi dari berbagai sudut pandang dan melatih pola
                   pikir yang lebih sehat.
                 </p>
 
-                <p className="mt-4 text-[15px] text-[#6A6A6A] md:text-[16px] lg:text-[18px] leading-relaxed">
+                <p className="mt-4 text-[15px] text-ruangpulih-text-desc md:text-[16px] lg:text-[18px] leading-relaxed">
                   Sementara menunggu, kamu bisa kembali ke halaman Regulation
                   Game dan mencoba game regulasi emosi lain yang sudah tersedia.
                 </p>

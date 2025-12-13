@@ -3,12 +3,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import BreathingGameScreen from "@/components/game/BreathingGameScreen";
 
 export const metadata = {
-  title: "Game Pernapasan | TheraMind",
+  title: "Game Pernapasan | RuangPulih",
 };
 
 export default function BreathingGamePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-white">
+    <main className="relative min-h-screen overflow-hidden bg-ruangpulih-white">
       <div className="relative z-10 px-4 pb-24 pt-6 md:px-8 lg:px-20">
         <div className="mx-auto max-w-10xl">
           <Navbar />
@@ -19,7 +19,7 @@ export default function BreathingGamePage() {
       {/* Wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 -z-0 w-[420px] max-w-full">
         <Image
-          src="/images/breath-wave.png" 
+          src="/images/game-wave(2).png" 
           alt=""
           width={800}
           height={400}

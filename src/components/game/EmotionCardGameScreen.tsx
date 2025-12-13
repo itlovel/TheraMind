@@ -56,21 +56,21 @@ type MoodModalConfig = {
 
 const MOOD_MODAL_CONFIG: Record<MoodKey, MoodModalConfig> = {
   happy: {
-    modalColor: "#FF9ABB",
+    modalColor: "#C9E9D2",
     title: "Wow, mood kamu bagus yaa",
     description:
       "Kamu bisa menikmati momen ini, memberi ruang untuk diri sendiri, dan melakukan hal kecil yang membuatmu tetap berada di perasaan yang hangat ini. Simpan rasa nyaman ini sebagai pengingat ketika hari lain terasa lebih berat.",
     bottomLine: "Kamu layak menikmati hari dengan ringan.",
   },
   calm: {
-    modalColor: "#FFA37B",
+    modalColor: "#7AA2E3",
     title: "Kamu lagi tenang, itu keren",
     description:
       "Rasa tenang ini boleh kamu nikmati tanpa rasa bersalah. Nikmati jeda, tarik napas pelan, dan rasakan bagaimana tubuhmu sedikit demi sedikit lebih rileks.",
     bottomLine: "Tenang juga bentuk produktif untuk jiwamu.",
   },
   dizzy: {
-    modalColor: "#D79F86",
+    modalColor: "#FFF1CB",
     title: "Kelihatan kamu lagi gugup yaa",
     description:
       "Rasa gugup muncul karena ada hal yang penting buat kamu. Tidak apa-apa kalau semuanya terasa menekan sekarang. Kamu sudah berusaha sebisamu sejauh ini.",
@@ -84,7 +84,7 @@ const MOOD_MODAL_CONFIG: Record<MoodKey, MoodModalConfig> = {
     bottomLine: "Kamu tetap orang baik meskipun sedang marah.",
   },
   sad: {
-    modalColor: "#787EE3",
+    modalColor: "#9EC6F3",
     title: "Kamu lagi sedih, aku paham",
     description:
       "Sedih tidak berarti kamu lemah. Tubuh dan pikiranmu sedang memberi tahu bahwa kamu butuh jeda, butuh ditemani, dan butuh dimengerti. Tidak apa-apa kalau hari ini terasa berat.",
@@ -150,7 +150,7 @@ export default function EmotionCardGameScreen() {
   if (checkingAuth) {
     return (
       <section className="mt-10 md:mt-12">
-        <p className="text-sm text-thera-muted">Memuat permainan...</p>
+        <p className="text-sm text-ruangpulih-grey">Memuat permainan...</p>
       </section>
     );
   }
@@ -162,11 +162,11 @@ export default function EmotionCardGameScreen() {
         <button
           type="button"
           onClick={handleBack}
-          className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
+          className="flex items-center gap-3 text-[18px] font-medium text-ruangpulih-black md:text-[24px]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
             <Image
-              src="/images/icons/arrow-left-white.png"
+              src="/images/icons/arrow-left-black.png"
               alt="Kembali"
               width={14}
               height={14}
@@ -178,12 +178,12 @@ export default function EmotionCardGameScreen() {
         <button
           type="button"
           onClick={handleNextGame}
-          className="flex items-center gap-3 text-[18px] font-medium text-[#000000] md:text-[20px]"
+          className="flex items-center gap-3 text-[18px] font-medium text-ruangpulih-black md:text-[24px]"
         >
           <span>Lainnya</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button">
             <Image
-              src="/images/icons/arrow-right-white.png"
+              src="/images/icons/arrow-right-black.png"
               alt="Game selanjutnya"
               width={14}
               height={14}
@@ -194,10 +194,10 @@ export default function EmotionCardGameScreen() {
 
       {/* Judul */}
       <div className="text-center">
-        <h1 className="text-[32px] font-semibold text-[#000000] md:text-[40px] lg:text-[48px]">
+        <h1 className="text-[32px] font-semibold text-ruangpulih-text md:text-[40px] lg:text-[48px]">
           Game Kartu Perasaan
         </h1>
-        <p className="mt-3 text-[16px] text-[#6A6A6A] md:text-[18px] lg:text-[22px]">
+        <p className="mt-3 text-[16px] text-ruangpulih-text md:text-[18px] lg:text-[22px]">
           Pilih emosi yang paling mewakili dirimu saat ini
         </p>
       </div>
@@ -215,7 +215,7 @@ export default function EmotionCardGameScreen() {
               onClick={() => setSelectedMood(card.key)}
               className={`flex h-[230px] w-full flex-col items-center justify-center rounded-[28px] border bg-white shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-transform transition-opacity ${
                 isSelected
-                  ? "border-[#696FC7] scale-[1.02] opacity-100"
+                  ? "border-ruangpulih-primary-soft scale-[1.02] opacity-100"
                   : isDimmed
                   ? "border-black/40 opacity-40 hover:opacity-60 hover:scale-[1.01]"
                   : "border-black/70 hover:scale-[1.01]"
@@ -230,7 +230,7 @@ export default function EmotionCardGameScreen() {
                   height={80}
                   className="h-[80px] w-[80px] object-contain"
                 />
-                <span className="text-[20px] font-medium text-[#000000] md:text-[22px] lg:text-[24px]">
+                <span className="text-[20px] font-medium text-ruangpulih-text md:text-[22px] lg:text-[24px]">
                   {card.label}
                 </span>
               </div>
@@ -245,7 +245,7 @@ export default function EmotionCardGameScreen() {
           type="button"
           disabled={!selectedMood}
           onClick={handleSeeResult}
-          className="h-10 rounded-[9999px] border border-black bg-[#696FC7] px-10 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] disabled:cursor-not-allowed disabled:opacity-60 md:text-[20px]"
+          className="h-10 rounded-[9999px] border border-black bg-ruangpulih-button px-10 text-[18px] font-normal text-ruangpulih-text shadow-[0_3px_8px_rgba(0,0,0,0.18)] disabled:cursor-not-allowed disabled:opacity-60 md:text-[20px]"
         >
           Lihat Hasilnya
         </button>
@@ -261,7 +261,7 @@ export default function EmotionCardGameScreen() {
           {["Sedih", "Demotivasi", "Bingung"].map((label) => (
             <span
               key={label}
-              className="rounded-[9999px] bg-[#F5D3C4] px-6 py-1 text-[18px] font-normal text-[#6A6A6A] md:text-[20px]"
+              className="rounded-[9999px] bg-ruangpulih-mint px-6 py-1 text-[18px] font-normal text-ruangpulih-text md:text-[20px]"
             >
               {label}
             </span>
@@ -279,7 +279,7 @@ export default function EmotionCardGameScreen() {
             <button
               type="button"
               onClick={handleClose}
-              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7]"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button"
             >
               <Image
                 src="/images/icons/close-x-white.png"
@@ -289,22 +289,22 @@ export default function EmotionCardGameScreen() {
               />
             </button>
 
-            <h2 className="text-[24px] font-semibold text-[#000000] md:text-[32px] lg:text-[40px]">
+            <h2 className="text-[24px] font-semibold text-ruangpulih-text md:text-[32px] lg:text-[40px]">
               {activeModal.title}
             </h2>
 
-            <p className="mt-6 text-[14px] font-normal leading-relaxed text-[#000000] md:text-[16px] lg:text-[18px]">
+            <p className="mt-6 text-[14px] font-normal leading-relaxed text-ruangpulih-text md:text-[16px] lg:text-[18px]">
               {activeModal.description}
             </p>
 
-            <p className="mt-6 text-[14px] font-normal text-[#000000] md:text-[16px] lg:text-[18px]">
+            <p className="mt-6 text-[14px] font-normal text-ruangpulih-text md:text-[16px] lg:text-[18px]">
               {activeModal.bottomLine}
             </p>
 
             <button
               type="button"
               onClick={handleGotoHelp}
-              className="mt-4 text-[14px] font-semibold text-[#000000] underline md:text-[16px]"
+              className="mt-4 text-[14px] font-semibold text-ruangpulih-text underline md:text-[16px]"
             >
               Klik disini untuk mendapat bantuan profesional
             </button>

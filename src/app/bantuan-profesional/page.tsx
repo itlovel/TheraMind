@@ -28,7 +28,7 @@ const HOSPITALS: Hospital[] = [
 ];
 
 export const metadata = {
-  title: "Bantuan Profesional | TheraMind",
+  title: "Bantuan Profesional | RuangPulih",
 };
 
 export default function BantuanProfesionalPage() {
@@ -38,7 +38,7 @@ export default function BantuanProfesionalPage() {
       <div className="pointer-events-none select-none fixed bottom-0 right-0 -z-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/breath-wave.png"
+          src="/images/game-wave(2).png"
           alt=""
           className="block h-auto w-[220px] md:w-[340px] lg:w-[430px] xl:w-[520px]"
         />
@@ -49,7 +49,7 @@ export default function BantuanProfesionalPage() {
           <Navbar />
 
           <section className="mt-10 md:mt-12 lg:mt-14">
-            <h1 className="text-center text-[32px] font-semibold text-[#000000] md:text-[40px] lg:text-[48px]">
+            <h1 className="text-center text-[32px] font-semibold text-ruangpulih-text md:text-[40px] lg:text-[48px]">
               Cari Rumah Sakit Rujukan
             </h1>
             <p className="mt-3 text-center text-[16px] text-[#6A6A6A] md:text-[18px] lg:text-[22px]">
@@ -63,7 +63,7 @@ export default function BantuanProfesionalPage() {
                   className="flex flex-col gap-4 rounded-[24px] border border-[#C7C7C7] bg-white px-6 py-5 shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:flex-row md:items-center md:justify-between md:gap-8 md:px-10 md:py-6"
                 >
                   <div className="max-w-[70ch]">
-                    <h2 className="text-[20px] font-medium text-[#000000] md:text-[24px] lg:text-[28px]">
+                    <h2 className="text-[20px] font-medium text-ruangpulih-text md:text-[24px] lg:text-[28px]">
                       {rs.name}
                     </h2>
                     <p className="mt-1 text-[15px] text-[#6A6A6A] md:text-[17px] lg:text-[20px]">
@@ -75,7 +75,7 @@ export default function BantuanProfesionalPage() {
                     href={rs.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex w-full items-center justify-center rounded-[9999px] bg-[#696FC7] px-6 py-2 text-[16px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] hover:brightness-105 md:mt-0 md:w-auto md:text-[18px] lg:text-[20px]"
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-[9999px] bg-ruangpulih-button px-6 py-2 text-[16px] font-normal text-ruangpulih-text shadow-[0_3px_8px_rgba(0,0,0,0.18)] hover:brightness-105 md:mt-0 md:w-auto md:text-[18px] lg:text-[20px]"
                   >
                     Lihat Detail
                   </a>

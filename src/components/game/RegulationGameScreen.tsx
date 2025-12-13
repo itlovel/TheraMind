@@ -25,8 +25,8 @@ const ALL_GAMES: GameCardConfig[] = [
       "Ikuti ritme napas untuk menurunkan ketegangan. Atur fokus agar lebih rileks.",
     imageSrc: "/images/game/regulation-breathing.png",
     href: "/game/breathing",
-    cardBg: "#FFF0F5",
-    imageBg: "#F2AEBB",
+    cardBg: "#9EC6F3",
+    imageBg: "#6FA1D9",
   },
   {
     id: "emotion-cards",
@@ -35,8 +35,8 @@ const ALL_GAMES: GameCardConfig[] = [
       "Pilih kartu yang menggambarkan emosi. Coba pahami apa yang sedang kamu rasakan saat ini.",
     imageSrc: "/images/game/regulation-emotion-cards.png",
     href: "/game/regulation/cards",
-    cardBg: "#F2F3FF",
-    imageBg: "#A7AAE1",
+    cardBg: "#FFF1CB",
+    imageBg: "#F3D686",
   },
   {
     id: "thought-test",
@@ -45,8 +45,8 @@ const ALL_GAMES: GameCardConfig[] = [
       "Pilih respon terbaik untuk sebuah situasi. Belajar untuk berpikir yang lebih sehat.",
     imageSrc: "/images/game/regulation-thought-test.png",
     href: "/game/regulation/thinking",
-    cardBg: "#FFF1EB",
-    imageBg: "#F5D3C4",
+    cardBg: "#C9E9D2",
+    imageBg: "#88CE9C",
   },
 ];
 
@@ -92,13 +92,13 @@ export function RegulationGameScreen() {
   return (
     <section className="mt-12 md:mt-16">
       <div className="mx-auto max-w-10xl">
-        <h1 className="text-center text-[32px] md:text-[40px] lg:text-[48px] font-semibold text-black">
+        <h1 className="text-center text-[32px] md:text-[40px] lg:text-[48px] font-semibold text-ruangpulih-text">
           Regulation Game
         </h1>
 
         {!authChecked ? (
           // state loading singkat saat cek auth
-          <p className="mt-8 text-center text-sm text-[#8B8B8B]">
+          <p className="mt-8 text-center text-sm text-ruangpulih-grey">
             Menyiapkan daftar game untukmu...
           </p>
         ) : (
@@ -149,7 +149,7 @@ function GameCard({ config, onClick }: GameCardProps) {
         </div>
 
         {/* judul & deskripsi */}
-        <h2 className="text-[20px] md:text-[24px] lg:text-[28px] font-medium text-[#000000]">
+        <h2 className="text-[20px] md:text-[24px] lg:text-[28px] font-medium text-ruangpulih-text">
           {title}
         </h2>
         <p className="mt-3 text-[16px] md:text-[18px] font-normal leading-relaxed text-[#6A6A6A] break-words">
@@ -160,10 +160,10 @@ function GameCard({ config, onClick }: GameCardProps) {
         <button
           type="button"
           onClick={onClick}
-          className="mt-auto ml-auto inline-flex h-[40px] w-[80px] items-center justify-center rounded-[9999px] bg-[#696FC7] text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] hover:brightness-105"
+          className="mt-auto ml-auto inline-flex h-[40px] w-[80px] items-center justify-center rounded-[9999px] bg-ruangpulih-button text-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] hover:brightness-105"
         >
           <Image
-            src="/images/icons/arrow-right-white.png"
+            src="/images/icons/arrow-right-black.png"
             alt="Mulai game"
             width={22}
             height={22}

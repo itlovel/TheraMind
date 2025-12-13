@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { HomeScreen } from "@/components/home/HomeScreen";
 
 export const metadata = {
-  title: "TheraMind – Balance Your Mind, Track Your Mood",
+  title: "RuangPulih – Balance Your Mind, Track Your Mood",
 };
 
 export default function HomePage() {

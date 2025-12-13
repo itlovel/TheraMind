@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { DailyEmotionQuizScreen } from "@/components/game/DailyEmotionQuizScreen";
 
 export const metadata = {
-  title: "Daily Emotion Quiz | TheraMind",
+  title: "Daily Emotion Quiz | RuangPulih",
 };
 
 export default function DailyEmotionQuizPage() {
@@ -12,7 +12,7 @@ export default function DailyEmotionQuizPage() {
       {/* wave kiri bawah */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[40vw] min-w-[260px]">
         <Image
-          src="/images/quiz-wave.png" 
+          src="/images/quiz-wave(2).png" 
           alt="wave"
           width={600}
           height={260}

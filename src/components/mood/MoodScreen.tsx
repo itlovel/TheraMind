@@ -197,13 +197,13 @@ function MoodSummaryDonut({ counts, dominantMood }: MoodSummaryDonutProps) {
         r={RING_RADIUS}
         fill="none"
         stroke="#FFFFFF"
-        strokeWidth={STROKE_WIDTH + 6}
+        strokeWidth={STROKE_WIDTH}
       />
       {arcs}
     </svg>
 
     {/* lingkaran putih tengah */}
-    <div className="absolute flex h-[58%] w-[58%] flex-col items-center justify-center rounded-full bg-white px-3 text-center text-[12px] sm:text-[13px] md:text-[14px] leading-snug text-[#000000]">
+    <div className="absolute flex h-[58%] w-[58%] flex-col items-center justify-center rounded-full bg-white px-3 text-center text-[12px] sm:text-[13px] md:text-[14px] leading-snug text-ruangpulih-text">
       {total === 0 ? (
         <span>Belum ada data mood bulan ini</span>
       ) : dominant ? (
@@ -501,7 +501,7 @@ export default function MoodScreen() {
   if (loadingPage) {
     return (
       <div className="py-10">
-        <p className="text-sm text-thera-muted">Memuat mood kamu...</p>
+        <p className="text-sm text-ruangpulih-grey">Memuat mood kamu...</p>
       </div>
     );
   }
@@ -514,10 +514,10 @@ export default function MoodScreen() {
     <>
       {/* Greeting + nama user */}
       <div className="mb-8">
-        <p className="text-[28px] sm:text-[32px] font-light text-[#696FC7]">
+        <p className="text-[28px] sm:text-[32px] font-light text-ruangpulih-primary">
           {greeting}
         </p>
-        <h1 className="mt-1 text-[34px] sm:text-[38px] font-medium text-[#000000]">
+        <h1 className="mt-1 text-[34px] sm:text-[38px] font-medium text-ruangpulih-text">
           {userName}
         </h1>
       </div>
@@ -605,12 +605,12 @@ export default function MoodScreen() {
   <button
     type="button"
     onClick={() => router.push("/mood/recap")}
-    className="ml-auto flex h-16 w-16 flex-none items-center justify-center rounded-full bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
+    className="ml-auto flex h-16 w-16 flex-none items-center justify-center rounded-full bg-ruangpulih-button shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
   >
     <span className="sr-only">Lihat rekapan mood</span>
     <svg
       viewBox="0 0 20 20"
-      className="h-8 w-8 text-white"
+      className="h-8 w-8 text-black"
       fill="none"
       stroke="currentColor"
       strokeWidth={2.4}
@@ -627,8 +627,8 @@ export default function MoodScreen() {
       {/* bawah: card mood hari ini + card ringkasan */}
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
         {/* CARD MOOD HARI INI */}
-        <section className="relative rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-5 pt-10 pb-8 shadow-[0_1px_6px_rgba(0,0,0,0.16)] sm:px-7 sm:pt-12 lg:px-10 lg:pt-16">
-          <h2 className="text-center text-[24px] sm:text-[28px] lg:text-[32px] font-normal text-[#262626]">
+        <section className="relative rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-5 pt-10 pb-8 shadow-[0_1px_6px_rgba(0,0,0,0.16)] sm:px-7 sm:pt-12 lg:px-10 lg:pt-16">
+          <h2 className="text-center text-[24px] sm:text-[28px] lg:text-[32px] font-normal text-ruangpulih-text">
             Apa yang kamu rasakan hari ini?
           </h2>
 
@@ -678,7 +678,7 @@ export default function MoodScreen() {
           {/* area input + add image + detail */}
           <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-stretch">
             {/* textarea melebar, tetap di dalam card */}
-            <div className="relative w-full flex-1 rounded-[24px] bg-[#F5D3C4] px-4 py-4 sm:px-6 sm:py-5">
+            <div className="relative w-full flex-1 rounded-[24px] bg-[#FEF9F2] px-4 py-4 sm:px-6 sm:py-5">
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
@@ -709,11 +709,11 @@ export default function MoodScreen() {
   <button
     type="button"
     onClick={handleGoDetail}
-    className="flex h-[84px] w-full items-center justify-center rounded-[24px] bg-[#696FC7] shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
+    className="flex h-[84px] w-full items-center justify-center rounded-[24px] bg-ruangpulih-button shadow-[0_2px_6px_rgba(0,0,0,0.22)]"
   >
     <span className="sr-only">Tambah gambar</span>
     <Image
-      src="/images/icons/add-image.png"
+      src="/images/icons/add-image(2).png"
       alt="Tambah gambar"
       width={40}
       height={40}
@@ -724,7 +724,7 @@ export default function MoodScreen() {
   <button
     type="button"
     onClick={handleGoDetail}
-    className="h-11 w-full rounded-[999px] bg-[#696FC7] text-sm font-medium text-white shadow-[0_2px_5px_rgba(0,0,0,0.2)] hover:bg-[#5a61c0]"
+    className="h-11 w-full rounded-[999px] bg-ruangpulih-button text-sm font-regular text-ruangpulih-black shadow-[0_2px_5px_rgba(0,0,0,0.2)] hover:bg-ruangpulih-button-hover"
   >
     Detail
   </button>
@@ -743,8 +743,8 @@ export default function MoodScreen() {
   <div className="flex w-full max-w-[420px] items-center justify-center">
     <div className="flex w-full items-center">
       {/* CARD RINGKASAN */}
-      <div className="flex-1 rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 pt-6 pb-6 shadow-[0_4px_10px_rgba(0,0,0,0.06)] sm:px-8 sm:pt-8 sm:pb-6">
-        <h2 className="mb-4 text-center text-[20px] sm:text-[22px] lg:text-[24px] font-normal text-[#000000]">
+      <div className="flex-1 rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 pt-6 pb-6 shadow-[0_4px_10px_rgba(0,0,0,0.06)] sm:px-8 sm:pt-8 sm:pb-6">
+        <h2 className="mb-4 text-center text-[20px] sm:text-[22px] lg:text-[24px] font-normal text-ruangpulih-text">
           Ringkasan
         </h2>
 
@@ -760,7 +760,7 @@ export default function MoodScreen() {
       <button
         type="button"
         onClick={() => router.push("/mood/tracker")}
-        className="flex h-[150px] w-[30px] flex-none items-center justify-center rounded-l-none rounded-r-[35px] border border-[#C7C7C7] border-l-0 bg-[#FFF3EE] shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
+        className="flex h-[150px] w-[30px] flex-none items-center justify-center rounded-l-none rounded-r-[35px] border border-[#C7C7C7] border-l-0 bg-ruangpulih-mint shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
         <span className="sr-only">Lihat rekapan mood</span>
         <svg
           viewBox="0 0 20 20"
@@ -783,9 +783,9 @@ export default function MoodScreen() {
 
       {showAnalyzing && (
   <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-[1px]">
-    <div className="flex w-[260px] flex-col items-center gap-3 rounded-3xl bg-[#FFEFE4] px-6 py-8 shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+    <div className="flex w-[260px] flex-col items-center gap-3 rounded-3xl bg-ruangpulih-mint px-6 py-8 shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
       {/* "spinner" sederhana */}
-      <div className="h-10 w-10 rounded-full border-4 border-[#696FC7]/30 border-t-[#696FC7] animate-spin" />
+      <div className="h-10 w-10 rounded-full border-4 border-ruangpulih-primary/30 border-t-ruangpulih-primary-soft animate-spin" />
       <p className="mt-1 text-center text-[16px] font-medium text-[#3A3A3A]">
         Menganalisis mood kamu...
       </p>

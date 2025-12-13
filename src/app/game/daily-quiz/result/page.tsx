@@ -1,6 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { DailyEmotionResultScreen } from "@/components/game/DailyEmotionQuizResultScreen";
 
+export const metadata = {
+  title: "Result Daily Emotion Quiz | RuangPulih",
+};
+
 const VALID_MOODS = ["happy", "calm", "dizzy", "angry", "sad"] as const;
 type ResultMood = (typeof VALID_MOODS)[number];
 
@@ -24,7 +28,7 @@ export default async function DailyQuizResultPage({ searchParams }: PageProps) {
       {/* Wave kiri bawah */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-[40vw] min-w-[260px] max-w-[520px]">
         <img
-          src="/images/quiz-wave.png" 
+          src="/images/quiz-wave(2).png" 
           alt="decorative wave"
           className="h-auto w-full"
         />

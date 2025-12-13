@@ -220,7 +220,7 @@ export function JournalDetailScreen() {
   if (loading) {
     return (
       <section className="mt-10 md:mt-14">
-        <p className="text-sm text-thera-muted">Memuat jurnal...</p>
+        <p className="text-sm text-ruangpulih-muted">Memuat jurnal...</p>
       </section>
     );
   }
@@ -230,36 +230,36 @@ export function JournalDetailScreen() {
     <section className="mt-10 md:mt-14">
       <div className="mx-auto max-w-10xl">
         {/* JUDUL */}
-        <div className="rounded-[20px] border border-[#C7C7C7] bg-[#FFEFE4] px-6 py-5">
+        <div className="rounded-[20px] border border-[#C7C7C7] bg-[#FEF9F2] px-6 py-5">
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Judul"
-            className="w-full border-none bg-transparent text-[32px] font-normal text-[#000000] outline-none placeholder:text-[32px] placeholder:text-[#8B8B8B]"
+            className="w-full border-none bg-transparent text-[32px] font-normal text-ruangpulih-text outline-none placeholder:text-[32px] placeholder:text-ruangpulih-grey"
           />
         </div>
 
         {/* TOOLBAR */}
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-foreground">
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ruangpulih-text">
           <button
             type="button"
             onClick={() => exec("bold")}
-            className="flex h-8 w-8 items-center justify-center text-[20px] font-bold text-[#8B8B8B]"
+            className="flex h-8 w-8 items-center justify-center text-[20px] font-bold text-ruangpulih-grey"
           >
             B
           </button>
           <button
             type="button"
             onClick={() => exec("italic")}
-            className="flex h-8 w-8 items-center justify-center text-[20px] italic text-[#8B8B8B]"
+            className="flex h-8 w-8 items-center justify-center text-[20px] italic text-ruangpulih-grey"
           >
             I
           </button>
           <button
             type="button"
             onClick={() => exec("underline")}
-            className="flex h-8 w-8 items-center justify-center text-[20px] text-[#8B8B8B]"
+            className="flex h-8 w-8 items-center justify-center text-[20px] text-ruangpulih-grey"
           >
             <span className="underline">U</span>
           </button>
@@ -359,10 +359,10 @@ export function JournalDetailScreen() {
         </div>
 
         {/* EDITOR */}
-        <div className="mt-6 rounded-[24px] bg-[#FADCE8] p-6">
+        <div className="mt-6 rounded-[24px] bg-ruangpulih-mint p-6">
           <div className="relative">
             {isEditorEmpty && (
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-0 px-1 text-[24px] leading-relaxed text-[#8B8B8B]">
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-0 px-1 text-[24px] leading-relaxed text-ruangpulih-grey">
                 Tulis isi jurnalmu di sini...
               </div>
             )}
@@ -370,7 +370,7 @@ export function JournalDetailScreen() {
             <div
               ref={editorRef}
               contentEditable
-              className="min-h-[260px] text-[20px] text-black outline-none"
+              className="min-h-[260px] text-[20px] text-ruangpulih-text outline-none"
               onInput={() => {
                 if (editorRef.current) {
                   const txt = editorRef.current.innerText.trim();
@@ -387,7 +387,7 @@ export function JournalDetailScreen() {
           <button
             type="button"
             onClick={handleCancel}
-            className="w-full rounded-[9999px] border border-black bg-[#696FC7] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:w-auto sm:min-w-[140px]"
+            className="w-full rounded-[9999px] border border-black bg-[#DCEDFF] px-6 py-1.5 text-[24px] font-normal text-black shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:w-auto sm:min-w-[140px]"
           >
             Batal
           </button>
@@ -396,7 +396,7 @@ export function JournalDetailScreen() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="w-full rounded-[9999px] border border-black bg-[#A7AAE1] px-6 py-1.5 text-[24px] font-normal text-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60 sm:w-auto sm:min-w-[140px]"
+            className="w-full rounded-[9999px] border border-black bg-ruangpulih-button px-6 py-1.5 text-[24px] font-normal text-ruangpulih-text shadow-[0_2px_6px_rgba(0,0,0,0.12)] disabled:opacity-60 sm:w-auto sm:min-w-[140px]"
           >
             {saving ? "Menyimpan..." : "Simpan"}
           </button>

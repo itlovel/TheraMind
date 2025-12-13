@@ -56,7 +56,7 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
   if (loading) {
     return (
       <section className="mt-10 md:mt-14">
-        <p className="text-sm text-[#8B8B8B]">Memuat detail artikel...</p>
+        <p className="text-sm text-ruangpulih-grey">Memuat detail artikel...</p>
       </section>
     );
   }
@@ -83,15 +83,15 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
       <button
         type="button"
         onClick={() => router.back()}
-        className="inline-flex items-center gap-3 text-[20px] font-medium text-[#000000] md:text-[24px]"
+        className="inline-flex items-center gap-3 text-[20px] font-medium text-ruangpulih-text md:text-[24px]"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#696FC7]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ruangpulih-button">
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
             className="h-4 w-4"
             fill="none"
-            stroke="white"
+            stroke="black"
             strokeWidth={2}
           >
             <path
@@ -107,7 +107,7 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
       {/* Wrapper konten utama */}
       <div className="mt-8 flex flex-col items-center">
         {/* Judul */}
-        <h1 className="max-w-3xl text-center text-[28px] font-medium text-[#000000] md:text-[40px] lg:text-[48px]">
+        <h1 className="max-w-3xl text-center text-[28px] font-medium text-ruangpulih-text md:text-[40px] lg:text-[48px]">
           {article.title}
         </h1>
 
@@ -131,20 +131,20 @@ export function ArticleDetailScreen({ articleId }: ArticleDetailScreenProps) {
           {/* Baris hashtag + terakhir diupdate */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             {article.hashtag && (
-              <span className="inline-flex rounded-[9999px] bg-[#F2AEBB]/50 px-4 py-1 text-[16px] font-medium text-[#000000] md:text-[20px]">
+              <span className="inline-flex rounded-[9999px] bg-ruangpulih-almond px-4 py-1 text-[16px] font-medium text-ruangpulih-text md:text-[20px]">
                 {article.hashtag}
               </span>
             )}
 
             {updatedLabel && (
-              <p className="text-[16px] font-medium text-[#6A6A6A] md:text-[20px]">
+              <p className="text-[16px] font-medium text-ruangpulih-grey md:text-[20px]">
                 Terakhir diperbarui: {updatedLabel}
               </p>
             )}
           </div>
 
           {/* Isi artikel */}
-          <div className="space-y-4 text-[16px] font-normal leading-relaxed text-[#000000] md:text-[20px]">
+          <div className="space-y-4 text-[16px] font-normal leading-relaxed text-ruangpulih-text md:text-[20px]">
             {(article.content ?? "").split("\n").map((paragraph, idx) =>
               paragraph.trim().length ? (
                 <p key={idx}>{paragraph}</p>

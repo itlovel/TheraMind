@@ -68,10 +68,10 @@
 
 /* Game Pernapasan – breathing ball */
 .breathing-circle {
-  background-image: linear-gradient(135deg, #A7ACEC, #F2AEBB);
+  background-image: linear-gradient(180deg, #FFF1CB, #9EC6F3);
   /* ukuran dasar saat diam */
   transform: scale(0.85);
-  box-shadow: 0 0 40px rgba(105, 111, 199, 0.45);
+  box-shadow: 0 0 30px rgba(105, 111, 199, 0.45);
   /* durasi transisi disamakan dengan durasi fase (4 detik) */
   transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
 }
@@ -79,13 +79,13 @@
 /* Tarik napas: bola membesar pelan */
 .breathing-circle--inhale {
   transform: scale(1.08);
-  box-shadow: 0 0 90px rgba(242, 174, 187, 0.75);
+  box-shadow: 0 0 90px #9EC6F3;
 }
 
 /* Tahan napas: tetap pakai ukuran inhale → kelihatan diam */
 .breathing-circle--hold {
   transform: scale(1.08);
-  box-shadow: 0 0 90px rgba(242, 174, 187, 0.75);
+  box-shadow: 0 0 90px #9EC6F3;
 }
 
 /* Buang napas: bola mengecil pelan */

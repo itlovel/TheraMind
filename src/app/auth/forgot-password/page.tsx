@@ -2,6 +2,10 @@ import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { ForgotPasswordCard } from "@/components/auth/ForgotPasswordCard";
 
+export const metadata = {
+  title: "Forgot Password | RuangPulih",
+};
+
 export default function ForgotPasswordPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">

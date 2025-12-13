@@ -1,6 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { UpdatePasswordCard } from "@/components/auth/UpdatePasswordCard";
 
+export const metadata = {
+  title: "Update Password | RuangPulih",
+};
+
 export default function UpdatePasswordPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-ruagpulih-white">

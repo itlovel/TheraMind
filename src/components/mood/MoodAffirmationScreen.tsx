@@ -22,14 +22,14 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
     circleBg: "#FFF0F5",
     centerText: "Nikmati momen bahagia ini",
     affirmations: [
-      { text: "Kamu berhak merasa bahagia sepenuhnya.", bg: "#F2AEBB" },
-      { text: "Syukuri hal-hal kecil yang bikin kamu tersenyum.", bg: "#F2AEBB" },
-      { text: "Bagikan energimu ke orang lain seperlunya saja.", bg: "#A7ACEC" },
-      { text: "Tidak apa-apa istirahat di tengah euforia.", bg: "#F2AEBB" },
-      { text: "Kamu sudah melangkah sejauh ini, hebat!", bg: "#F5D3C4" },
+      { text: "Kamu berhak merasa bahagia sepenuhnya.", bg: "#9EC6F3" },
+      { text: "Syukuri hal-hal kecil yang bikin kamu tersenyum.", bg: "#FFF1CB" },
+      { text: "Bagikan energimu ke orang lain seperlunya saja.", bg: "#7AA2E3" },
+      { text: "Tidak apa-apa istirahat di tengah euforia.", bg: "#9EC6F3" },
+      { text: "Kamu sudah melangkah sejauh ini, hebat!", bg: "#FFF1CB" },
       {
         text: "Simpan momen ini sebagai pengingat di hari-hari berat.",
-        bg: "#A7ACEC",
+        bg: "#7AA2E3",
       },
     ],
   },
@@ -38,18 +38,18 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
     circleBg: "#FFF0EA",
     centerText: "Rasa tenang ini boleh kamu nikmati",
     affirmations: [
-      { text: "Tarik napas pelan, rasakan tubuhmu rileks.", bg: "#F2AEBB" },
+      { text: "Tarik napas pelan, rasakan tubuhmu rileks.", bg: "#9EC6F3" },
       {
         text: "Tidak semua hal perlu segera diselesaikan sekarang.",
-        bg: "#F2AEBB",
+        bg: "#FFF1CB",
       },
-      { text: "Kamu boleh bergerak pelan, sesuai ritmemu.", bg: "#A7ACEC" },
-      { text: "Tenang juga adalah bentuk produktif untuk jiwa.", bg: "#F2AEBB" },
+      { text: "Kamu boleh bergerak pelan, sesuai ritmemu.", bg: "#7AA2E3" },
+      { text: "Tenang juga adalah bentuk produktif untuk jiwa.", bg: "#9EC6F3" },
       {
         text: "Terima kasih sudah menjaga dirimu sampai sejauh ini.",
-        bg: "#F5D3C4",
+        bg: "#FFF1CB",
       },
-      { text: "Nikmati jeda ini sebelum kembali melangkah.", bg: "#A7ACEC" },
+      { text: "Nikmati jeda ini sebelum kembali melangkah.", bg: "#7AA2E3" },
     ],
   },
   dizzy: {
@@ -57,15 +57,15 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
     circleBg: "#FFF1EB",
     centerText: "Kamu sedang mengejar sesuatu",
     affirmations: [
-      { text: "Semua akan baik-baik saja.", bg: "#F2AEBB" },
-      { text: "Kamu akan baik-baik saja.", bg: "#F2AEBB" },
-      { text: "Gugup itu wajar. Biarkan rasa gugup itu ada.", bg: "#A7ACEC" },
-      { text: "Lakukan yang kamu bisa.", bg: "#F2AEBB" },
+      { text: "Semua akan baik-baik saja.", bg: "#9EC6F3" },
+      { text: "Kamu akan baik-baik saja.", bg: "#FFF1CB" },
+      { text: "Gugup itu wajar. Biarkan rasa gugup itu ada.", bg: "#7AA2E3" },
+      { text: "Lakukan yang kamu bisa.", bg: "#9EC6F3" },
       {
         text: "Kamu sudah melakukan yang terbaik untuk ini.",
-        bg: "#F5D3C4",
+        bg: "#FFF1CB",
       },
-      { text: "Satu langkah demi satu langkah.", bg: "#A7ACEC" },
+      { text: "Satu langkah demi satu langkah.", bg: "#7AA2E3" },
     ],
   },
   angry: {
@@ -75,18 +75,18 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
     affirmations: [
       {
         text: "Tarik jarak sebentar, kamu tidak harus merespons sekarang.",
-        bg: "#F2AEBB",
+        bg: "#9EC6F3",
       },
-      { text: "Emosimu menunjukkan sesuatu yang penting bagimu.", bg: "#F2AEBB" },
-      { text: "Kamu boleh marah tanpa menyakiti dirimu sendiri.", bg: "#A7ACEC" },
+      { text: "Emosimu menunjukkan sesuatu yang penting bagimu.", bg: "#FFF1CB" },
+      { text: "Kamu boleh marah tanpa menyakiti dirimu sendiri.", bg: "#7AA2E3" },
       {
         text: "Kata-kata bisa ditahan dulu sampai kamu lebih tenang.",
-        bg: "#F2AEBB",
+        bg: "#9EC6F3",
       },
-      { text: "Kamu tetap orang baik meskipun sedang marah.", bg: "#F5D3C4" },
+      { text: "Kamu tetap orang baik meskipun sedang marah.", bg: "#FFF1CB" },
       {
         text: "Pelan-pelan, fokus pada apa yang bisa kamu kendalikan.",
-        bg: "#A7ACEC",
+        bg: "#7AA2E3",
       },
     ],
   },
@@ -95,18 +95,18 @@ const AFFIRMATION_CONFIG: Record<MoodType, AffirmationConfig> = {
     circleBg: "#F2F3FF",
     centerText: "Sedih bukan berarti lemah",
     affirmations: [
-      { text: "Menangis tidak membuatmu lemah.", bg: "#F2AEBB" },
-      { text: "Perasaanmu penting dan layak didengar.", bg: "#F2AEBB" },
+      { text: "Menangis tidak membuatmu lemah.", bg: "#9EC6F3" },
+      { text: "Perasaanmu penting dan layak didengar.", bg: "#FFF1CB" },
       {
         text: "Pelan-pelan saja, kamu tidak harus kuat setiap saat.",
-        bg: "#A7ACEC",
+        bg: "#7AA2E3",
       },
       {
         text: "Ada orang-orang yang akan senang kalau kamu bercerita.",
-        bg: "#F2AEBB",
+        bg: "#9EC6F3",
       },
-      { text: "Istirahat juga bentuk keberanian untuk bertahan.", bg: "#F5D3C4" },
-      { text: "Suatu saat, rasa ini akan lebih ringan.", bg: "#A7ACEC" },
+      { text: "Istirahat juga bentuk keberanian untuk bertahan.", bg: "#FFF1CB" },
+      { text: "Suatu saat, rasa ini akan lebih ringan.", bg: "#7AA2E3" },
     ],
   },
 };
@@ -121,7 +121,7 @@ function AffirmationPill({ text, bg }: { text: string; bg: string }) {
       className="inline-flex w-full max-w-[460px] items-center justify-center rounded-[9999px] border border-[#C7C7C7] px-6 py-3 shadow-[0_4px_10px_rgba(0,0,0,0.18)] sm:px-8 md:px-10"
       style={{ backgroundColor: bg }}
     >
-      <p className="text-center text-[18px] font-normal text-[#3A3A3A] sm:text-[20px]">
+      <p className="text-center text-[18px] font-normal text-ruangpulih-text sm:text-[20px]">
         {text}
       </p>
     </div>
@@ -156,7 +156,7 @@ function CenterMoodCircle({
         </div>
       )}
       <div className="max-w-[260px] px-4 text-center">
-        <p className="whitespace-pre-line text-[18px] font-normal text-[#3A3A3A] sm:text-[20px] lg:text-[24px]">
+        <p className="whitespace-pre-line text-[18px] font-normal text-ruangpulih-text sm:text-[20px] lg:text-[24px]">
           {config.centerText}
         </p>
       </div>
@@ -187,7 +187,7 @@ export function MoodAffirmationScreen({ initialMood }: Props) {
 
   return (
     <section className="mt-10 md:mt-14">
-      <h1 className="mb-12 text-center text-[28px] font-semibold text-[#000000] sm:mb-16 sm:text-[32px] md:text-[40px] lg:mb-20 lg:text-[48px]">
+      <h1 className="mb-12 text-center text-[28px] font-semibold text-ruangpulih-text sm:mb-16 sm:text-[32px] md:text-[40px] lg:mb-20 lg:text-[48px]">
         {config.title}
       </h1>
 

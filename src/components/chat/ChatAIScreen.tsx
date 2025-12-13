@@ -235,18 +235,18 @@ export function ChatAIScreen() {
       {/* AREA CHAT + JUDUL */}
       <div className="mx-auto w-full max-w-5xl pb-40">
         {/* JUDUL */}
-        <h1 className="text-center text-[32px] font-semibold text-[#000000] md:text-[40px] lg:text-[48px]">
+        <h1 className="text-center text-[32px] font-semibold text-ruangpulih-text md:text-[40px] lg:text-[48px]">
           Gunakan AI untuk mendeteksi emosi
         </h1>
 
         {/* CHAT LOG */}
         <div className="mt-8 flex flex-col gap-4">
           {initialLoading && (
-            <p className="text-sm text-[#6A6A6A]">Memuat riwayat chat...</p>
+            <p className="text-sm text-ruangpulih-grey">Memuat riwayat chat...</p>
           )}
 
           {!initialLoading && messages.length === 0 && (
-            <div className="rounded-[18px] bg-[#F5F5F5] px-5 py-4 text-[15px] text-[#6A6A6A] md:text-[16px]">
+            <div className="rounded-[18px] bg-[#F5F5F5] px-5 py-4 text-[15px] text-[#37474F] md:text-[16px]">
               Coba tuliskan apa pun yang kamu rasakan. AI akan merespons
               secara empatik dan mencoba mendeteksi mood-mu.
             </div>
@@ -262,20 +262,20 @@ export function ChatAIScreen() {
               <div
                 className={`max-w-full rounded-[18px] px-5 py-3 text-[16px] md:text-[18px] ${
                   m.role === "user"
-                    ? "bg-[#E8E8FF] text-[#1E1E1E]"
-                    : "bg-[#F5F5F5] text-[#1E1E1E]"
+                    ? "bg-[#F2F3FF] text-ruangpulih-text"
+                    : "bg-[#F5F5F5] text-ruangpulih-text"
                 }`}
               >
                 <p className="whitespace-pre-line">{m.content}</p>
               </div>
-              <span className="mt-1 text-xs text-[#8B8B8B]">
+              <span className="mt-1 text-xs text-ruangpulih-grey">
                 {formatTimestamp(m.timestamp)}
               </span>
             </div>
           ))}
 
           {loading && (
-            <p className="text-sm text-[#6A6A6A]">
+            <p className="text-sm text-ruangpulih-grey">
               AI sedang menganalisis perasaanmu...
             </p>
           )}
@@ -311,21 +311,21 @@ export function ChatAIScreen() {
           )}
 
           {/* Input textarea */}
-          <div className="relative rounded-[24px] bg-[#F9D7DD] px-5 py-3">
+          <div className="relative rounded-[24px] bg-ruangpulih-mint px-5 py-3">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Coba tuliskan apa yang kamu rasakan pada AI"
               rows={3}
-              className="max-h-40 min-h-[72px] w-full resize-none border-none bg-transparent pr-12 text-[15px] font-normal text-[#4A4A4A] outline-none placeholder:text-[15px] placeholder:text-[#7A7A7A] md:text-[17px]"
+              className="max-h-40 min-h-[72px] w-full resize-none border-none bg-transparent pr-12 text-[15px] font-normal text-[#4A4A4A] outline-none placeholder:text-[15px] placeholder:text-[#37474F] md:text-[17px]"
             />
 
             <button
               type="button"
               onClick={handleSend}
               disabled={loading || !input.trim()}
-              className="absolute bottom-3 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#696FC7] text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 md:h-10 md:w-10"
+              className="absolute bottom-3 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#696FC7] text-black shadow-[0_3px_8px_rgba(0,0,0,0.2)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 md:h-10 md:w-10"
             >
               <svg
                 viewBox="0 0 20 20"

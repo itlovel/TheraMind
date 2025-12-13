@@ -2,6 +2,10 @@ import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { SignUpCard } from "@/components/auth/SignUpCard";
 
+export const metadata = {
+  title: "Signup | RuangPulih",
+};
+
 export default function SignUpPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">

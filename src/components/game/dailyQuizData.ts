@@ -1,5 +1,3 @@
-// src/components/game/dailyQuizData.ts
-
 export type QuizMood = "senang" | "sedih" | "marah" | "pusing";
 
 export type QuizOption = {
@@ -22,7 +20,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 1,
     question:
       "Saat bangun tidur, bagaimana perasaan Anda terhadap hari ini?",
-    imageSrc: "/images/game/daily-quiz-1.png",
+    imageSrc: "/images/game/daily-quiz-1(2).png",
     options: [
       {
         id: "1a",
@@ -51,7 +49,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 2,
     question:
       "Bagaimana cara Anda menanggapi rencana yang tiba-tiba berubah?",
-    imageSrc: "/images/game/daily-quiz-2.png",
+    imageSrc: "/images/game/daily-quiz-2(2).png",
     options: [
       {
         id: "2a",
@@ -80,7 +78,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 3,
     question:
       "Bagaimana interaksi Anda dengan orang di sekitar Anda hari ini?",
-    imageSrc: "/images/game/daily-quiz-3.png",
+    imageSrc: "/images/game/daily-quiz-3(2).png",
     options: [
       {
         id: "3a",
@@ -108,7 +106,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 4,
     step: 4,
     question: "Bagaimana kondisi fokus Anda saat ini?",
-    imageSrc: "/images/game/daily-quiz-4.png",
+    imageSrc: "/images/game/daily-quiz-4(2).png",
     options: [
       {
         id: "4a",
@@ -137,7 +135,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 5,
     question:
       "Ketika menghadapi masalah kecil, apa reaksi spontan Anda?",
-    imageSrc: "/images/game/daily-quiz-5.png",
+    imageSrc: "/images/game/daily-quiz-5(2).png",
     options: [
       {
         id: "5a",
@@ -166,7 +164,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 6,
     question:
       "Bagaimana pandangan Anda tentang masa depan saat ini?",
-    imageSrc: "/images/game/daily-quiz-6.png",
+    imageSrc: "/images/game/daily-quiz-6(2).png",
     options: [
       {
         id: "6a",
@@ -195,7 +193,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 7,
     question:
       "Saat melihat media sosial, apa yang paling sering Anda rasakan?",
-    imageSrc: "/images/game/daily-quiz-7.png",
+    imageSrc: "/images/game/daily-quiz-7(2).png",
     options: [
       {
         id: "7a",
@@ -224,7 +222,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 8,
     question:
       "Apa yang kamu rasakan terhadap pencapaian kecil yang kamu lakukan hari ini?",
-    imageSrc: "/images/game/daily-quiz-8.png",
+    imageSrc: "/images/game/daily-quiz-8(2).png",
     options: [
       {
         id: "8a",
@@ -253,7 +251,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 9,
     question:
       "Bagaimana kondisi fisik tubuh Anda saat ini?",
-    imageSrc: "/images/game/daily-quiz-9.png",
+    imageSrc: "/images/game/daily-quiz-9(2).png",
     options: [
       {
         id: "9a",
@@ -282,7 +280,7 @@ export const DAILY_QUIZ_QUESTIONS: QuizQuestion[] = [
     step: 10,
     question:
       "Bagaimana Anda menilai motivasi Anda untuk menyelesaikan tugas yang tersisa?",
-    imageSrc: "/images/game/daily-quiz-10.png",
+    imageSrc: "/images/game/daily-quiz-10(2).png",
     options: [
       {
         id: "10a",

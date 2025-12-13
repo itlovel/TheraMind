@@ -126,7 +126,7 @@ export function Navbar() {
           <div className="pointer-events-none absolute left-0 top-1/2 hidden h-[78px] aspect-square -translate-y-1/2 items-center justify-center rounded-full bg-ruangpulih-nav-hover lg:flex">
             <Image
               src="/images/logo-ruangpulih.png"
-              alt="Logo Theramind"
+              alt="Logo RuangPulih"
               width={52}
               height={52}
               className="h-[52px] w-[52px] object-contain"

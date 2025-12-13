@@ -2,6 +2,11 @@ import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { MoodAffirmationScreen } from "@/components/mood/MoodAffirmationScreen";
 
+export const metadata = {
+  title: "Mood Affirmation | RuangPulih",
+};
+
+
 type PageProps = {
   // searchParams adalah Promise
   searchParams: Promise<{
@@ -19,7 +24,7 @@ export default async function MoodAffirmationPage({ searchParams }: PageProps) {
       {/* wave kanan bawah */}
       <div className="pointer-events-none absolute bottom-0 right-0 w-[55vw] max-w-[640px] min-w-[320px]">
         <Image
-          src="/images/mood-wave.png"
+          src="/images/mood-wave(2).png"
           alt=""
           width={900}
           height={260}

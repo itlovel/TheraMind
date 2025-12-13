@@ -30,7 +30,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 1,
     title: "Saat bangun tidur, bagaimana perasaan Anda terhadap hari ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-1.png",
+    illustrationSrc: "/images/quiz/quiz-1(2).png",
     options: [
       {
         id: "1a",
@@ -59,7 +59,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 2,
     title: "Bagaimana cara Anda menanggapi rencana yang tiba-tiba berubah?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-2.png",
+    illustrationSrc: "/images/quiz/quiz-2(2).png",
     options: [
       {
         id: "2a",
@@ -88,7 +88,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 3,
     title: "Bagaimana interaksi Anda dengan orang di sekitar Anda hari ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-3.png",
+    illustrationSrc: "/images/quiz/quiz-3(2).png",
     options: [
       {
         id: "3a",
@@ -117,7 +117,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 4,
     title: "Bagaimana kondisi fokus Anda saat ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-4.png",
+    illustrationSrc: "/images/quiz/quiz-4(2).png",
     options: [
       {
         id: "4a",
@@ -146,7 +146,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 5,
     title: "Ketika menghadapi masalah kecil, apa reaksi spontan Anda?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-5.png",
+    illustrationSrc: "/images/quiz/quiz-5(2).png",
     options: [
       {
         id: "5a",
@@ -175,7 +175,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 6,
     title: "Bagaimana pandangan Anda tentang masa depan saat ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-6.png",
+    illustrationSrc: "/images/quiz/quiz-6(2).png",
     options: [
       {
         id: "6a",
@@ -204,7 +204,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 7,
     title: "Saat melihat media sosial, apa yang paling sering Anda rasakan?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-7.png",
+    illustrationSrc: "/images/quiz/quiz-7(2).png",
     options: [
       {
         id: "7a",
@@ -234,7 +234,7 @@ const QUESTIONS: QuizQuestion[] = [
     title:
       "Apa yang kamu rasakan terhadap pencapaian kecil yang kamu lakukan hari ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-8.png",
+    illustrationSrc: "/images/quiz/quiz-8(2).png",
     options: [
       {
         id: "8a",
@@ -263,7 +263,7 @@ const QUESTIONS: QuizQuestion[] = [
     step: 9,
     title: "Bagaimana kondisi fisik tubuh Anda saat ini?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-9.png",
+    illustrationSrc: "/images/quiz/quiz-9(2).png",
     options: [
       {
         id: "9a",
@@ -293,7 +293,7 @@ const QUESTIONS: QuizQuestion[] = [
     title:
       "Bagaimana Anda menilai motivasi Anda untuk menyelesaikan tugas yang tersisa?",
     helper: "Pilih salah satu jawaban",
-    illustrationSrc: "/images/quiz/quiz-10.png",
+    illustrationSrc: "/images/quiz/quiz-10(2).png",
     options: [
       {
         id: "10a",
@@ -398,14 +398,14 @@ export function DailyEmotionQuizScreen() {
         <div className="grid gap-10 md:auto-rows-min md:grid-cols-2 md:items-stretch">
           {/* CARD PERTANYAAN */}
           <div className="flex h-full">
-            <div className="flex h-full w-full flex-col rounded-[32px] border border-[#C7C7C7] bg-[#FFF3EE] px-6 pb-8 pt-6 shadow-[0_4px_12px_rgba(0,0,0,0.08)] sm:px-8 md:px-10 md:pb-10 md:pt-8">
+            <div className="flex h-full w-full flex-col rounded-[32px] border border-[#C7C7C7] bg-ruangpulih-mint px-6 pb-8 pt-6 shadow-[0_4px_12px_rgba(0,0,0,0.08)] sm:px-8 md:px-10 md:pb-10 md:pt-8">
               {/* tombol kembali */}
               <button
                 type="button"
                 onClick={() => router.push("/beranda")}
-                className="inline-flex items-center gap-3 text-[18px] font-medium text-[#000000] sm:text-[20px] md:text-[24px]"
+                className="inline-flex items-center gap-3 text-[18px] font-medium text-ruangpulih-text sm:text-[20px] md:text-[24px]"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#696FC7] text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ruangpulih-button text-black">
                   <svg
                     viewBox="0 0 20 20"
                     className="h-4 w-4"
@@ -425,21 +425,21 @@ export function DailyEmotionQuizScreen() {
 
               {/* konten tengah card */}
               <div className="mt-8 flex flex-1 flex-col justify-center md:mt-10">
-                <p className="mb-4 text-[20px] font-medium text-[#000000] md:text-[22px]">
+                <p className="mb-4 text-[20px] font-medium text-ruangpulih-text md:text-[22px]">
                   langkah {currentStep}/{QUESTIONS.length}
                 </p>
 
-                <h2 className="text-[22px] font-medium leading-snug text-[#000000] sm:text-[26px] md:text-[32px] lg:text-[40px]">
+                <h2 className="text-[22px] font-medium leading-snug text-ruangpulih-text sm:text-[26px] md:text-[32px] lg:text-[40px]">
                   {currentQuestion.title}
                 </h2>
 
-                <p className="mt-4 text-[16px] font-normal text-[#555555] sm:text-[18px]">
+                <p className="mt-4 text-[16px] font-normal text-ruangpulih-text sm:text-[18px]">
                   {currentQuestion.helper}
                 </p>
               </div>
 
               {/* detail tanggal */}
-              <p className="mt-4 text-[16px] font-normal text-[#000000] sm:text-[18px]">
+              <p className="mt-4 text-[16px] font-normal text-ruangpulih-text sm:text-[18px]">
                 {todayLabel}
               </p>
             </div>
@@ -469,17 +469,17 @@ export function DailyEmotionQuizScreen() {
                     onClick={() => handleSelect(opt.id)}
                     className={`flex w-full items-center gap-4 rounded-[24px] border px-4 py-3 text-left shadow-[0_4px_10px_rgba(0,0,0,0.08)] sm:px-5 sm:py-4 ${
                       isSelected
-                        ? "border-[#696FC7] bg-[#FFF8F2]"
+                        ? "border-ruangpulih-primary"
                         : "border-[#C7C7C7] bg-white"
                     }`}
                   >
                     {/* radio circle */}
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-[#696FC7]">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ruangpulih-black">
                       {isSelected && (
-                        <span className="h-3.5 w-3.5 rounded-full bg-[#696FC7]" />
+                        <span className="h-4 w-4 rounded-full bg-ruangpulih-primary" />
                       )}
                     </span>
-                    <span className="text-[16px] font-normal text-[#000000] sm:text-[18px] md:text-[20px]">
+                    <span className="text-[16px] font-normal text-ruangpulih-text sm:text-[18px] md:text-[20px]">
                       {opt.text}
                     </span>
                   </button>
@@ -495,7 +495,7 @@ export function DailyEmotionQuizScreen() {
               <button
                 type="button"
                 onClick={() => router.push("/beranda")}
-                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
+                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#DCEDFF] px-6 text-[18px] font-normal text-ruangpulih-text shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
               >
                 Batal
               </button>
@@ -503,7 +503,7 @@ export function DailyEmotionQuizScreen() {
               <button
                 type="button"
                 onClick={goPrev}
-                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#A7AAE1] px-6 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
+                className="h-10 w-full max-w-[220px] rounded-[9999px] border border-black bg-[#DCEDFF] px-6 text-[18px] font-normal text-ruangpulih-black shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 md:w-auto md:max-w-none md:text-[20px]"
               >
                 Sebelumnya
               </button>
@@ -514,7 +514,7 @@ export function DailyEmotionQuizScreen() {
               type="button"
               disabled={!selectedOptionId}
               onClick={isLast ? handleSeeResult : goNext}
-              className="h-10 w-full max-w-[240px] rounded-[9999px] border border-black bg-[#696FC7] px-8 text-[18px] font-normal text-white shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:max-w-none md:text-[20px]"
+              className="h-10 w-full max-w-[240px] rounded-[9999px] border border-black bg-ruangpulih-button px-8 text-[18px] font-normal text-ruangpulih-text shadow-[0_3px_8px_rgba(0,0,0,0.2)] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:max-w-none md:text-[20px]"
             >
               {isLast ? "Lihat Hasil" : "Selanjutnya"}
             </button>
