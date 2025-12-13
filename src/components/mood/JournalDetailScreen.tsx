@@ -21,12 +21,14 @@ const ICON_SIZE = 24;
 
 const COLOR_OPTIONS = [
   "#000000",
-  "#FF9ABB",
-  "#FFA37B",
-  "#F1627E",
-  "#787EE3",
+  "#7AA2E3",
+  "#9EC6F3",
+  "#FFF1CB",
+  "#C9E9D2",
   "#333333",
 ];
+
+const EMOJI_OPTIONS = ["😊", "😔", "😡", "😰", "🤯", "😭", "😴", "😅"];
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
@@ -46,6 +48,7 @@ export function JournalDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [showColorPalette, setShowColorPalette] = useState(false);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   const [isEditorEmpty, setIsEditorEmpty] = useState(true);
 
@@ -178,10 +181,18 @@ export function JournalDetailScreen() {
   }
 
   function applyColor(color: string) {
-    setTextColor(color);
-    exec("foreColor", color);
-    setShowColorPalette(false);
+  setTextColor(color); // menyimpan warna terakhir
+
+  if (!editorRef.current) return;
+  // fokuskan editor supaya selection aktif
+  editorRef.current.focus();
+
+  if (typeof document !== "undefined") {
+    // hanya teks yang diblok/di-select yang berubah warna
+    document.execCommand("foreColor", false, color);
   }
+  setShowColorPalette(false);
+}
 
   // ================== SAVE / CANCEL ==================
   async function handleSave() {
@@ -264,13 +275,27 @@ export function JournalDetailScreen() {
             <span className="underline">U</span>
           </button>
           <button
-            type="button"
-            onClick={() => {
-              const url = prompt("Masukkan URL:");
-              if (url) exec("createLink", url);
-            }}
-            className="flex h-8 w-8 items-center justify-center"
-          >
+  type="button"
+  onClick={() => {
+    const urlInput = prompt("Masukkan URL (misal https://example.com):");
+    if (!urlInput) return;
+
+    // normalisasi: jika user lupa tulis http/https
+    let url = urlInput.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+
+    if (editorRef.current) {
+      editorRef.current.focus();
+    }
+
+    if (typeof document !== "undefined") {
+      document.execCommand("createLink", false, url);
+    }
+  }}
+  className="flex h-8 w-8 items-center justify-center"
+>
             <img
               src="/images/icons/editor-link.png"
               alt="Link"
@@ -278,24 +303,45 @@ export function JournalDetailScreen() {
               height={ICON_SIZE}
             />
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              const emoji = prompt("Masukkan emoji (misal 😊):");
-              if (emoji && editorRef.current) {
-                editorRef.current.focus();
-                exec("insertText", emoji);
-              }
-            }}
-            className="flex h-8 w-8 items-center justify-center"
-          >
-            <img
-              src="/images/icons/editor-emoji.png"
-              alt="Emoji"
-              width={ICON_SIZE}
-              height={ICON_SIZE}
-            />
-          </button>
+          {/* Emoji */}
+<div className="relative flex items-center">
+  <button
+    type="button"
+    onClick={() => setShowEmojiPicker((v) => !v)}
+    className="flex h-8 w-8 items-center justify-center"
+  >
+    <img
+      src="/images/icons/editor-emoji.png"
+      alt="Emoji"
+      width={ICON_SIZE}
+      height={ICON_SIZE}
+    />
+  </button>
+
+  {showEmojiPicker && (
+    <div className="absolute left-1/2 top-9 z-20 flex -translate-x-1/2 gap-1 rounded-2xl bg-white px-2 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+      {EMOJI_OPTIONS.map((emo) => (
+        <button
+          key={emo}
+          type="button"
+          onClick={() => {
+            if (!editorRef.current) return;
+            editorRef.current.focus();
+
+            if (typeof document !== "undefined") {
+              document.execCommand("insertText", false, emo);
+            }
+
+            setShowEmojiPicker(false);
+          }}
+          className="h-7 w-7 rounded-full text-[18px] hover:bg-gray-100"
+        >
+          {emo}
+        </button>
+      ))}
+    </div>
+  )}
+</div>
           <button
             type="button"
             onClick={() => exec("insertUnorderedList")}
@@ -328,34 +374,35 @@ export function JournalDetailScreen() {
             onChange={handleImageChange}
           />
 
-          <div className="relative flex items-center">
-            <button
-              type="button"
-              onClick={() => setShowColorPalette((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center"
-            >
-              <img
-                src="/images/icons/editor-color.png"
-                alt="Ubah warna teks"
-                width={ICON_SIZE}
-                height={ICON_SIZE}
-              />
-            </button>
+          {/* Color */}
+<div className="relative flex items-center">
+  <button
+    type="button"
+    onClick={() => setShowColorPalette((v) => !v)}
+    className="flex h-8 w-8 items-center justify-center"
+  >
+    <img
+      src="/images/icons/editor-color.png"
+      alt="Ubah warna teks"
+      width={ICON_SIZE}
+      height={ICON_SIZE}
+    />
+  </button>
 
-            {showColorPalette && (
-              <div className="absolute left-1/2 top-9 z-20 flex -translate-x-1/2 gap-1 rounded-2xl bg-white px-2 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
-                {COLOR_OPTIONS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => applyColor(c)}
-                    className="h-5 w-5 rounded-full border border-[#E0E0E0]"
-                    style={{ backgroundColor: c }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+  {showColorPalette && (
+    <div className="absolute left-1/2 top-9 z-20 flex -translate-x-1/2 gap-1 rounded-2xl bg-white px-2 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+      {COLOR_OPTIONS.map((c) => (
+        <button
+          key={c}
+          type="button"
+          onClick={() => applyColor(c)}
+          className="h-5 w-5 rounded-full border border-[#E0E0E0]"
+          style={{ backgroundColor: c }}
+        />
+      ))}
+    </div>
+  )}
+</div>
         </div>
 
         {/* EDITOR */}
@@ -368,17 +415,17 @@ export function JournalDetailScreen() {
             )}
 
             <div
-              ref={editorRef}
-              contentEditable
-              className="min-h-[260px] text-[20px] text-ruangpulih-text outline-none"
-              onInput={() => {
-                if (editorRef.current) {
-                  const txt = editorRef.current.innerText.trim();
-                  setIsEditorEmpty(txt.length === 0);
-                }
+            ref={editorRef}
+            contentEditable
+            className="min-h-[260px] text-[20px] text-black outline-none"
+            style={{ color: "#000000" }}
+            onInput={() => {
+              if (editorRef.current) {
+                const txt = editorRef.current.innerText.trim();
+                setIsEditorEmpty(txt.length === 0);
+              }
               }}
-              style={{ color: textColor }}
-            />
+              />
           </div>
         </div>
 
